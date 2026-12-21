@@ -1,1 +1,2980 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>손사 스터디</title><style>body{font:16px system-ui;background:#f4f6fb;color:#25314a;margin:0}header{background:#283d78;color:white;padding:18px}nav{display:flex;overflow:auto;background:white}button{font:inherit;padding:9px}main{padding:16px}section{display:none;background:white;padding:16px;border-radius:12px}section.on{display:block}textarea,input,select{box-sizing:border-box;width:100%;padding:8px;margin:6px 0 12px}textarea{height:110px}small{color:#66718a}</style><header><b>📘 손사 스터디</b><br>바른손사 교재</header><nav><button data-t=home>홈</button><button data-t=days>60일 개요</button><button data-t=prog>과목 진도</button><button data-t=study>스터디</button><button data-t=note>오답 노트</button></nav><main><section id=home class=on><h2>시험까지</h2><p id=dd></p><small>예상 일정이에요.</small><h2>오늘 할 일과 주간 루틴</h2><textarea data-k=routine placeholder='공부 계획을 적어주세요'></textarea></section><section id=days><h2>60일 개요</h2><small>1~9일은 주제만 있어요. 강의와 문제는 직접 추가해요.</small><select id=day></select><p id=title></p>개요·흐름·핵심·실무 팁<textarea id=lesson></textarea>문제·정답·해설<textarea id=q></textarea></section><section id=prog><h2>33주 진도표</h2><p>W01~04 1회독 256쪽<br>W05~09 2회독·기출 5개년<br>W10~14 3회독·단권화<br>W15~18 모의고사<br>W19~20 2차 전환<br>W21~26 4과목 기출 1회독<br>W27~29 2회독·사례·약술<br>W30~33 90분 실전</p><h2>과목별 진도</h2><textarea data-k=progress placeholder='과목별 진도를 적어주세요'></textarea></section><section id=study><h2>90분 백지 쓰기</h2><h1 id=timer>90:00</h1><button id=start>시작</button><button id=pause>일시정지</button><button id=reset>초기화</button><p><small>별도 알림음은 없어요.</small></p><textarea data-k=study placeholder='스터디 메모'></textarea></section><section id=note><h2>오답·약술 키워드</h2><textarea data-k=notes></textarea></section></main><script>const $=s=>document.querySelector(s),g=k=>localStorage.getItem('sonsa_solo_'+k)||'',p=(k,v)=>localStorage.setItem('sonsa_solo_'+k,v);document.querySelectorAll('[data-t]').forEach(x=>x.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));$('#'+x.dataset.t).classList.add('on')});function dd(s){let n=new Date(),b=s.split('-').map(Number),d=Math.round((Date.UTC(b[0],b[1]-1,b[2])-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);return s+' '+(d>0?'D-'+d:d?'D+'+Math.abs(d):'D-Day')}$('#dd').textContent='1차 '+dd('2027-04-11')+' / 2차 '+dd('2027-07-25');document.querySelectorAll('[data-k]').forEach(x=>{x.value=g(x.dataset.k);x.oninput=()=>p(x.dataset.k,x.value)});let t=['손해사정이란 무엇인가','위험(Risk)의 본질','대수의 법칙과 수지상등의 원칙','실손보상의 원칙(이득금지)','보험가액과 보험금액의 차이','비례보상과 실손보상의 작동 방식','중복보험과 분담','보험자대위 ① 잔존물대위','보험자대위 ② 청구권대위(구상권)'];for(let i=1;i<=60;i++)$('#day').add(new Option('Day '+i+' · '+(t[i-1]||'내용 준비 전'),i));function show(){let d=$('#day').value;$('#title').textContent=t[d-1]||'내용 준비 전';$('#lesson').value=g('l'+d);$('#q').value=g('q'+d)}$('#day').onchange=show;$('#lesson').oninput=()=>p('l'+$('#day').value,$('#lesson').value);$('#q').oninput=()=>p('q'+$('#day').value,$('#q').value);show();let r=5400,e=0;function tick(){if(e){r=Math.max(0,Math.ceil((e-Date.now())/1000));if(!r)e=0}$('#timer').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')}$('#start').onclick=()=>{if(!e&&r)e=Date.now()+r*1000};$('#pause').onclick=()=>{tick();e=0};$('#reset').onclick=()=>{r=5400;e=0;tick()};tick();setInterval(tick,1000)</script></html>
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>신체손해사정사 3인 스터디</title>
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1822" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --paper:#faf8f5; --paper-2:#fffdfa; --paper-3:#f2ede5;
+  --ink:#14273d; --ink-2:#3a4c61; --muted:#7b8898;
+  --line:#e6e0d6; --line-2:#d5cbbc;
+  --navy:#14273d; --navy-2:#1e3550; --gold:#c9b488;
+  --emerald:#1e6f5a; --emerald-soft:#e4f1ec;
+  --amber:#b0761f; --amber-soft:#f8eedb;
+  --danger:#a63d3d;
+  --shadow:0 1px 2px rgba(20,39,61,.04), 0 10px 26px -22px rgba(20,39,61,.5);
+  --bar:rgba(250,248,245,.94);
+  --font-serif:'Hahmlet','Pretendard',serif;
+  --font-sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#0e1822; --paper-2:#152230; --paper-3:#1a2a38;
+    --ink:#e9eef3; --ink-2:#c3ced9; --muted:#8a99a8;
+    --line:#243545; --line-2:#2f4457;
+    --navy:#09121a; --navy-2:#132434; --gold:#d8c193;
+    --emerald:#63bda3; --emerald-soft:#132a25;
+    --amber:#e0ac66; --amber-soft:#2b2418;
+    --danger:#e09090;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 12px 30px -24px rgba(0,0,0,.9);
+    --bar:rgba(14,24,34,.94);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font-sans);color:var(--ink);background:var(--paper);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(180deg,rgba(20,39,61,.035),rgba(20,39,61,0) 320px);
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font:inherit;color:inherit}
+ul{list-style:none;margin:0;padding:0}
+ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p{margin:0}
+.app{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+
+/* ── 표지 ───────────────────────────────── */
+.cover{
+  background:var(--navy);color:#f6f1e7;
+  padding:calc(16px + env(safe-area-inset-top)) 18px 18px;
+  position:relative;overflow:hidden;
+  border-bottom:3px double rgba(201,180,136,.55);
+}
+.cover::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 90% at 100% 0%,rgba(201,180,136,.18),rgba(201,180,136,0) 62%);
+}
+.cover-inner{position:relative;z-index:1;max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.cover-main{border-left:2px solid rgba(201,180,136,.45);padding-left:11px;min-width:0}
+.eyebrow{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--gold);margin-bottom:6px}
+.cover h1{font-family:var(--font-serif);font-weight:600;font-size:clamp(20px,5.4vw,25px);line-height:1.26;letter-spacing:-.01em}
+.cover h1 .han{color:var(--gold);font-weight:600}
+.cover-sub{margin-top:5px;font-size:11.5px;color:#a9bacb;letter-spacing:.01em}
+.cover-date{flex:none;text-align:right;padding-bottom:2px}
+.cover-date .k{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.18em;color:#8fa3b6}
+.cover-date .v{font-family:var(--font-mono);font-size:17px;color:#f0e5cd;letter-spacing:-.01em}
+
+/* ── 본문 ───────────────────────────────── */
+.main{max-width:860px;margin:0 auto;padding:16px 16px 0}
+.panel[hidden]{display:none}
+.chapter{display:flex;align-items:center;gap:11px;margin:2px 2px 14px}
+.chapter-no{
+  font-family:var(--font-mono);font-size:11px;color:var(--emerald);
+  border:1px solid var(--line-2);border-radius:999px;padding:3px 8px;flex:none;
+  background:var(--paper-2);
+}
+.chapter-txt p{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.chapter-txt h2{font-family:var(--font-serif);font-size:18px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin-top:1px}
+
+.card{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:16px;
+  padding:15px 15px 16px;margin-bottom:12px;box-shadow:var(--shadow);
+  position:relative;
+}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 3px 9px}
+.sec-head h2{font-size:14.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+.sec-head h2::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--amber);flex:none}
+.sec-meta{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);letter-spacing:.02em;flex:none}
+.sec-head.sm{margin:0 0 11px}
+.sec-head.sm h2{font-size:14px}
+.foot-note{margin:6px 4px 0;font-size:11.5px;line-height:1.6;color:var(--muted)}
+
+/* ── D-DAY ──────────────────────────────── */
+.dday-card{background:var(--paper-2);border-top:2px solid var(--navy)}
+.dday-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.kicker{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.today{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2)}
+.dday-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dday-item{position:relative;padding-left:11px;border-left:2px solid var(--line)}
+.dday-item:first-child{border-left-color:var(--amber)}
+.dday-item:last-child{border-left-color:var(--emerald)}
+.dday-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
+.dday-num{font-family:var(--font-mono);font-size:clamp(28px,8vw,34px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:1px 0 2px;font-variant-numeric:tabular-nums}
+.dday-date{font-size:11.5px;color:var(--ink-2);letter-spacing:-.01em}
+.dday-note{margin-top:11px;font-size:11px;color:var(--muted);padding-top:9px;border-top:1px dashed var(--line)}
+.bars{margin-top:11px;display:grid;gap:7px}
+.bar-row{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px}
+.bar-row span{font-size:11px;color:var(--ink-2)}
+.bar{height:4px;background:var(--paper-3);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--amber);transition:width .3s ease}
+.bar i.em{background:var(--emerald)}
+.bar-row b{font-family:var(--font-mono);font-size:10px;font-weight:500;color:var(--muted)}
+
+/* ── 로드맵 ─────────────────────────────── */
+.roadmap{display:grid;gap:14px}
+.phase{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px}
+.phase-rail{display:flex;flex-direction:column;align-items:center;gap:5px}
+.phase-no{
+  font-family:var(--font-mono);font-size:10.5px;color:var(--muted);
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line-2);background:var(--paper-2);flex:none;
+}
+.phase-rail::after{content:'';flex:1;width:1px;background:var(--line)}
+.phase:last-child .phase-rail::after{display:none}
+.phase.is-now .phase-no{background:var(--emerald);border-color:var(--emerald);color:#fff;font-weight:600}
+.phase-body{border:1px solid var(--line);border-radius:14px;background:var(--paper-2);padding:12px 12px 10px;position:relative;min-width:0}
+.phase.is-now .phase-body{border-color:var(--emerald);box-shadow:0 0 0 1px var(--emerald)}
+.phase-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.phase-months{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--amber)}
+.phase-head h3{font-family:var(--font-serif);font-size:15.5px;font-weight:600;letter-spacing:-.01em;margin-top:1px}
+.phase-side{display:flex;align-items:center;gap:6px;flex:none;padding-top:2px}
+.now-chip{font-size:9.5px;font-weight:700;color:#fff;background:var(--emerald);border-radius:99px;padding:2px 7px;letter-spacing:.02em}
+.phase-count{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.phase-lead{margin-top:6px;font-size:11px;color:var(--muted);word-break:keep-all}
+.goals{display:grid;gap:9px;margin-top:10px}
+@media (min-width:560px){.goals{grid-template-columns:1fr 1fr;align-items:start}}
+.goal{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:8px 10px 6px;min-width:0}
+.goal.g1{border-left:2px solid var(--amber)}
+.goal.g2{border-left:2px solid var(--emerald)}
+.goal-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:2px}
+.gchip{font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:1.5px 6px;border-radius:5px}
+.gchip.g1{background:var(--amber-soft);color:var(--amber)}
+.gchip.g2{background:var(--emerald-soft);color:var(--emerald)}
+.gcount{font-family:var(--font-mono);font-size:9.5px;color:var(--muted)}
+.ticks{display:grid}
+.tick{display:flex;align-items:flex-start;gap:8px;width:100%;text-align:left;padding:6px 0;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2);line-height:1.4;transition:color .15s}
+.goal .ticks li:first-child .tick{border-top:0}
+.tick .box{flex:none;width:16px;height:16px;border:1.5px solid var(--line-2);border-radius:5px;margin-top:1px;position:relative;transition:background .15s,border-color .15s}
+.tick[aria-pressed="true"] .box{background:var(--emerald);border-color:var(--emerald)}
+.tick[aria-pressed="true"] .box::after{content:'';position:absolute;left:4px;top:1px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.tick[aria-pressed="true"] .tick-text{color:var(--muted)}
+.stamp{
+  display:none;font-family:var(--font-serif);font-size:11px;color:var(--emerald);
+  border:1.5px solid var(--emerald);border-radius:6px;width:26px;height:26px;
+  place-items:center;transform:rotate(-7deg);opacity:.8;flex:none;
+}
+.phase-body.is-done .stamp{display:grid}
+.phase-body.is-done .phase-side .stamp{display:grid}
+
+/* ── 과목 진도 ───────────────────────────── */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper-3);padding:4px;border-radius:12px;border:1px solid var(--line);margin-bottom:13px}
+.seg button{border-radius:9px;padding:9px 6px;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.seg button.is-on{background:var(--paper-2);color:var(--ink);box-shadow:var(--shadow)}
+.subj-grid{display:grid;gap:10px}
+@media (min-width:720px){.subj-grid{grid-template-columns:1fr 1fr}}
+.subj{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;box-shadow:var(--shadow)}
+.subj-top{display:flex;align-items:baseline;gap:7px}
+.subj-no{font-family:var(--font-mono);font-size:10px;color:var(--amber);letter-spacing:.08em}
+.subj h3{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;min-width:0}
+.subj-pct{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;color:var(--muted);flex:none}
+.subj-note{margin-top:2px;font-size:11px;color:var(--muted)}
+.rounds{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}
+.round{
+  border:1px solid var(--line-2);border-radius:8px;padding:8px 1px;font-size:11.5px;
+  color:var(--muted);background:var(--paper);transition:all .15s;letter-spacing:-.02em;
+}
+.round[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff;font-weight:700;transform:rotate(-1deg);box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.mini-bar{height:3px;border-radius:99px;background:var(--paper-3);margin-top:10px;overflow:hidden}
+.mini-bar i{display:block;height:100%;width:0;background:var(--emerald);transition:width .3s}
+.books ul{display:grid;gap:0}
+.books li{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--ink-2);padding:8px 0;border-top:1px dashed var(--line);line-height:1.4}
+.books li:first-child{border-top:0;padding-top:0}
+.bk-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.05em;padding:2px 6px;border-radius:4px;background:var(--amber-soft);color:var(--amber);flex:none}
+.bk-tag.b2{background:var(--emerald-soft);color:var(--emerald)}
+
+/* ── 3인 스터디 ─────────────────────────── */
+.study-cols{display:block}
+.scol{min-width:0}
+@media (min-width:860px){
+  .study-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .study-cols > .scol > .card{margin-bottom:12px}
+}
+#grade-table{max-width:560px}
+.members{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.member{background:var(--paper);border:1px solid var(--line-2);border-radius:12px;padding:10px 6px 7px;text-align:center;min-width:0}
+.avat{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#f6f1e7;display:grid;place-items:center;margin:0 auto 6px;font-family:var(--font-serif);font-size:12.5px}
+.member:nth-child(2) .avat{background:var(--emerald)}
+.member:nth-child(3) .avat{background:var(--amber)}
+.member input{width:100%;border:0;border-bottom:1px solid transparent;background:transparent;text-align:center;font-size:12.5px;padding:2px 0;border-radius:0;letter-spacing:-.02em}
+.member input:focus{outline:none;border-bottom-color:var(--emerald)}
+.meet-slot{padding:9px 0;border-top:1px dashed var(--line)}
+.meet-slot:first-of-type{padding-top:0;border-top:0}
+.slot-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.slot-label{font-size:12px;font-weight:700;color:var(--ink-2)}
+.slot-label em{font-style:normal;font-family:var(--font-mono);font-size:10px;color:var(--muted);font-weight:400;margin-left:4px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days button{padding:7px 0;border:1px solid var(--line-2);border-radius:8px;font-size:12px;color:var(--muted);background:var(--paper)}
+.days button.is-on{background:var(--navy);color:#f6f1e7;border-color:var(--navy);font-weight:700}
+.time-row{display:flex;align-items:center;justify-content:space-between;margin-top:7px;gap:8px}
+.time-row span{font-size:11px;color:var(--muted)}
+.time-row input{border:1px solid var(--line-2);background:var(--paper);border-radius:8px;padding:6px 9px;font-family:var(--font-mono);font-size:13px;width:118px}
+.meet-summary{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink-2)}
+.meet-summary b{font-family:var(--font-mono);font-weight:500;color:var(--emerald)}
+.assign-form{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 40px;gap:5px;margin-bottom:10px}
+.assign-form select{
+  min-width:0;border:1px solid var(--line-2);background-color:var(--paper);border-radius:9px;
+  padding:8px 20px 8px 8px;font-size:12px;color:var(--ink-2);appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 11px) calc(50% + 1px),calc(100% - 7px) calc(50% + 1px);
+  background-size:4px 4px,4px 4px;background-repeat:no-repeat;
+  text-overflow:ellipsis;white-space:nowrap;overflow:hidden;
+}
+.assign-form button{border-radius:9px;background:var(--navy);color:#f6f1e7;font-size:17px;line-height:1;display:grid;place-items:center}
+.assign-list{display:grid}
+.assign{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px dashed var(--line)}
+.assign:first-child{border-top:0}
+.assign-tick{
+  flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;font-size:10px;color:transparent;
+}
+.assign-tick[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.assign-body{min-width:0;flex:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px}
+.assign-subject{font-size:13px;color:var(--ink);letter-spacing:-.02em}
+.assign[data-done="1"] .assign-subject{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.assign-who{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.assign-del{flex:none;font-size:15px;color:var(--line-2);padding:2px 4px;line-height:1}
+.empty{font-size:12px;color:var(--muted);padding:4px 0}
+
+/* ── 타이머 ─────────────────────────────── */
+.timer-card{text-align:center;overflow:hidden}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:14px}
+.presets button{padding:9px 4px;border:1px solid var(--line-2);border-radius:9px;font-size:12px;color:var(--muted);background:var(--paper);letter-spacing:-.02em}
+.presets button.is-on{border-color:var(--navy);color:var(--ink);background:var(--paper-2);font-weight:700;box-shadow:var(--shadow)}
+.timer{position:relative;width:196px;height:196px;margin:2px auto 0}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .track{fill:none;stroke:var(--line);stroke-width:2.5}
+.ring .prog{fill:none;stroke:var(--emerald);stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .28s linear,stroke .2s}
+.timer-card.is-done .ring .prog{stroke:var(--amber)}
+.timer-card.is-done .ring .track{stroke:var(--amber-soft)}
+.timer-card.is-done .timer-num{color:var(--amber)}
+.timer-face{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.timer-num{font-family:var(--font-mono);font-size:40px;font-weight:700;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1}
+.timer-sub{font-size:10.5px;color:var(--muted);letter-spacing:.02em}
+.timer-actions{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.btn{border:1px solid var(--line-2);border-radius:11px;padding:10px 20px;font-size:13.5px;font-weight:600;background:var(--paper);letter-spacing:-.01em}
+.btn.pri{background:var(--navy);color:#f6f1e7;border-color:var(--navy)}
+#btn-start{min-width:112px}
+.btn.ghost{background:transparent;color:var(--emerald);border-color:transparent}
+.timer-hint{margin-top:10px;font-size:11.5px;color:var(--muted)}
+
+/* ── 주간 루틴 ──────────────────────────── */
+.week-head,.week-row{display:grid;grid-template-columns:66px repeat(7,1fr);gap:4px;align-items:center}
+.week-head{margin-bottom:5px}
+.week-head .d{text-align:center;font-size:10px;color:var(--muted);line-height:1.25}
+.week-head .d b{display:block;font-family:var(--font-mono);font-size:9.5px;font-weight:500;color:var(--muted);opacity:.75}
+.week-head .d.is-meet{color:var(--emerald);font-weight:700}
+.week-head .d.is-meet b{color:var(--emerald)}
+.week-row{padding:4px 0}
+.week-row .rl{font-size:10.5px;color:var(--ink-2);line-height:1.25;letter-spacing:-.02em}
+.week-row .rl em{display:block;font-style:normal;font-size:9px;color:var(--muted)}
+.cell{height:32px;border:1px dashed var(--line-2);border-radius:7px;display:grid;place-items:center;font-size:11px;color:transparent;background:var(--paper)}
+.cell[aria-pressed="true"]{border-style:solid;border-color:var(--emerald);background:var(--emerald-soft);color:var(--emerald);font-weight:700}
+.week-foot{display:flex;gap:14px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.week-foot span{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.week-foot b{color:var(--ink-2);font-weight:500}
+
+/* ── 채점 ───────────────────────────────── */
+.grade-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:5px;align-items:center;margin-bottom:5px}
+.grade-row .gh{font-size:11px;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grade-row .rl{font-size:12.5px;color:var(--ink-2);letter-spacing:-.02em}
+.grade-row .cell{height:34px}
+.grade-head{margin-bottom:7px}
+.grade-note{margin-top:8px;font-size:10.5px;color:var(--muted)}
+
+/* ── 노트 ───────────────────────────────── */
+.notes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.notes-head h2{font-size:14px;font-weight:700}
+.note-form{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:11px;margin-bottom:12px;display:grid;gap:8px}
+.note-form[hidden]{display:none}
+.tag-picker{display:flex;flex-wrap:wrap;gap:5px}
+.tag-picker button{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);background:var(--paper-2)}
+.tag-picker button.is-on{background:var(--emerald);border-color:var(--emerald);color:#fff;font-weight:700}
+.note-form input[type="text"],.note-form textarea{
+  width:100%;border:1px solid var(--line-2);border-radius:9px;background:var(--paper-2);
+  padding:9px 10px;font-size:13px;resize:vertical;letter-spacing:-.01em;
+}
+.note-form input[type="text"]:focus,.note-form textarea:focus{outline:2px solid var(--emerald-soft);outline-offset:0;border-color:var(--emerald)}
+.note-form-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.form-err{font-size:11px;color:var(--danger);margin-right:auto}
+.filter-row{display:flex;flex-wrap:wrap;gap:5px;padding:1px 0 11px}
+.chip{flex:none;border:1px solid var(--line-2);border-radius:999px;padding:5px 10px;font-size:11.5px;color:var(--muted);background:var(--paper);letter-spacing:-.02em}
+.chip.is-on{background:var(--navy);border-color:var(--navy);color:#f6f1e7}
+.notes{display:grid;gap:8px}
+@media (min-width:720px){.notes{grid-template-columns:1fr 1fr}}
+.note{background:var(--paper-2);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:11px;padding:10px 11px}
+.note.t2{border-left-color:var(--emerald)}
+.note-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.tag{font-size:10px;font-weight:700;padding:1.5px 6px;border-radius:4px;letter-spacing:-.01em}
+.tag.t1{background:var(--amber-soft);color:var(--amber)}
+.tag.t2{background:var(--emerald-soft);color:var(--emerald)}
+.note-date{font-family:var(--font-mono);font-size:9.5px;color:var(--line-2);margin-left:auto}
+.note-del{font-size:14px;line-height:1;color:var(--muted);opacity:.65;padding:1px 2px;flex:none;letter-spacing:-.02em}
+.note-del[data-armed="1"]{color:var(--danger);font-size:10px;font-weight:700}
+.note h3{font-family:var(--font-serif);font-size:13.5px;font-weight:600;line-height:1.35;letter-spacing:-.01em;margin-bottom:2px}
+.note p{font-size:12.5px;color:var(--ink-2);line-height:1.55;word-break:keep-all}
+.notes-empty{grid-column:1/-1;text-align:center;padding:22px 10px;color:var(--muted);font-size:12.5px;line-height:1.6;border:1px dashed var(--line-2);border-radius:12px}
+
+/* ── 33주 상세 진도표 ────────────────────── */
+.wk-card{padding:0;overflow:hidden}
+.wk-toggle{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 14px 11px}
+.wk-toggle-main{min-width:0;flex:1;display:block}
+.wk-toggle .k{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--amber);margin-bottom:3px}
+.wk-toggle .ttl{display:block;font-family:var(--font-serif);font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.wk-sum{font-family:var(--font-mono);font-size:11px;color:var(--ink-2);flex:none}
+.wk-chev{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--muted);font-size:8px;transition:transform .2s}
+.wk-card[data-open="1"] .wk-chev{transform:rotate(180deg)}
+.wk-bar{height:3px;background:var(--paper-3);margin:0 14px;border-radius:99px;overflow:hidden}
+.wk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--emerald));transition:width .3s}
+.wk-body{padding:4px 11px 12px}
+.wk-body[hidden]{display:none}
+.wk-phase{margin-top:10px}
+.wk-phase:first-child{margin-top:8px}
+.wk-ph-head{display:flex;align-items:center;gap:6px;margin:0 3px 3px;flex-wrap:wrap}
+.wk-ph-no{font-family:var(--font-mono);font-size:9px;font-weight:500;letter-spacing:.04em;padding:1.5px 5px;border-radius:4px;background:var(--amber-soft);color:var(--amber);flex:none}
+.wk-phase.t2 .wk-ph-no{background:var(--emerald-soft);color:var(--emerald)}
+.wk-ph-head h4{font-size:12px;font-weight:700;letter-spacing:-.01em;min-width:0;line-height:1.35;margin:0}
+.wk-ph-wk{font-family:var(--font-mono);font-size:9px;color:var(--muted);margin-left:auto;flex:none}
+.wk-row{display:grid;grid-template-columns:19px minmax(0,1fr);gap:9px;padding:7px 4px;align-items:start;border-radius:7px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wk-row + .wk-row{border-top:1px dashed var(--line)}
+.wk-row.is-now{background:var(--emerald-soft);border-top-color:transparent}
+.wk-row.is-now + .wk-row{border-top-color:transparent}
+.wk-tick{flex:none;width:17px;height:17px;border:1.5px solid var(--line-2);border-radius:5px;margin-top:2px;position:relative;background:var(--paper-2);transition:background .15s,border-color .15s}
+.wk-tick[aria-pressed="true"]{background:var(--emerald);border-color:var(--emerald)}
+.wk-tick[aria-pressed="true"]::after{content:'';position:absolute;left:4px;top:1px;width:5px;height:9px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
+.wk-main{min-width:0}
+.wk-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.wk-no{font-family:var(--font-mono);font-size:10px;color:var(--ink-2);flex:none}
+.wk-date{font-family:var(--font-mono);font-size:9px;color:var(--muted);flex:none;letter-spacing:-.01em}
+.wk-now{font-size:8.5px;font-weight:700;color:#fff;background:var(--emerald);border-radius:99px;padding:1px 5px;flex:none;letter-spacing:-.01em}
+.wk-goal{font-size:11.5px;line-height:1.45;color:var(--ink-2);letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;margin-top:1px}
+.wk-row[data-done="1"] .wk-goal{color:var(--muted)}
+.wk-note{margin:11px 4px 0;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.wk-card[data-open="0"] .wk-note{display:none}
+
+/* ── 교재 · 공부법 ──────────────────────── */
+.rule-card{background:var(--paper-2);border:1px solid var(--line);border-top:2px solid var(--navy);border-radius:16px;padding:14px 14px 13px;margin-bottom:12px;box-shadow:var(--shadow)}
+.rule-kicker{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:var(--amber)}
+.rule-card h3{font-family:var(--font-serif);font-size:16.5px;font-weight:600;letter-spacing:-.015em;line-height:1.4;margin:4px 0 11px;word-break:keep-all;overflow-wrap:break-word}
+.rule-card h3 em{font-style:normal;color:var(--amber)}
+.picks{display:grid;gap:7px}
+@media (min-width:560px){.picks{grid-template-columns:1fr 1fr}}
+.pick{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:9px 10px 10px;min-width:0}
+.pk-top{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.pk-no{font-family:var(--font-mono);font-size:9px;color:#fff;background:var(--navy);border-radius:3px;padding:1.5px 5px;flex:none}
+.pick.b .pk-no{background:var(--emerald)}
+.pk-vol{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-left:auto;flex:none}
+.pk-ttl{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.pk-sub{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.45;word-break:keep-all}
+.pk-why{display:block;font-size:11px;color:var(--ink-2);margin-top:6px;padding-top:5px;border-top:1px dashed var(--line);line-height:1.45;word-break:keep-all}
+.rule-note{margin-top:10px;font-size:11px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.rule-note b{font-weight:700}
+.pr-head{display:flex;align-items:center;gap:7px;margin:0 1px 9px}
+.pr-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--amber-soft);color:var(--amber);flex:none;letter-spacing:-.01em}
+.pr-tag.t2{background:var(--emerald-soft);color:var(--emerald)}
+.pr-head h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em;min-width:0;margin:0}
+.pr-head .pr-meta{margin-left:auto;font-family:var(--font-mono);font-size:9.5px;color:var(--muted);flex:none}
+.pr{display:grid;grid-template-columns:18px minmax(0,1fr);gap:9px;padding:8px 0;align-items:start}
+.pr + .pr{border-top:1px dashed var(--line)}
+.pr-no{font-family:var(--font-mono);font-size:11px;color:var(--amber);line-height:1.6;text-align:center}
+.pr-group.t2 .pr-no{color:var(--emerald)}
+.pr-body{min-width:0}
+.pr-body b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.015em;line-height:1.4;word-break:keep-all;overflow-wrap:break-word}
+.pr-body p{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px;word-break:keep-all;overflow-wrap:break-word}
+.pr-body code{font-family:var(--font-mono);font-size:10.5px;background:var(--paper-3);border-radius:3px;padding:0 3px;color:var(--ink-2)}
+
+/* ── 프로젝트 일정 도식 ─────────────────── */
+.tl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
+.tl-kicker{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber)}
+.tl-title{font-family:var(--font-serif);font-size:16px;font-weight:600;letter-spacing:-.015em;margin-top:2px}
+.tl-title em{font-style:normal;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400;margin-left:5px}
+.tl-now{flex:none;text-align:right}
+.tl-now span{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;color:var(--muted)}
+.tl-now b{display:block;font-family:var(--font-mono);font-size:15px;font-weight:700;color:var(--emerald);line-height:1.2}
+.tl-bar{position:relative;display:flex;gap:2px;margin:2px 0 15px}
+.tl-seg{position:relative;height:22px;border-radius:5px;display:grid;place-items:center;font-size:8.5px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.tl-seg.s1{background:var(--emerald);color:#fff}
+.tl-seg.s2{background:var(--gold);color:#3b3018}
+.tl-seg.s3{background:var(--navy);color:#f6f1e7}
+@media (prefers-color-scheme: dark){
+  .tl-seg.s1{color:#0b1a16}
+  .tl-seg.s2{color:#2a2310}
+  .dchip.is-on{background:var(--emerald);border-color:var(--emerald)}
+  .dchip.is-on .n{color:#0b1a16}
+  .dchip.is-on .dot{background:#0b1a16}
+}
+.tl-seg b{font-weight:600}
+.tl-marks{position:relative;height:15px;margin:-9px 0 7px}
+.tl-marks span{position:absolute;top:0;font-family:var(--font-mono);font-size:9px;color:var(--amber);white-space:nowrap}
+.tl-marks i{position:absolute;top:-16px;width:1px;height:10px;background:var(--amber);opacity:.85}
+.tl-today{position:absolute;top:0;bottom:0;width:2px;background:var(--amber);z-index:2;pointer-events:none}
+.tl-today::after{content:'';position:absolute;left:-3px;top:100%;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid var(--amber)}
+.tl-list{display:grid;margin-top:2px}
+.tl-list li{display:grid;grid-template-columns:11px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.tl-list li:first-child{border-top:0;padding-top:0}
+.tl-node{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper-2);flex:none}
+.tl-list li.is-now .tl-node{border-color:var(--emerald);background:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft)}
+.tl-list li.is-exam .tl-node{border-radius:2px;border-color:var(--amber);background:var(--amber)}
+.tl-list li.is-past .tl-node{background:var(--line-2);border-color:var(--line-2)}
+.tl-lb{font-size:12.5px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.35}
+.tl-lb em{font-style:normal;font-family:var(--font-mono);font-size:8.5px;font-weight:400;padding:1px 5px;border-radius:4px;background:var(--emerald-soft);color:var(--emerald)}
+.tl-lb em.ex{background:var(--amber-soft);color:var(--amber)}
+.tl-sub{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:-.01em}
+.tl-note2{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;word-break:keep-all}
+.tl-d{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2);flex:none;text-align:right}
+.tl-stage{margin:5px 0 0;padding-left:8px;border-left:1px solid var(--line);display:grid;gap:0}
+.tl-stage div{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--muted);padding:2.5px 0;letter-spacing:-.01em}
+.tl-stage b{font-weight:400;color:var(--ink-2);font-family:var(--font-mono);font-size:9.5px}
+.tl-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.tl-foot p{font-size:11px;color:var(--muted);line-height:1.5}
+.tl-go{flex:none;font-size:11.5px;font-weight:700;color:var(--emerald);padding:2px 0}
+
+/* ── 60일 개요 · 강의 ──────────────────── */
+.dayrail{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 9px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.dayrail::-webkit-scrollbar{display:none}
+.dchip{flex:none;width:43px;padding:6px 0 5px;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);text-align:center;line-height:1.1}
+.dchip .n{display:block;font-family:var(--font-mono);font-size:12px;color:var(--ink-2)}
+.dchip .dot{display:block;width:4px;height:4px;border-radius:50%;margin:3px auto 0;background:var(--line-2)}
+.dchip.is-open{border-color:var(--line-2);background:var(--paper-2)}
+.dchip.is-done{border-color:var(--emerald);background:var(--emerald-soft)}
+.dchip.is-done .n{color:var(--emerald);font-weight:700}
+.dchip.is-done .dot{background:var(--emerald)}
+.dchip.is-lock{opacity:.55}
+.dchip.is-on{background:var(--navy);border-color:var(--navy);opacity:1}
+.dchip.is-on .n{color:#f6f1e7;font-weight:700}
+.dchip.is-on .dot{background:var(--gold)}
+.dchip.is-on.is-done{background:var(--emerald);border-color:var(--emerald)}
+.dchip.is-on.is-done .n{color:#fff}
+.lec{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden;padding:0}
+.lec-top{position:relative;padding:15px 15px 13px;border-bottom:1px solid var(--line)}
+.lec-top::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--amber),var(--emerald))}
+.lec-where{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.lec-where .num{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--amber)}
+.lec-where .st{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--emerald-soft);color:var(--emerald);letter-spacing:-.01em}
+.lec h3{font-family:var(--font-serif);font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.36;word-break:keep-all}
+.lec-sub{margin-top:5px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.lec-sec{padding:13px 15px 3px}
+.lec-sec h4{font-size:12.5px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.lec-sec h4::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--amber);flex:none}
+.lec-sec p.body{margin-top:6px;font-size:12.8px;line-height:1.7;color:var(--ink-2);word-break:keep-all;letter-spacing:-.005em}
+.lec-sec p.body + p.body{margin-top:7px}
+.flow{display:grid;margin:9px 0 2px}
+.flow li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding-bottom:11px}
+.flow li:last-child{padding-bottom:2px}
+.flow li:not(:last-child)::before{content:'';position:absolute;left:10.5px;top:23px;bottom:1px;width:1px;background:var(--line-2)}
+.flow .fn{width:22px;height:22px;border-radius:50%;border:1px solid var(--line-2);background:var(--paper-3);display:grid;place-items:center;font-family:var(--font-mono);font-size:9.5px;color:var(--ink-2);flex:none}
+.flow li.hi .fn{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.flow b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.015em;line-height:1.45}
+.flow span{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:keep-all}
+.kp{display:grid;margin:8px 0 2px}
+.kp li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:8px;padding:6px 0;align-items:start}
+.kp li + li{border-top:1px dashed var(--line)}
+.kp .kn{font-family:var(--font-mono);font-size:10.5px;color:var(--amber);line-height:1.7}
+.kp b{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.015em;line-height:1.45;word-break:keep-all}
+.kp p{font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:2px;word-break:keep-all}
+.prac{display:grid;gap:7px;margin:9px 0 3px}
+.prac li{position:relative;padding-left:12px;font-size:12px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.prac li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--line-2)}
+.lec-foot{padding:10px 15px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.lec-foot span{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.lec-lock{padding:20px 16px 14px;text-align:center}
+.lec-lock .lk{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--amber)}
+.lec-lock h3{font-family:var(--font-serif);font-size:16px;font-weight:600;line-height:1.45;margin:7px 0 6px;word-break:keep-all}
+.lec-lock p{font-size:12px;color:var(--muted);line-height:1.6;word-break:keep-all}
+.dplan{display:grid;margin:7px 0 2px}
+.dplan-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:7px 3px;border-top:1px dashed var(--line)}
+.dplan-row:first-child{border-top:0}
+.dpn{font-family:var(--font-mono);font-size:10px;color:var(--muted)}
+.dpt{font-size:11.5px;color:var(--ink-2);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
+.dps{font-family:var(--font-mono);font-size:9px;color:var(--line-2);flex:none}
+.dplan-row.is-done .dpn,.dplan-row.is-done .dps{color:var(--emerald)}
+.dplan-row.is-on{background:var(--paper);border-radius:7px}
+.dplan-row.is-on .dpn{color:var(--navy);font-weight:700}
+.dplan-row.is-on .dpt{color:var(--ink);font-weight:600}
+/* 퀴즈 */
+.quiz-card{padding:15px 15px 14px}
+.quiz-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.quiz-head h3{font-family:var(--font-serif);font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.quiz-head .sc{font-family:var(--font-mono);font-size:11px;color:var(--muted);flex:none}
+.quiz-note{font-size:10.5px;color:var(--muted);line-height:1.55;margin-bottom:4px;word-break:keep-all}
+.q{border-top:1px dashed var(--line);padding:13px 0 2px;margin-top:11px}
+.q:first-of-type{border-top:0;margin-top:6px;padding-top:2px}
+.q-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px}
+.q-no{font-family:var(--font-mono);font-size:10px;font-weight:700;color:#fff;background:var(--navy);border-radius:4px;padding:1px 5px;flex:none}
+.q-src{font-family:var(--font-mono);font-size:9.5px;letter-spacing:-.01em;color:var(--amber);flex:none}
+.q-src.mk{color:var(--muted)}
+.q-mark{margin-left:auto;font-family:var(--font-mono);font-size:12px;font-weight:700;flex:none;display:none}
+.q.graded .q-mark{display:block}
+.q-mark.ok{color:var(--emerald)}
+.q-mark.no{color:var(--danger)}
+.q-txt{font-size:12.8px;line-height:1.62;color:var(--ink);margin-bottom:9px;word-break:keep-all;white-space:pre-line}
+.opts{display:grid;gap:5px}
+.opt{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;align-items:start;text-align:left;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;background:var(--paper);font-size:12.3px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all;transition:border-color .12s,background .12s}
+.opt .on{font-family:var(--font-mono);font-size:11px;color:var(--muted);line-height:1.5}
+.opt[aria-pressed="true"]{border-color:var(--navy);background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt[aria-pressed="true"] .on{color:var(--navy);font-weight:700}
+.q.graded .opt{cursor:default}
+.q.graded .opt.is-answer{border-color:var(--emerald);background:var(--emerald-soft);box-shadow:inset 0 0 0 1px var(--emerald)}
+.q.graded .opt.is-answer .on{color:var(--emerald);font-weight:700}
+.q.graded .opt.is-picked.is-wrong{border-color:var(--danger);background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--danger)}
+.explain{display:none;margin-top:10px;border:1px solid var(--line);border-left:3px solid var(--emerald);border-radius:10px;background:var(--paper);padding:10px 11px 9px}
+.q.graded .explain{display:block}
+.ex-head{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--emerald);margin-bottom:4px}
+.explain p{font-size:12px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+.ex-each{display:grid;gap:3px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+.ex-each li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:6px;font-size:11.2px;line-height:1.5;color:var(--ink-2);word-break:keep-all}
+.ex-each b{font-family:var(--font-mono);font-weight:400;font-size:10.5px;color:var(--line-2)}
+.quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.quiz-foot .hint{font-size:11px;color:var(--muted);line-height:1.5}
+.score-box{display:none;align-items:baseline;gap:6px}
+.graded .score-box{display:flex}
+.score-num{font-family:var(--font-mono);font-size:22px;font-weight:700;letter-spacing:-.03em;color:var(--emerald)}
+.score-cap{font-family:var(--font-mono);font-size:10.5px;color:var(--muted)}
+.retry{font-size:11px;color:var(--muted);text-decoration:underline;padding:2px 0}
+.retry[data-armed="1"]{color:var(--danger)}
+
+/* ── 무료 강의 링크 ─────────────────────── */
+.free-card{padding:0;overflow:hidden;margin-bottom:12px}
+.free-head{position:relative;display:flex;align-items:center;gap:10px;padding:14px 15px 12px;cursor:pointer;list-style:none;background:linear-gradient(180deg,var(--amber-soft),var(--paper-2) 92%)}
+.free-head::-webkit-details-marker{display:none}
+.free-head::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--amber)}
+.free-card[open] .free-head{border-bottom:1px solid var(--line)}
+.free-sum-main{min-width:0;flex:1}
+.fr-kicker{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--amber)}
+.free-head h3{font-family:var(--font-serif);font-size:16.5px;font-weight:600;letter-spacing:-.015em;margin-top:3px}
+.free-head p:not(.fr-kicker){margin-top:4px;font-size:11.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.free-chev{flex:none;font-size:10px;color:var(--muted);transition:transform .15s}
+.free-card[open] .free-chev{transform:rotate(180deg)}
+.free-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 15px;border-top:1px dashed var(--line);text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+.free-item:first-child{border-top:0}
+.free-tag{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.02em;padding:2px 6px;border-radius:4px;background:var(--amber-soft);color:var(--amber);margin-bottom:3px}
+.free-tag.b2{background:var(--emerald-soft);color:var(--emerald)}
+.free-t{font-size:12.8px;font-weight:700;letter-spacing:-.015em;line-height:1.45;word-break:keep-all}
+.free-m{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45;letter-spacing:-.01em}
+.free-go{flex:none;font-size:11px;font-weight:700;color:#f6f1e7;background:var(--navy);border-radius:9px;padding:7px 10px;letter-spacing:-.01em;white-space:nowrap}
+.free-go::after{content:' ↗';font-size:10px}
+@media (prefers-color-scheme: dark){ .free-go{background:var(--emerald);color:#0b1a16} }
+.free-note{padding:10px 15px 12px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.lec-links{display:grid;margin:8px 0 3px}
+.lec-links .free-item{padding:9px 0;border-top:1px dashed var(--line)}
+.lec-links .free-item:first-child{border-top:0}
+.goals.single{grid-template-columns:1fr}
+
+/* ── 하단 탭 ────────────────────────────── */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  background:var(--bar);border-top:1px solid var(--line);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  padding:6px 6px calc(5px + env(safe-area-inset-bottom));
+}
+.tabbar-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+.tab{display:grid;justify-items:center;gap:2px;padding:4px 2px 2px;color:var(--muted);border-radius:9px}
+.tab .no{font-family:var(--font-mono);font-size:13px;color:var(--line-2);line-height:1;transition:color .15s}
+.tab .lb{font-size:9.8px;letter-spacing:-.03em;white-space:nowrap}
+.tab.is-on{color:var(--ink);font-weight:600}
+.tab.is-on .no{color:var(--emerald)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="cover-main">
+        <p class="eyebrow">제50회 · 2027</p>
+        <h1>신체손해사정사 <span class="han">三</span>인 스터디</h1>
+        <p class="cover-sub">1차·2차 동차 준비 · 셋이 함께</p>
+      </div>
+      <div class="cover-date">
+        <span class="k">TODAY</span>
+        <span class="v" id="cover-today">—</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ① 홈 -->
+    <section class="panel" id="panel-home">
+      <div class="chapter">
+        <span class="chapter-no">01</span>
+        <div class="chapter-txt"><p>D-DAY &amp; ROADMAP</p><h2>1차 먼저 · 2차는 2월 10일부터</h2></div>
+      </div>
+
+      <div class="card dday-card">
+        <div class="dday-top">
+          <span class="kicker">시험까지</span>
+          <span class="today" id="today-line">—</span>
+        </div>
+        <div class="dday-grid">
+          <div class="dday-item">
+            <div class="dday-label">1차</div>
+            <div class="dday-num" id="dday-1">—</div>
+            <div class="dday-date" id="dday-1-date">2027.04.11 (일) 예상</div>
+          </div>
+          <div class="dday-item">
+            <div class="dday-label">2차</div>
+            <div class="dday-num" id="dday-2">—</div>
+            <div class="dday-date" id="dday-2-date">2027.07.25 (일) 예상</div>
+          </div>
+        </div>
+        <p class="dday-note">1차는 보통 4~5월, 2차는 7월입니다. 지금은 임시로 1차 4/11·2차 7/25로 계산하고, 제50회 공고가 나오면 확정 일자로 바꿔 드릴게요.</p>
+        <div class="bars">
+          <div class="bar-row"><span>로드맵</span><div class="bar"><i id="bar-road" style="background:var(--amber)"></i></div><b id="cnt-road">0/0</b></div>
+          <div class="bar-row"><span>회독</span><div class="bar"><i id="bar-prog" class="em"></i></div><b id="cnt-prog">0/0</b></div>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>프로젝트 전체 일정</h2><span class="sec-meta" id="proj-days">226일</span></div>
+      <div class="card tl-card">
+        <div class="tl-head">
+          <div>
+            <p class="tl-kicker">1차 집중 → 2차 PROJECT</p>
+            <p class="tl-title">2026.12 — 2027.07</p>
+          </div>
+          <div class="tl-now"><span>TODAY</span><b id="tl-today">—</b></div>
+        </div>
+        <div class="tl-bar" id="tl-bar"></div>
+        <div class="tl-marks" id="tl-marks"></div>
+        <ol class="tl-list" id="tl-list"></ol>
+        <div class="tl-foot">
+          <p id="tl-note">막대 길이는 실제 기간 비율입니다.</p>
+          <button type="button" class="tl-go" id="tl-go">오늘의 강의 →</button>
+        </div>
+      </div>
+
+      <div class="sec-head"><h2>월별 통합 로드맵</h2><span class="sec-meta" id="road-meta">3단계</span></div>
+      <div class="roadmap" id="roadmap"></div>
+
+      <div class="sec-head"><h2>33주 상세 진도표</h2><span class="sec-meta">12.08 — 07.25</span></div>
+      <div class="card wk-card" id="wk-card" data-open="1">
+        <button type="button" class="wk-toggle" id="wk-toggle" aria-expanded="true" aria-controls="wk-body">
+          <span class="wk-toggle-main">
+            <span class="k">WEEK BY WEEK</span>
+            <span class="ttl">1차 18주 → 2차 15주</span>
+          </span>
+          <span class="wk-sum" id="wk-sum">0/33</span>
+          <span class="wk-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="wk-bar"><i id="wk-bar"></i></div>
+        <div class="wk-body" id="wk-body"></div>
+        <p class="wk-note" id="wk-note">쪽수는 256쪽 요약집을 목차대로 4등분한 목표치예요. 그 주 분량만 맞추면 됩니다. 1차는 4/11, 2차는 7/25(예상) 기준. 2단계(02.10~)의 2차 기본강의·목차 정리는 이 표 밖에서 주 3시간으로 봅니다.</p>
+      </div>
+
+      <div class="sec-head"><h2>이번 주 루틴</h2><span class="sec-meta" id="week-meta-home">—</span></div>
+      <div class="card" id="routine-band">
+        <div class="bars" style="margin-top:0">
+          <div class="bar-row"><span>개인 1h</span><div class="bar"><i id="bar-solo" class="em"></i></div><b id="cnt-solo">0/7</b></div>
+          <div class="bar-row"><span>3인 90m</span><div class="bar"><i id="bar-group" style="background:var(--amber)"></i></div><b id="cnt-group">0/7</b></div>
+        </div>
+        <p class="dday-note" style="border-top:1px dashed var(--line)">평일 하루 1시간은 개인, 주중·주말 90분은 셋이서. <button type="button" class="btn ghost" id="goto-week" style="padding:0;font-size:11px;text-decoration:underline">③에서 체크하기</button></p>
+      </div>
+
+      <p class="foot-note">체크는 누르는 즉시 저장됩니다. 셋이 함께 보려면 오른쪽 위 ⋯ → 공유에서 초대하세요.</p>
+    </section>
+
+    <!-- ② 60일 개요 · 기출 -->
+    <section class="panel" id="panel-lecture" hidden>
+      <div class="chapter">
+        <span class="chapter-no">02</span>
+        <div class="chapter-txt"><p>60-DAY LECTURE</p><h2>60일 개요 &amp; 기출</h2></div>
+      </div>
+
+      <div id="free-card">
+        <details class="card free-card" open>
+          <summary class="free-head"><div class="free-sum-main">
+            <p class="fr-kicker">FREE LECTURE · 5</p>
+            <h3>1차 무료강의 5편</h3>
+            <p>돈 안 드는 강의로 3과목 뼈대부터. 그날 주제와 겹칠 때 한 편씩 들으면 됩니다.</p>
+          </div><span class="free-chev" aria-hidden="true">▼</span></summary>
+          <div class="free-list">
+            <a class="free-item" href="https://www.youtube.com/watch?v=DJ345X4PPfU" target="_blank" rel="noopener noreferrer">
+              <div><span class="free-tag">손해사정이론 · 기초</span><div class="free-t">손해보험·생명보험 기초 이론강의 1</div><div class="free-m">문제적보험 · 49분</div></div>
+              <span class="free-go">듣기</span>
+            </a>
+            <a class="free-item" href="https://www.youtube.com/watch?v=des2B1TbaPc" target="_blank" rel="noopener noreferrer">
+              <div><span class="free-tag">보험계약법</span><div class="free-t">상법 보험편 무료강의 — 제2강 보험계약의 요소</div><div class="free-m">경제TV 너무경 · 41분</div></div>
+              <span class="free-go">듣기</span>
+            </a>
+            <a class="free-item" href="https://www.youtube.com/watch?v=ltlS-sX6IQU" target="_blank" rel="noopener noreferrer">
+              <div><span class="free-tag b2">보험계약법 · 기출</span><div class="free-t">제49회 기출 28번 — 피해자의 직접청구권 해설</div><div class="free-m">박손사의 손해사정사 · 2026 기출</div></div>
+              <span class="free-go">듣기</span>
+            </a>
+            <a class="free-item" href="https://www.youtube.com/watch?v=GdbR4Q4g6o8" target="_blank" rel="noopener noreferrer">
+              <div><span class="free-tag">보험업법</span><div class="free-t">2026 손해사정사 1차 보험업법 기본이론 OT</div><div class="free-m">인스TV 김광준 교수 · 28분</div></div>
+              <span class="free-go">듣기</span>
+            </a>
+            <a class="free-item" href="https://www.sonsakorea.com/Lecture/Lecture_view2.asp?Lec_IDX=164419&amp;Lec_type=P&amp;cate_idx=1336010201&amp;link_idx=12908&amp;type=A" target="_blank" rel="noopener noreferrer">
+              <div><span class="free-tag b2">1차 무료특강 모음</span><div class="free-t">제49회 기출해설 &amp; 2027 합격전략설명회</div><div class="free-m">이패스손사 · 무료 특강 모음</div></div>
+              <span class="free-go">듣기</span>
+            </a>
+          </div>
+          <p class="free-note">누르면 앱 밖(유튜브 · 이패스손사)에서 열립니다. 손해사정이론 → 보험계약법 → 보험업법 순서가 60일 일정과 같아요.</p>
+        </details>
+      </div>
+
+      <div class="card">
+        <div class="sec-head sm"><h2>일차 선택</h2><span class="sec-meta" id="day-meta">Day 1 / 60</span></div>        <div class="dayrail" id="day-rail"></div>
+        <div class="bar-row"><span>학습</span><div class="bar"><i id="bar-day" class="em"></i></div><b id="cnt-day">0/60</b></div>
+      </div>
+
+      <div id="day-view"></div>
+    </section>
+
+    <!-- ③ 과목 진도 -->
+    <section class="panel" id="panel-progress" hidden>
+      <div class="chapter">
+        <span class="chapter-no">03</span>
+        <div class="chapter-txt"><p>PROGRESS</p><h2>과목별 회독</h2></div>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="차수 선택">
+        <button type="button" data-exam="1" class="is-on" role="tab" aria-selected="true">1차 · 3과목</button>
+        <button type="button" data-exam="2" role="tab" aria-selected="false">2차 신체 · 4과목</button>
+      </div>
+      <div class="sec-head sm"><h2 id="subj-total-label">1차 회독</h2><span class="sec-meta" id="subj-total">0/12</span></div>
+      <div class="subj-grid" id="subj-grid"></div>
+
+      <div class="sec-head"><h2>추천 교재</h2><span class="sec-meta">2027 기준</span></div>
+      <div class="rule-card">
+        <p class="rule-kicker">2차 주 교재 · TAP 1</p>
+        <h3>2차 교재는 여러 권 섞지 말고<br><em>딱 1권</em>으로 통일!</h3>
+        <div class="picks">
+          <div class="pick">
+            <div class="pk-top"><span class="pk-no">A</span><span class="pk-vol">844쪽</span></div>
+            <p class="pk-ttl">시대에듀 한권으로 끝내기</p>
+            <span class="pk-sub">신체 2차 기출문제해설 · 4과목 통합</span>
+            <span class="pk-why">기출과 해설이 한 권에 · 전과목을 한 번에 훑기 좋아요</span>
+          </div>
+          <div class="pick b">
+            <div class="pk-top"><span class="pk-no">B</span><span class="pk-vol">204쪽</span></div>
+            <p class="pk-ttl">박손사 사례·약술 풀이집</p>
+            <span class="pk-sub">2차 전과목 사례 및 약술 · 무료강의</span>
+            <span class="pk-why">얇아서 답안 구조를 빨리 잡기 좋아요</span>
+          </div>
+        </div>
+        <p class="rule-note">둘 중 <b>하나만 골라 끝까지</b>. 1차가 끝나는 <b>19주(4월 셋째 주)</b>에 정하고, 21주부터는 그 한 권만 봅니다. 두 권을 오가면 같은 문제를 두 번 푸는 셈이에요.</p>
+      </div>
+      <div class="card books">
+        <ul>
+          <li><span class="bk-tag">1차</span><span>2027 유튜버 바른손사 손해사정사 1차 8개년 기출문제집 (조윤 · 무료강의)</span></li>
+          <li><span class="bk-tag b2">2차</span><span>시대에듀 신체 2차 기출문제해설</span></li>
+          <li><span class="bk-tag b2">2차</span><span>박손사 사례·약술 풀이집</span></li>
+          <li><span class="bk-tag b2">2차</span><span>2026 유튜버 바른손사 신체손해사정사 2차 의학이론 (조윤 · 무료강의)</span></li>
+        </ul>
+      </div>
+
+      <div class="sec-head"><h2>1·2차 효과적인 공부법</h2><span class="sec-meta">8원칙</span></div>
+      <div class="card pr-group">
+        <div class="pr-head"><span class="pr-tag">1차</span><h3>객관식은 기출 지문으로 끝내기</h3><span class="pr-meta">4</span></div>
+        <div class="pr"><span class="pr-no">01</span><div class="pr-body"><b>과목 순서는 손사이론 → 계약법 → 업법</b><p>숫자·기한이 많은 보험업법은 휘발성이 커서 시험 직전에 가장 자주 돌리는 게 유리해요.</p></div></div>
+        <div class="pr"><span class="pr-no">02</span><div class="pr-body"><b>256쪽 요약집 1권 단권화</b><p>틀린 지문만 요약집 해당 페이지 여백에 옮겨 적기. 시험장엔 이 한 권만 들고 갑니다.</p></div></div>
+        <div class="pr"><span class="pr-no">03</span><div class="pr-body"><b>기출 <code>5개년 3회독</code></b><p>1차 객관식은 표현만 살짝 바뀌어 반복돼요. 지엽적인 문제보다 기출 지문 O/X를 확실히.</p></div></div>
+        <div class="pr"><span class="pr-no">04</span><div class="pr-body"><b>3인 스터디에서 오답을 말로 설명하기</b><p>매일 <code>08:00</code> 1시간은 개인 진도 10쪽. 모일 땐 각자 틀린 기출 5문제씩 서로 설명합니다.</p></div></div>
+      </div>
+
+      <div class="card pr-group t2">
+        <div class="pr-head"><span class="pr-tag t2">2차</span><h3>손으로 써내는 90분, 백지 훈련</h3><span class="pr-meta">4</span></div>
+        <div class="pr"><span class="pr-no">01</span><div class="pr-body"><b>눈으로만 보지 말고 손으로 백지 쓰기</b><p>"아는 것 같아도" 막상 백지 앞에서는 손이 멈춰요. 하루 약술 2개·사례 1개만이라도 직접.</p></div></div>
+        <div class="pr"><span class="pr-no">02</span><div class="pr-body"><b>약술은 키워드 목차만 암기</b><p><code>의의 · 요건 · 효과 · 예외</code> 큰 제목과 핵심 단어만 외우고 살은 그 자리에서 붙입니다.</p></div></div>
+        <div class="pr"><span class="pr-no">03</span><div class="pr-body"><b>계산 문제는 산식·근거 조항 적기</b><p>답이 조금 어긋나도 적용 법조·약관 조항과 계산 과정을 써 두면 부분점수를 크게 챙겨요.</p></div></div>
+        <div class="pr"><span class="pr-no">04</span><div class="pr-body"><b>3인 빨간펜 교차 채점</b><p>30분 타이머로 같이 쓴 뒤 답안지를 바꿔 빠진 키워드·근거를 짚어 주기. 남의 답안을 채점하면 내 답안이 늘어요.</p></div></div>
+      </div>
+    </section>
+
+    <!-- ④ 3인 스터디 -->
+    <section class="panel" id="panel-study" hidden>
+      <div class="chapter">
+        <span class="chapter-no">04</span>
+        <div class="chapter-txt"><p>STUDY ROOM</p><h2>셋이서 돌리는 시간</h2></div>
+      </div>
+
+      <div class="study-cols">
+      <div class="scol">
+      <div class="card">
+        <div class="sec-head sm"><h2>스터디원</h2><span class="sec-meta">눌러서 이름 변경</span></div>
+        <div class="members" id="members"></div>
+      </div>
+
+        <div class="card">
+          <div class="sec-head sm"><h2>이번 주 모임</h2><span class="sec-meta">90분</span></div>
+          <div class="meet-slot">
+            <div class="slot-top"><span class="slot-label">주중<em>하루</em></span></div>
+            <div class="days" data-days="1"></div>
+            <div class="time-row"><span>시간</span><input type="time" data-time="1" aria-label="주중 모임 시간"></div>
+          </div>
+          <div class="meet-slot">
+            <div class="slot-top"><span class="slot-label">주말<em>하루</em></span></div>
+            <div class="days" data-days="2"></div>
+            <div class="time-row"><span>시간</span><input type="time" data-time="2" aria-label="주말 모임 시간"></div>
+          </div>
+          <p class="meet-summary" id="meet-summary">아직 정하지 않았어요.</p>
+        </div>
+
+      <div class="card">
+        <div class="sec-head sm"><h2>주간 루틴</h2><span class="sec-meta" id="week-label">—</span></div>
+        <div class="week-head" id="week-head"></div>
+        <div class="week-row" id="row-solo">
+          <div class="rl">개인 1시간<em>평일 아침</em></div>
+        </div>
+        <div class="week-row" id="row-group">
+          <div class="rl">3인 90분<em>주중·주말</em></div>
+        </div>
+        <div class="week-foot">
+          <span>개인 <b id="w-solo">0/7</b></span>
+          <span>3인 <b id="w-group">0/7</b></span>
+        </div>
+        <p class="grade-note">평일 1시간은 08:00 손사 스터디 시간에 붙이면 따로 안 챙겨도 돼요.</p>
+      </div>
+      </div>
+
+      <div class="scol">
+      <div class="card">
+        <div class="sec-head sm"><h2>과목 · 발제자</h2><span class="sec-meta" id="assign-count">0건</span></div>
+        <form class="assign-form" id="assign-form">
+          <select id="assign-subject" aria-label="과목"></select>
+          <select id="assign-who" aria-label="발제자"></select>
+          <button type="submit" aria-label="발제 배정 추가">+</button>
+        </form>
+        <ul class="assign-list" id="assign-list"></ul>
+      </div>
+
+      <div class="card timer-card" id="timer-card">
+        <div class="sec-head sm"><h2>실전 백지 쓰기</h2><span class="sec-meta">타임어택</span></div>
+        <div class="presets">
+          <button type="button" data-min="30" class="is-on">30분 · 백지 테스트</button>
+          <button type="button" data-min="90">90분 · 실전 1교시</button>
+        </div>
+        <div class="timer" id="timer">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="54"></circle>
+            <circle class="prog" id="ring-prog" cx="60" cy="60" r="54"
+                    stroke-dasharray="339.292" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="timer-face">
+            <div class="timer-num" id="timer-num">30:00</div>
+            <div class="timer-sub" id="timer-sub">30분 · 백지 테스트</div>
+          </div>
+        </div>
+        <div class="timer-actions">
+          <button type="button" class="btn pri" id="btn-start">시작</button>
+          <button type="button" class="btn" id="btn-reset">리셋</button>
+        </div>
+        <p class="timer-hint" id="timer-hint">목차와 키워드만, 교재 덮고</p>
+      </div>
+
+      <div class="card">
+        <div class="sec-head sm"><h2>3인 교차 채점</h2><span class="sec-meta">서로 바꿔서</span></div>
+        <div id="grade-table"></div>
+        <p class="grade-note">키워드·계산 근거·목차 중 빠진 칸이 다음 백지의 목표예요.</p>
+      </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ⑤ 키워드 · 오답 -->
+    <section class="panel" id="panel-notes" hidden>
+      <div class="chapter">
+        <span class="chapter-no">05</span>
+        <div class="chapter-txt"><p>KEYWORDS &amp; MISTAKES</p><h2>약술 키워드 노트</h2></div>
+      </div>
+
+      <div class="card">
+        <div class="notes-head">
+          <h2>노트 <span class="sec-meta" id="note-count"></span></h2>
+          <button type="button" class="btn ghost" id="note-toggle" style="padding:4px 0">+ 새 노트</button>
+        </div>
+
+        <form class="note-form" id="note-form" hidden>
+          <div class="tag-picker" id="tag-picker"></div>
+          <input type="text" id="note-title" placeholder="키워드 · 공식 이름" maxlength="60">
+          <textarea id="note-memo" rows="3" placeholder="한 줄 정리 · 계산 근거 · 틀린 이유"></textarea>
+          <div class="note-form-actions">
+            <span class="form-err" id="note-err"></span>
+            <button type="submit" class="btn pri" style="padding:8px 18px">저장</button>
+          </div>
+        </form>
+
+        <div class="filter-row" id="filters"></div>
+        <div class="notes" id="notes"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar">
+    <div class="tabbar-inner">
+      <button type="button" class="tab is-an" data-tab="home" aria-selected="true"><span class="no">①</span><span class="lb">홈</span></button>
+      <button type="button" class="tab" data-tab="lecture" aria-selected="false"><span class="no">②</span><span class="lb">60일 개요</span></button>
+      <button type="button" class="tab" data-tab="progress" aria-selected="false"><span class="no">③</span><span class="lb">과목 진도</span></button>
+      <button type="button" class="tab" data-tab="study" aria-selected="false"><span class="no">④</span><span class="lb">스터디</span></button>
+      <button type="button" class="tab" data-tab="notes" aria-selected="false"><span class="no">⑤</span><span class="lb">오답 노트</span></button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ───────── 저장 ───────── */
+var K = {
+  member: function(i){ return 'study_member_' + i; },
+  meetDay: function(s){ return 'study_meet_' + s + '_day'; },
+  meetTime: function(s){ return 'study_meet_' + s + '_time'; },
+  road: function(p,c,i){ return 'study_road_' + p + '_' + c + '_' + i; },
+  prog: function(s,r){ return 'study_prog_' + s + '_' + r; },
+  week: function(row,d){ return 'study_week_' + row + '_' + d; },
+  weekChk: function(n){ return 'study_week_chk_' + n; },
+  assignIds: 'study_assign_ids',
+  assign: function(id,f){ return 'study_assign_' + id + '_' + f; },
+  grade: function(c,m){ return 'study_grade_' + c + '_' + m; },
+  noteIds: 'study_note_ids',
+  note: function(id){ return 'study_note_' + id; },
+  timerPreset: 'study_timer_preset',
+  dayAns: function(d,i){ return 'study_day' + d + '_q' + i; },
+  dayScore: function(d){ return 'study_day' + d + '_score'; },
+  dayDone: function(d){ return 'study_day' + d + '_done'; }
+};
+var store = {
+  raw: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  str: function(k,d){ var v = store.raw(k); return v === null ? d : v; },
+  bool: function(k,d){ var v = store.raw(k); return v === null ? d : v === '1'; },
+  num: function(k,d){ var v = store.raw(k); var n = v === null ? NaN : Number(v); return isFinite(n) ? n : d; },
+  json: function(k,d){ var v = store.raw(k); if (v === null) return d; try { return JSON.parse(v); } catch(e){ return d; } },
+  set: function(k,v){ try { localStorage.setItem(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); } catch(e){} },
+  setJson: function(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del: function(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function $(sel, root){ return (root || document).querySelector(sel); }
+function debounce(fn, ms){
+  var t; return function(){ var a = arguments, self = this; clearTimeout(t); t = setTimeout(function(){ fn.apply(self, a); }, ms); };
+}
+
+/* ───────── 날짜 ───────── */
+var WEEK = ['일','월','화','수','목','금','토'];
+var EXAM = { first: '2027-04-11', second: '2027-07-25' };
+function parseYMD(s){ var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function today0(){ var d = new Date(); d.setHours(0,0,0,0); return d; }
+function ddayOf(s){ return Math.round((parseYMD(s) - today0()) / 86400000); }
+function ddayText(s){
+  var n = ddayOf(s);
+  return n > 0 ? 'D-' + n : (n === 0 ? 'D-DAY' : 'D+' + (-n));
+}
+function mdText(d){ return pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+function dateLong(s){ var d = parseYMD(s); return s.replace(/-/g, '.') + ' (' + WEEK[d.getDay()] + ')'; }
+function isoToday(){ var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+/* ───────── 데이터 ───────── */
+var SUBJECTS = {
+  '1': [
+    { id:'law',      no:'01', name:'보험업법',      note:'조문 · 과태료 숫자' },
+    { id:'contract', no:'02', name:'보험계약법',    note:'판례 · 고지의무' },
+    { id:'theory',   no:'03', name:'손해사정이론',  note:'손해액 · 계산' }
+  ],
+  '2': [
+    { id:'medical',   no:'01', name:'의학이론',                 note:'진단 · 후유장해' },
+    { id:'liability', no:'02', name:'책임·근로자재해보상보험',  note:'배상책임 · 재해보상' },
+    { id:'third',     no:'03', name:'제3보험',                   note:'실손 · 상해 · 질병' },
+    { id:'auto',      no:'04', name:'자동차보험 대인·자손',      note:'대인 · 자손 계산' }
+  ]
+};
+var ROUNDS = [['r1','1회독'],['r2','2회독'],['r3','3회독'],['exam','기출']];
+
+var ROADMAP = [
+  {
+    months:'12.12 — 02.09 · 60일', title:'1단계 · 1차 집중', lead:'첫 2개월은 1차에만 — 60일 개요를 끝까지, 2차는 아직 열지 않습니다',
+    lblA:'1차 60일', lblB:'',
+    a:[
+      '60일 개요 완주 — 하루 1주제 (Day 1~60)',
+      '손해사정이론 20일 (12.12–12.31)',
+      '보험계약법 22일 (01.01–01.22)',
+      '보험업법·통합 18일 (01.23–02.09)',
+      '무료강의 5편 듣기 — ② 탭 링크',
+      '1차 기출 맛보기 1회 (2024~2026)'
+    ],
+    b:[]
+  },
+  {
+    months:'02.10 — 1차 시험', title:'2단계 · 1차 마무리 + 2차 시작', lead:'2개월 채운 뒤 — 기출·모의고사로 1차를 닫고, 2차를 주 3시간으로 엽니다',
+    lblA:'1차 마무리', lblB:'2차 시작',
+    a:[ '2027 핵심요약집 2회독', '1차 기출 5개년 3회독', '조문·숫자 암기카드 매일 10분', '모의고사 2회 (시간 재고)' ],
+    b:[ '의학이론 기본강의 완강 (주 3시간)', '책임·제3보험·자동차 목차 정리', '2차 기출문제해설 1회독 착수', '약술 목차 백지 주 1회' ]
+  },
+  {
+    months:'1차 후 — 7월', title:'3단계 · 2차 집중', lead:'1차 가채점 뒤 2차 4과목 — 기출 2회독과 90분 실전',
+    lblA:'1차 마감', lblB:'2차 집중',
+    a:[ '1차 가채점 · 오답 정리', '1차 합격자 발표 확인 (6월)' ],
+    b:[ '2차 4과목 기출 1회독', '2차 4과목 기출 2회독', '사례·계산 풀이 (박손사)', '약술 백지 주 2회', '실전 1교시 90분 주 3회', '시험장 · 준비물 확인' ]
+  }
+];
+
+var TAGS = [
+  { id:'law', short:'보험업법', exam:1 },
+  { id:'contract', short:'보험계약법', exam:1 },
+  { id:'theory', short:'손해사정이론', exam:1 },
+  { id:'medical', short:'의학이론', exam:2 },
+  { id:'liability', short:'책임·근로', exam:2 },
+  { id:'third', short:'제3보험', exam:2 },
+  { id:'auto', short:'자동차', exam:2 }
+];
+var SEED_NOTES = {
+  seed_auto:  { id:'seed_auto',  tag:'auto',    title:'과실상계는 한도보다 먼저', memo:'손해액 확정 → 과실상계 → 보험금 한도 순서. 한도부터 비교하면 답이 틀어짐. 대인배상Ⅱ는 자기부담금 없음.', at:'2026-12-08' },
+  seed_slr:   { id:'seed_slr',   tag:'medical', title:'SLR (하지직거상검사)',      memo:'요추 추간판탈출증 의심. 앙와위에서 30~70도에 방사통이 재현되면 양성. 감각·근력 저하 부위도 같이 본다.', at:'2026-12-08' },
+  seed_silbi: { id:'seed_silbi', tag:'third',   title:'실손 4세대 자기부담률',     memo:'급여 20% · 비급여 30% 기준. 3대 비급여(도수·주사·MRI)는 특약 한도가 따로 — 가입 시점 약관 확인.', at:'2026-12-08' }
+};
+var MEMBER_DEFAULT = ['하영','스터디원 2','스터디원 3'];
+var members = [1,2,3].map(function(i){ return store.str(K.member(i), MEMBER_DEFAULT[i-1]); });
+var displayName = function(i){ var v = (members[i] || '').trim(); return v || ('스터디원 ' + (i + 1)); };
+var initial = function(s){ var t = String(s || '').trim(); return t ? t.charAt(0) : '·'; };
+
+function subjectById(id){
+  var keys = ['1','2'];
+  for (var k = 0; k < keys.length; k++){
+    var arr = SUBJECTS[keys[k]];
+    for (var i = 0; i < arr.length; i++){ if (arr[i].id === id) return arr[i]; }
+  }
+  return null;
+}
+function tagById(id){
+  for (var i = 0; i < TAGS.length; i++){ if (TAGS[i].id === id) return TAGS[i]; }
+  return null;
+}
+
+/* ───────── ① 홈 ───────── */
+function phaseNow(){
+  var t = isoToday();
+  if (t <= '2027-02-09') return 0;
+  if (t <= EXAM.first) return 1;
+  if (t <= EXAM.second) return 2;
+  return -1;
+}
+function roadTotal(){
+  var n = 0;
+  ROADMAP.forEach(function(p){ n += p.a.length + p.b.length; });
+  return n;
+}
+function roadDone(){
+  var n = 0;
+  ROADMAP.forEach(function(p, pi){
+    p.a.forEach(function(_, i){ if (store.bool(K.road(pi,'a',i), false)) n++; });
+    p.b.forEach(function(_, i){ if (store.bool(K.road(pi,'b',i), false)) n++; });
+  });
+  return n;
+}
+
+function renderCover(){
+  var d = new Date();
+  $('#cover-today').textContent = mdText(d) + ' ' + WEEK[d.getDay()];
+  $('#today-line').textContent = dateLong(isoToday()).replace(/-/g,'.');
+  $('#dday-1').textContent = ddayText(EXAM.first);
+  $('#dday-2').textContent = ddayText(EXAM.second);
+  $('#dday-1-date').textContent = dateLong(EXAM.first) + ' 예상';
+  $('#dday-2-date').textContent = dateLong(EXAM.second) + ' 예상';
+}
+
+function renderRoadmap(){
+  var now = phaseNow();
+  var html = ROADMAP.map(function(ph, p){
+    var doneA = ph.a.map(function(_, i){ return store.bool(K.road(p,'a',i), false); });
+    var doneB = ph.b.map(function(_, i){ return store.bool(K.road(p,'b',i), false); });
+    var n = doneA.filter(Boolean).length + doneB.filter(Boolean).length;
+    var total = ph.a.length + ph.b.length;
+    var col = function(list, done, c, cls){
+      if (!list || !list.length) return '';
+      var lab = c === 'a' ? (ph.lblA || '1차') : (ph.lblB || '2차');
+      return '<div class="goal ' + cls + '">' +
+        '<div class="goal-head"><span class="gchip ' + cls + '">' + esc(lab) + '</span>' +
+        '<span class="gcount" data-gcount="' + p + c + '">' + done.filter(Boolean).length + '/' + list.length + '</span></div>' +
+        '<ul class="ticks">' + list.map(function(it, i){
+          return '<li><button type="button" class="tick" data-key="' + K.road(p,c,i) + '" data-p="' + p + '" data-c="' + c + '"' +
+            ' aria-pressed="' + (done[i] ? 'true' : 'false') + '"><span class="box" aria-hidden="true"></span>' +
+            '<span class="tick-text">' + esc(it) + '</span></button></li>';
+        }).join('') + '</ul></div>';
+    };
+    var single = !(ph.b && ph.b.length);
+    return '<div class="phase' + (p === now ? ' is-now' : '') + '" data-p="' + p + '">' +
+      '<div class="phase-rail"><span class="phase-no">' + pad(p + 1) + '</span></div>' +
+      '<div class="phase-body' + (n === total ? ' is-done' : '') + '" data-pbody="' + p + '">' +
+        '<div class="phase-head"><div><p class="phase-months">' + esc(ph.months) + '</p><h3>' + esc(ph.title) + '</h3></div>' +
+          '<div class="phase-side">' + (p === now ? '<span class="now-chip">지금</span>' : '') +
+          '<span class="stamp" aria-hidden="true">完</span>' +
+          '<span class="phase-count" data-pcount="' + p + '">' + n + '/' + total + '</span></div></div>' +
+        '<p class="phase-lead">' + esc(ph.lead) + '</p>' +
+        '<div class="goals' + (single ? ' single' : '') + '">' + col(ph.a, doneA, 'a', 'g1') + col(ph.b, doneB, 'b', 'g2') + '</div>' +
+      '</div></div>';
+  }).join('');
+  $('#roadmap').innerHTML = html;
+  refreshRoadTotals();
+}
+
+function refreshRoad(){
+  var done = roadDone();
+  ROADMAP.forEach(function(ph, p){
+    var n = 0;
+    var cols = ['a','b'];
+    cols.forEach(function(c){
+      var list = ph[c], on = 0;
+      list.forEach(function(_, i){ if (store.bool(K.road(p,c,i), false)) on++; });
+      n += on;
+      var g = document.querySelector('[data-gcount="' + p + c + '"]');
+      if (g) g.textContent = on + '/' + list.length;
+    });
+    var total = ph.a.length + ph.b.length;
+    var body = document.querySelector('[data-pbody="' + p + '"]');
+    if (body) body.classList.toggle('is-done', n === total);
+    var cnt = document.querySelector('[data-pcount="' + p + '"]');
+    if (cnt) cnt.textContent = n + '/' + total;
+  });
+  refreshRoadTotals();
+}
+
+function refreshRoadTotals(){
+  var t = roadTotal(), d = roadDone();
+  var bar = $('#bar-road'); if (bar) bar.style.width = (t ? Math.round(d / t * 100) : 0) + '%';
+  var c = $('#cnt-road'); if (c) c.textContent = d + '/' + t;
+  var meta = $('#road-meta'); if (meta) meta.textContent = ROADMAP.length + '단계 · ' + d + '/' + t;
+  refreshProgTotals();
+}
+
+$('#roadmap').addEventListener('click', function(e){
+  var b = e.target.closest('.tick'); if (!b) return;
+  var v = b.getAttribute('aria-pressed') !== 'true';
+  store.set(b.dataset.key, v);
+  b.setAttribute('aria-pressed', v ? 'true' : 'false');
+  refreshRoad();
+});
+
+/* ───────── 33주 상세 진도표 ───────── */
+var WK_PHASES = [
+  { id:1, exam:1, name:'1회독 · 256쪽 완독', range:'W01–W04' },
+  { id:2, exam:1, name:'2회독 + 기출 5개년', range:'W05–W09' },
+  { id:3, exam:1, name:'3회독 + 1권 단권화', range:'W10–W14' },
+  { id:4, exam:1, name:'모의고사 + 파이널', range:'W15–W18' },
+  { id:5, exam:2, name:'2차 전환 · 교재 세팅', range:'W19–W20' },
+  { id:6, exam:2, name:'4과목 기출 1회독', range:'W21–W26' },
+  { id:7, exam:2, name:'2회독 + 사례·약술', range:'W27–W29' },
+  { id:8, exam:2, name:'90분 실전 타임어택', range:'W30–W33' }
+];
+var WK_WEEKS = [
+  { p:1, d:'12.08–12.14', g:'1회독 · 손해사정이론 p.1~64' },
+  { p:1, d:'12.15–12.21', g:'1회독 · 보험계약법 p.65~128' },
+  { p:1, d:'12.22–12.28', g:'1회독 · 보험업법 p.129~192' },
+  { p:1, d:'12.29–01.04', g:'1회독 마무리 · 전체 복습 p.193~256' },
+  { p:2, d:'01.05–01.11', g:'2회독 손사이론 + 기출 2026년' },
+  { p:2, d:'01.12–01.18', g:'2회독 계약법 + 기출 2025년' },
+  { p:2, d:'01.19–01.25', g:'2회독 업법 + 기출 2024년' },
+  { p:2, d:'01.26–02.01', g:'2회독 전체 훑기 + 기출 2023년' },
+  { p:2, d:'02.02–02.08', g:'2회독 마무리 + 기출 2022년 · 빈출 문장 형광펜' },
+  { p:3, d:'02.09–02.15', g:'3회독 손사이론 + 숫자·기한 정리' },
+  { p:3, d:'02.16–02.22', g:'3회독 계약법 + 판례 여백 정리' },
+  { p:3, d:'02.23–03.01', g:'3회독 업법 + 1차 원서접수 (2/24~27 예상)' },
+  { p:3, d:'03.02–03.08', g:'기출 5개년 2회독 + 단권화 마무리' },
+  { p:3, d:'03.09–03.15', g:'약한 과목 집중 + 요약집 여백만 다시' },
+  { p:4, d:'03.16–03.22', g:'모의고사 1회 (80분+40분) + 오답 정리' },
+  { p:4, d:'03.23–03.29', g:'모의고사 2회 + 기출 5개년 3회독' },
+  { p:4, d:'03.30–04.05', g:'4회독 파이널 · 형광펜 친 곳만' },
+  { p:4, d:'04.06–04.11', g:'1차 시험 주간 · 형광펜 3번 → 4/11 1차 시험' },
+  { p:5, d:'04.12–04.18', g:'1차 가채점 · 2차 교재 1권 펼치기' },
+  { p:5, d:'04.19–04.25', g:'4과목 목차·기출 경향 훑기 · 답안지·계산기 준비' },
+  { p:6, d:'04.26–05.02', g:'의학이론 기출 1회독 · 주 2회 발제 + 30분 백지' },
+  { p:6, d:'05.03–05.09', g:'책임·근로자재해보상 기출 1회독' },
+  { p:6, d:'05.10–05.16', g:'제3보험 기출 1회독' },
+  { p:6, d:'05.17–05.23', g:'자동차보험(대인·자손) 기출 1회독' },
+  { p:6, d:'05.24–05.30', g:'밀린 과목 마무리 · 1차 발표 (5/29 예상)' },
+  { p:6, d:'05.31–06.06', g:'4과목 기출 1회독 완료 · 오답 키워드 카드 · 2차 접수(6월 초 예상)' },
+  { p:7, d:'06.07–06.13', g:'2회독 의학·책임근재 + 사례·약술 전반' },
+  { p:7, d:'06.14–06.20', g:'2회독 제3보험·자보 + 사례·약술 후반 · 계산 산식' },
+  { p:7, d:'06.21–06.27', g:'약술 키워드 목차 암기 + 3인 교차 채점' },
+  { p:8, d:'06.28–07.04', g:'90분 모의 1회 (4교시) + 채점' },
+  { p:8, d:'07.05–07.11', g:'90분 모의 2회 + 약한 과목 보강' },
+  { p:8, d:'07.12–07.18', g:'90분 모의 3회 + 틀린 키워드만 정리' },
+  { p:8, d:'07.19–07.25', g:'2차 시험 주간 · 약술 키워드·공식만 → 7/25 2차 시험' }
+];
+var WK_TOTAL = WK_WEEKS.length;
+function currentWeek(){
+  var diff = Math.floor((today0() - parseYMD('2026-12-08')) / 86400000);
+  if (diff < 0) return 0;
+  var n = Math.floor(diff / 7) + 1;
+  return n <= WK_TOTAL ? n : 0;
+}
+function wkDone(){
+  var n = 0;
+  for (var i = 1; i <= WK_TOTAL; i++){ if (store.bool(K.weekChk(i), false)) n++; }
+  return n;
+}
+function renderWeeks(){
+  var now = currentWeek();
+  var html = WK_PHASES.map(function(ph){
+    var rows = '';
+    WK_WEEKS.forEach(function(w, idx){
+      if (w.p !== ph.id) return;
+      var n = idx + 1;
+      var on = store.bool(K.weekChk(n), false);
+      rows += '<div class="wk-row' + (n === now ? ' is-now' : '') + '" data-n="' + n + '" data-done="' + (on ? '1' : '0') + '">' +
+        '<button type="button" class="wk-tick" data-n="' + n + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + n + '주차 완료"></button>' +
+        '<div class="wk-main"><div class="wk-top"><span class="wk-no">W' + pad(n) + '</span>' +
+        '<span class="wk-date">' + esc(w.d) + '</span>' +
+        (n === now ? '<span class="wk-now">지금</span>' : '') + '</div>' +
+        '<p class="wk-goal">' + esc(w.g) + '</p></div></div>';
+    });
+    return '<div class="wk-phase' + (ph.exam === 2 ? ' t2' : '') + '">' +
+      '<div class="wk-ph-head"><span class="wk-ph-no">' + (ph.exam === 1 ? '1차' : '2차') + '</span>' +
+      '<h4>' + esc(ph.name) + '</h4><span class="wk-ph-wk">' + esc(ph.range) + '</span></div>' +
+      rows + '</div>';
+  }).join('');
+  $('#wk-body').innerHTML = html;
+  refreshWeeks();
+}
+function refreshWeeks(){
+  var d = wkDone();
+  var s = $('#wk-sum'); if (s) s.textContent = d + '/' + WK_TOTAL;
+  var b = $('#wk-bar'); if (b) b.style.width = Math.round(d / WK_TOTAL * 100) + '%';
+}
+function setWkOpen(open){
+  var card = $('#wk-card'); if (!card) return;
+  card.setAttribute('data-open', open ? '1' : '0');
+  var body = $('#wk-body'); if (body) body.hidden = !open;
+  var t = $('#wk-toggle'); if (t) t.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+$('#wk-toggle').addEventListener('click', function(){
+  var open = $('#wk-card').getAttribute('data-open') !== '1';
+  setWkOpen(open);
+  try { sessionStorage.setItem('study_wk_open', open ? '1' : '0'); } catch(e){}
+});
+$('#wk-body').addEventListener('click', function(e){
+  var row = e.target.closest('.wk-row'); if (!row) return;
+  var n = Number(row.dataset.n);
+  var v = row.getAttribute('data-done') !== '1';
+  store.set(K.weekChk(n), v);
+  row.setAttribute('data-done', v ? '1' : '0');
+  var t = row.querySelector('.wk-tick');
+  if (t) t.setAttribute('aria-pressed', v ? 'true' : 'false');
+  refreshWeeks();
+});
+
+/* ───────── ② 과목 진도 ───────── */
+var activeExam = '1';
+function renderSubjects(){
+  var list = SUBJECTS[activeExam];
+  $('#subj-grid').innerHTML = list.map(function(s){
+    var done = ROUNDS.map(function(r){ return store.bool(K.prog(s.id, r[0]), false); });
+    var pct = Math.round(done.filter(Boolean).length / ROUNDS.length * 100);
+    return '<article class="subj" data-subj="' + s.id + '">' +
+      '<div class="subj-top"><span class="subj-no">' + s.no + '</span><h3>' + esc(s.name) + '</h3>' +
+      '<span class="subj-pct" data-pct="' + s.id + '">' + pct + '%</span></div>' +
+      '<p class="subj-note">' + esc(s.note) + '</p>' +
+      '<div class="rounds">' + ROUNDS.map(function(r, i){
+        return '<button type="button" class="round" data-key="' + K.prog(s.id, r[0]) + '" data-subj="' + s.id + '"' +
+          ' aria-pressed="' + (done[i] ? 'true' : 'false') + '">' + r[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="mini-bar"><i data-bar="' + s.id + '" style="width:' + pct + '%"></i></div>' +
+    '</article>';
+  }).join('');
+  refreshProgTotals();
+}
+function refreshProgTotals(){
+  var total = 0, done = 0;
+  ['1','2'].forEach(function(k){
+    SUBJECTS[k].forEach(function(s){
+      ROUNDS.forEach(function(r){
+        total++;
+        if (store.bool(K.prog(s.id, r[0]), false)) done++;
+      });
+    });
+  });
+  var bar = $('#bar-prog'); if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  var c = $('#cnt-prog'); if (c) c.textContent = done + '/' + total;
+
+  var list = SUBJECTS[activeExam], t2 = list.length * 4, d2 = 0;
+  list.forEach(function(s){
+    var n = 0;
+    ROUNDS.forEach(function(r){ if (store.bool(K.prog(s.id, r[0]), false)) n++; });
+    d2 += n;
+    var pct = Math.round(n / 4 * 100);
+    var p = document.querySelector('[data-pct="' + s.id + '"]');
+    if (p) p.textContent = pct + '%';
+    var b = document.querySelector('[data-bar="' + s.id + '"]');
+    if (b) b.style.width = pct + '%';
+  });
+  var tl = $('#subj-total'); if (tl) tl.textContent = d2 + '/' + t2;
+  var lab = $('#subj-total-label'); if (lab) lab.textContent = (activeExam === '1' ? '1차' : '2차 신체') + ' 회독';
+}
+$('#subj-grid').addEventListener('click', function(e){
+  var b = e.target.closest('.round'); if (!b) return;
+  var v = b.getAttribute('aria-pressed') !== 'true';
+  store.set(b.dataset.key, v);
+  b.setAttribute('aria-pressed', v ? 'true' : 'false');
+  refreshProgTotals();
+});
+Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(btn){
+  btn.addEventListener('click', function(){
+    activeExam = btn.dataset.exam;
+    Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(x){
+      var on = x === btn;
+      x.classList.toggle('is-on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderSubjects();
+  });
+});
+
+/* ───────── ③ 스터디원 · 모임 ───────── */
+function renderMembers(){
+  $('#members').innerHTML = [0,1,2].map(function(i){
+    return '<label class="member"><span class="avat" data-avat="' + i + '">' + esc(initial(displayName(i))) + '</span>' +
+      '<input type="text" value="' + esc(members[i]) + '" data-member="' + (i + 1) + '" maxlength="10" ' +
+      'aria-label="스터디원 ' + (i + 1) + ' 이름" autocomplete="off" spellcheck="false"></label>';
+  }).join('');
+}
+var saveMember = debounce(function(idx, value){
+  store.set(K.member(idx + 1), value);
+}, 250);
+$('#members').addEventListener('input', function(e){
+  var inp = e.target.closest('input[data-member]'); if (!inp) return;
+  var idx = Number(inp.dataset.member);
+  members[idx - 1] = inp.value;
+  var av = document.querySelector('[data-avat="' + (idx - 1) + '"]');
+  if (av) av.textContent = initial(displayName(idx - 1));
+  renderGrades();
+  fillAssignSelects();
+  renderAssigns();
+  saveMember(idx - 1, inp.value);
+});
+
+function slotState(slot){
+  return { day: store.str(K.meetDay(slot), ''), time: store.str(K.meetTime(slot), '') };
+}
+function renderMeet(){
+  [1,2].forEach(function(slot){
+    var box = document.querySelector('.days[data-days="' + slot + '"]');
+    var st = slotState(slot);
+    box.innerHTML = WEEK.map(function(d){
+      return '<button type="button" data-slot="' + slot + '" data-day="' + d + '"' +
+        ' class="' + (st.day === d ? 'is-on' : '') + '" aria-pressed="' + (st.day === d ? 'true' : 'false') + '">' + d + '</button>';
+    }).join('');
+    var t = document.querySelector('input[data-time="' + slot + '"]');
+    if (t) t.value = st.time;
+  });
+  renderMeetSummary();
+  renderWeek();
+}
+function renderMeetSummary(){
+  var a = slotState(1), b = slotState(2);
+  var part = function(label, st){
+    if (!st.day) return '';
+    return label + ' <b>' + st.day + (st.time ? ' ' + st.time : '') + '</b>';
+  };
+  var bits = [part('주중', a), part('주말', b)].filter(Boolean);
+  var el = $('#meet-summary');
+  if (!bits.length){ el.textContent = '아직 정하지 않았어요. 요일과 시간을 정해 두면 주간 루틴에 표시돼요.'; return; }
+  el.innerHTML = bits.join(' <span style="color:var(--line-2)">·</span> ') + ' <span style="color:var(--muted)">(90분)</span>';
+}
+Array.prototype.forEach.call(document.querySelectorAll('.days'), function(box){
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('button[data-day]'); if (!b) return;
+    var slot = b.dataset.slot, day = b.dataset.day;
+    var cur = store.str(K.meetDay(slot), '');
+    var next = cur === day ? '' : day;
+    store.set(K.meetDay(slot), next);
+    renderMeet();
+  });
+});
+Array.prototype.forEach.call(document.querySelectorAll('input[data-time]'), function(inp){
+  inp.addEventListener('change', function(){
+    store.set(K.meetTime(inp.dataset.time), inp.value);
+    renderMeetSummary();
+  });
+});
+
+/* ───────── 주간 루틴 ───────── */
+function weekDays(){
+  var base = today0();
+  var dow = base.getDay();               // 0=일
+  var offsetToMon = (dow + 6) % 7;       // 월요일부터
+  var monday = new Date(base); monday.setDate(base.getDate() - offsetToMon);
+  var out = [];
+  for (var i = 0; i < 7; i++){
+    var d = new Date(monday); d.setDate(monday.getDate() + i);
+    out.push(d);
+  }
+  return out;
+}
+function renderWeek(){
+  var days = weekDays();
+  var st1 = slotState(1), st2 = slotState(2);
+  var meetDays = [st1.day, st2.day];
+  $('#week-label').textContent = mdText(days[0]) + ' ~ ' + mdText(days[6]);
+  $('#week-head').innerHTML = '<span></span>' + days.map(function(d){
+    var w = WEEK[d.getDay()];
+    return '<span class="d' + (meetDays.indexOf(w) >= 0 ? ' is-meet' : '') + '">' + w + '<b>' + d.getDate() + '</b></span>';
+  }).join('');
+
+  // 월~일 순서
+  var order = [1,2,3,4,5,6,0];
+  var solo = $('#row-solo'), group = $('#row-group');
+  var htmlSolo = '<div class="rl">개인 1시간<em>평일 아침</em></div>';
+  var htmlGroup = '<div class="rl">3인 90분<em>주중·주말</em></div>';
+  order.forEach(function(dow, i){
+    var iso = days[i].getFullYear() + '-' + pad(days[i].getMonth() + 1) + '-' + pad(days[i].getDate());
+    htmlSolo += cellHtml('solo', iso, WEEK[dow]);
+    htmlGroup += cellHtml('group', iso, WEEK[dow]);
+  });
+  solo.innerHTML = htmlSolo;
+  group.innerHTML = htmlGroup;
+  refreshWeekTotals();
+}
+function cellHtml(row, iso, dow){
+  var on = store.bool(K.week(row, iso), false);
+  return '<button type="button" class="cell" data-row="' + row + '" data-day="' + iso + '"' +
+    ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + dow + '요일 ' + (row === 'solo' ? '개인 1시간' : '3인 90분') + '">✓</button>';
+}
+function refreshWeekTotals(){
+  var s = 0, g = 0;
+  weekDays().forEach(function(d){
+    var iso = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    if (store.bool(K.week('solo', iso), false)) s++;
+    if (store.bool(K.week('group', iso), false)) g++;
+  });
+  var w1 = $('#w-solo'); if (w1) w1.textContent = s + '/7';
+  var w2 = $('#w-group'); if (w2) w2.textContent = g + '/7';
+  var b1 = $('#bar-solo'); if (b1) b1.style.width = Math.round(s / 7 * 100) + '%';
+  var b2 = $('#bar-group'); if (b2) b2.style.width = Math.round(g / 7 * 100) + '%';
+  var c1 = $('#cnt-solo'); if (c1) c1.textContent = s + '/7';
+  var c2 = $('#cnt-group'); if (c2) c2.textContent = g + '/7';
+  var hm = $('#week-meta-home'); if (hm) hm.textContent = mdText(weekDays()[0]) + ' ~ ' + mdText(weekDays()[6]);
+}
+Array.prototype.forEach.call([$('#row-solo'), $('#row-group')], function(row){
+  row.addEventListener('click', function(e){
+    var b = e.target.closest('.cell'); if (!b) return;
+    var v = b.getAttribute('aria-pressed') !== 'true';
+    store.set(K.week(b.dataset.row, b.dataset.day), v);
+    b.setAttribute('aria-pressed', v ? 'true' : 'false');
+    refreshWeekTotals();
+  });
+});
+
+/* ───────── 발제 배정 ───────── */
+function assignIds(){
+  var v = store.json(K.assignIds, null);
+  return Array.isArray(v) ? v : [];
+}
+function readAssign(id){
+  return {
+    id: id,
+    subject: store.str(K.assign(id, 'subject'), ''),
+    who: store.str(K.assign(id, 'who'), '1'),
+    done: store.bool(K.assign(id, 'done'), false)
+  };
+}
+function fillAssignSelects(){
+  var sel = $('#assign-subject');
+  if (sel){
+    var cur = sel.value;
+    var html = '<optgroup label="1차">' + SUBJECTS['1'].map(function(s){
+      return '<option value="' + s.id + '">' + esc(s.name) + '</option>';
+    }).join('') + '</optgroup><optgroup label="2차">' + SUBJECTS['2'].map(function(s){
+      return '<option value="' + s.id + '">' + esc(s.name) + '</option>';
+    }).join('') + '</optgroup>';
+    sel.innerHTML = html;
+    if (cur) sel.value = cur;
+  }
+  var who = $('#assign-who');
+  if (who){
+    var cw = who.value;
+    who.innerHTML = [0,1,2].map(function(i){
+      return '<option value="' + (i + 1) + '">' + esc(displayName(i)) + '</option>';
+    }).join('');
+    if (cw) who.value = cw;
+  }
+}
+function renderAssigns(){
+  var ids = assignIds();
+  var el = $('#assign-list');
+  var doneN = 0;
+  if (!ids.length){
+    el.innerHTML = '<li class="empty">발제를 정하면 과목과 이름을 넣어 두세요. 셋이 돌아가며 맡으면 됩니다.</li>';
+  } else {
+    el.innerHTML = ids.map(function(id){
+      var a = readAssign(id);
+      var s = subjectById(a.subject);
+      if (a.done) doneN++;
+      return '<li class="assign" data-id="' + esc(id) + '" data-done="' + (a.done ? '1' : '0') + '">' +
+        '<button type="button" class="assign-tick" data-tick="' + esc(id) + '" aria-pressed="' + (a.done ? 'true' : 'false') + '" aria-label="발표 완료">✓</button>' +
+        '<div class="assign-body"><span class="assign-subject">' + esc(s ? s.name : (a.subject || '과목')) + '</span>' +
+        '<span class="assign-who">' + esc(displayName(Number(a.who) - 1)) + ' 발제</span></div>' +
+        '<button type="button" class="assign-del" data-del="' + esc(id) + '" aria-label="삭제">×</button></li>';
+    }).join('');
+  }
+  $('#assign-count').textContent = ids.length ? (doneN + '/' + ids.length + ' 완료') : '0건';
+}
+$('#assign-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var id = 'a' + Date.now().toString(36);
+  var ids = assignIds();
+  ids.push(id);
+  store.setJson(K.assignIds, ids);
+  store.set(K.assign(id, 'subject'), $('#assign-subject').value);
+  store.set(K.assign(id, 'who'), $('#assign-who').value);
+  store.set(K.assign(id, 'done'), '0');
+  renderAssigns();
+});
+$('#assign-list').addEventListener('click', function(e){
+  var tick = e.target.closest('[data-tick]');
+  if (tick){
+    var id = tick.dataset.tick;
+    var v = tick.getAttribute('aria-pressed') !== 'true';
+    store.set(K.assign(id, 'done'), v);
+    renderAssigns();
+    return;
+  }
+  var del = e.target.closest('[data-del]');
+  if (del){
+    var did = del.dataset.del;
+    var ids = assignIds().filter(function(x){ return x !== did; });
+    store.setJson(K.assignIds, ids);
+    store.set(K.assign(did, 'subject'), '');
+    store.set(K.assign(did, 'who'), '');
+    store.set(K.assign(did, 'done'), '0');
+    renderAssigns();
+  }
+});
+
+/* ───────── 교차 채점 ───────── */
+var CRITS = [['kw','핵심 키워드'],['calc','계산 근거'],['outline','약술 목차']];
+function renderGrades(){
+  var html = '<div class="grade-row grade-head"><span></span>' + [0,1,2].map(function(i){
+    return '<span class="gh">' + esc(displayName(i)) + '</span>';
+  }).join('') + '</div>';
+  html += CRITS.map(function(c){
+    return '<div class="grade-row"><span class="rl">' + c[1] + '</span>' + [1,2,3].map(function(m){
+      var on = store.bool(K.grade(c[0], m), false);
+      return '<button type="button" class="cell" data-c="' + c[0] + '" data-m="' + m + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(displayName(m - 1)) + ' ' + c[1] + '">✓</button>';
+    }).join('') + '</div>';
+  }).join('');
+  $('#grade-table').innerHTML = html;
+}
+$('#grade-table').addEventListener('click', function(e){
+  var b = e.target.closest('.cell'); if (!b) return;
+  var v = b.getAttribute('aria-pressed') !== 'true';
+  store.set(K.grade(b.dataset.c, b.dataset.m), v);
+  b.setAttribute('aria-pressed', v ? 'true' : 'false');
+});
+
+/* ───────── 타이머 ───────── */
+var PRESETS = {
+  30: { label:'30분 · 백지 테스트', hint:'목차와 키워드만, 교재 덮고' },
+  90: { label:'90분 · 실전 1교시', hint:'문제 4개 · 문제당 22분 안배' }
+};
+var tPreset = store.num(K.timerPreset, 30);
+if (!PRESETS[tPreset]) tPreset = 30;
+var tTotal = tPreset * 60, tRemain = tTotal, tRunning = false, tDone = false, tEnd = 0, tTick = null;
+var CIRC = 2 * Math.PI * 54;
+$('#ring-prog').setAttribute('stroke-dasharray', CIRC.toFixed(3));
+
+function fmt(sec){
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return pad(m) + ':' + pad(s);
+}
+function renderTimer(){
+  $('#timer-num').textContent = fmt(tRemain);
+  $('#timer-sub').textContent = PRESETS[tPreset].label;
+  var ratio = tTotal ? tRemain / tTotal : 0;
+  $('#ring-prog').style.strokeDashoffset = (CIRC * (1 - ratio)).toFixed(2);
+  var card = $('#timer-card');
+  card.classList.toggle('is-done', tDone);
+  var startBtn = $('#btn-start');
+  startBtn.textContent = tDone ? '다시' : (tRunning ? '일시정지' : (tRemain < tTotal ? '계속' : '시작'));
+  $('#timer-hint').textContent = tDone ? '시간 종료 · 이제 셋이 바꿔서 채점' : PRESETS[tPreset].hint;
+  Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function(b){
+    b.classList.toggle('is-on', Number(b.dataset.min) === tPreset);
+  });
+}
+function stopTick(){ if (tTick){ clearInterval(tTick); tTick = null; } }
+function resetTimer(){
+  stopTick();
+  tRemain = tTotal; tRunning = false; tDone = false;
+  renderTimer();
+}
+function toggleTimer(){
+  if (tDone){ resetTimer(); return; }
+  if (tRunning){
+    tRemain = Math.max(0, Math.round((tEnd - Date.now()) / 1000));
+    tRunning = false;
+    stopTick();
+  } else {
+    if (tRemain <= 0) tRemain = tTotal;
+    tEnd = Date.now() + tRemain * 1000;
+    tRunning = true;
+    stopTick();
+    tTick = setInterval(stepTimer, 250);
+  }
+  renderTimer();
+}
+function stepTimer(){
+  tRemain = Math.max(0, Math.ceil((tEnd - Date.now()) / 1000));
+  if (tRemain <= 0){
+    tRunning = false; tDone = true; stopTick();
+    if (navigator.vibrate){ try { navigator.vibrate([120,60,120]); } catch(e){} }
+  }
+  renderTimer();
+}
+$('#btn-start').addEventListener('click', toggleTimer);
+$('#btn-reset').addEventListener('click', resetTimer);
+Array.prototype.forEach.call(document.querySelectorAll('.presets button'), function(b){
+  b.addEventListener('click', function(){
+    var m = Number(b.dataset.min);
+    if (!PRESETS[m]) return;
+    tPreset = m;
+    store.set(K.timerPreset, m);
+    tTotal = m * 60;
+    resetTimer();
+  });
+});
+
+/* ───────── ④ 노트 ───────── */
+var noteFilter = 'all';
+var noteTag = 'medical';
+var pendingDelete = null;
+var deleteTimer = null;
+
+function noteIds(){
+  var v = store.json(K.noteIds, null);
+  if (Array.isArray(v)) return v;
+  return Object.keys(SEED_NOTES);
+}
+function readNote(id){
+  var stored = store.json(K.note(id), null);
+  if (stored && typeof stored === 'object') return stored;
+  return SEED_NOTES[id] || null;
+}
+function getNotes(){
+  return noteIds().map(readNote).filter(Boolean);
+}
+function dateShort(s){
+  if (!s) return '';
+  var p = String(s).slice(0, 10).split('-');
+  return p.length === 3 ? p[1] + '.' + p[2] : s;
+}
+function renderTagPicker(){
+  $('#tag-picker').innerHTML = TAGS.map(function(t){
+    return '<button type="button" class="' + (t.id === noteTag ? 'is-on' : '') + '" data-tag="' + t.id + '">' + esc(t.short) + '</button>';
+  }).join('');
+}
+function renderFilters(){
+  var chips = [{ id:'all', short:'전체' }].concat(TAGS);
+  $('#filters').innerHTML = chips.map(function(t){
+    return '<button type="button" class="chip' + (t.id === noteFilter ? ' is-on' : '') + '" data-f="' + t.id + '">' + esc(t.short) + '</button>';
+  }).join('');
+}
+function renderNotes(){
+  renderFilters();
+  renderTagPicker();
+  var list = getNotes();
+  $('#note-count').textContent = list.length + '개';
+  var shown = list.filter(function(n){ return noteFilter === 'all' || n.tag === noteFilter; });
+  var el = $('#notes');
+  if (!shown.length){
+    el.innerHTML = '<p class="notes-empty">' + (list.length ? '이 태그에는 아직 노트가 없어요.' : '아직 노트가 없어요.<br>오늘 틀린 문제부터 한 줄씩 적어 보세요.') + '</p>';
+    return;
+  }
+  el.innerHTML = shown.map(function(n){
+    var t = tagById(n.tag) || TAGS[0];
+    var armed = pendingDelete === n.id;
+    return '<article class="note t' + t.exam + '" data-note="' + esc(n.id) + '">' +
+      '<div class="note-top"><span class="tag t' + t.exam + '">' + esc(t.short) + '</span>' +
+      '<span class="note-date">' + esc(dateShort(n.at)) + '</span>' +
+      '<button type="button" class="note-del" data-del="' + esc(n.id) + '" data-armed="' + (armed ? '1' : '0') + '" aria-label="노트 삭제">' + (armed ? '삭제?' : '×') + '</button></div>' +
+      (n.title ? '<h3>' + esc(n.title) + '</h3>' : '') +
+      '<p>' + esc(n.memo).replace(/\n/g, '<br>') + '</p></article>';
+  }).join('');
+}
+$('#filters').addEventListener('click', function(e){
+  var b = e.target.closest('[data-f]'); if (!b) return;
+  noteFilter = b.dataset.f;
+  renderNotes();
+});
+$('#tag-picker').addEventListener('click', function(e){
+  var b = e.target.closest('[data-tag]'); if (!b) return;
+  noteTag = b.dataset.tag;
+  renderTagPicker();
+});
+$('#note-toggle').addEventListener('click', function(){
+  var f = $('#note-form');
+  f.hidden = !f.hidden;
+  if (!f.hidden) $('#note-title').focus();
+});
+$('#note-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var title = $('#note-title').value.trim();
+  var memo = $('#note-memo').value.trim();
+  if (!title && !memo){
+    $('#note-err').textContent = '키워드나 메모를 적어 주세요.';
+    return;
+  }
+  $('#note-err').textContent = '';
+  var id = 'n' + Date.now().toString(36);
+  var ids = noteIds().slice();
+  ids.unshift(id);
+  store.setJson(K.noteIds, ids);
+  store.setJson(K.note(id), { id: id, tag: noteTag, title: title, memo: memo, at: isoToday() });
+  $('#note-title').value = '';
+  $('#note-memo').value = '';
+  noteFilter = 'all';
+  renderNotes();
+});
+$('#notes').addEventListener('click', function(e){
+  var b = e.target.closest('[data-del]'); if (!b) return;
+  var id = b.dataset.del;
+  if (pendingDelete !== id){
+    pendingDelete = id;
+    clearTimeout(deleteTimer);
+    deleteTimer = setTimeout(function(){ pendingDelete = null; renderNotes(); }, 3000);
+    renderNotes();
+    return;
+  }
+  clearTimeout(deleteTimer);
+  pendingDelete = null;
+  var ids = noteIds().filter(function(x){ return x !== id; });
+  store.setJson(K.noteIds, ids);
+  store.set(K.note(id), '');
+  renderNotes();
+});
+
+/* ───────── 프로젝트 일정 도식 ───────── */
+var PROJ_START = '2026-12-12', PROJ_END = '2027-07-25';
+var PROJ = [
+  { kind:'block', label:'1단계 · 1차 집중', short:'1단계 1차', cls:'s1', days:60,
+    from:'2026-12-12', to:'2027-02-09',
+    sub:'60일 개요 완주 · 무료강의 · 기출 맛보기 (2차는 열지 않음)',
+    stages:[['손해사정이론 20일','12.12 – 12.31'],['보험계약법 22일','01.01 – 01.22'],['보험업법·통합 18일','01.23 – 02.09']] },
+  { kind:'block', label:'2단계 · 1차 마무리 + 2차 시작', short:'2단계 1차·2차', cls:'s2', days:60,
+    from:'2027-02-10', to:'2027-04-10',
+    sub:'기출 5개년 3회독 · 요약집 단권화 · 모의고사 · 2차 기본강의 주 3시간',
+    stages:[['1차 기출·모의고사','02.10 – 04.10'],['2차 의학이론·목차','02.10 – 주 3시간']] },
+  { kind:'exam', label:'1차 시험', from:'2027-04-11', to:'2027-04-11', days:1, sub:'제50회 1차 · 예상(보통 4~5월)' },
+  { kind:'block', label:'3단계 · 2차 집중', short:'3단계 2차', cls:'s3', days:104,
+    from:'2027-04-12', to:'2027-07-24',
+    sub:'의학이론 · 책임·근로자재해 · 제3보험 · 자동차(대인·자손)',
+    stages:[['1차 가채점·발표','04.12 – 06월'],['2차 4과목 기출 2회독','04.26 – 06.27'],['90분 실전','06.28 – 07.24']] },
+  { kind:'exam', label:'2차 시험', from:'2027-07-25', to:'2027-07-25', days:1, sub:'제50회 2차 · 예상(7월)' }
+];
+function diffDays(a,b){ return Math.round((parseYMD(a) - parseYMD(b)) / 86400000); }
+function renderTimeline(){
+  var total = diffDays(PROJ_END, PROJ_START);
+  var today = isoToday();
+  $('#tl-today').textContent = mdText(new Date());
+  var segs = '', marks = '', rows = '';
+  PROJ.forEach(function(p){
+    if (p.kind !== 'block') return;
+    segs += '<div class="tl-seg ' + p.cls + '" style="flex:' + p.days + ' 1 0"><b>' + esc(p.short) + '</b></div>';
+  });
+  var tp = diffDays(today, PROJ_START) / total * 100;
+  tp = Math.max(0.7, Math.min(99.3, tp));
+  segs += '<span class="tl-today" style="left:' + tp.toFixed(2) + '%" aria-hidden="true"></span>';
+  $('#tl-bar').innerHTML = segs;
+
+  PROJ.forEach(function(p){
+    if (p.kind !== 'exam') return;
+    var l = diffDays(p.from, PROJ_START) / total * 100;
+    var anchor = l > 80 ? 'translateX(-100%)' : 'translateX(-50%)';
+    marks += '<i style="left:' + l.toFixed(2) + '%"></i><span style="left:' + l.toFixed(2) + '%;transform:' + anchor + '">' +
+      esc(p.label) + ' ' + mdText(parseYMD(p.from)) + '</span>';
+  });
+  $('#tl-marks').innerHTML = marks;
+
+  PROJ.forEach(function(p){
+    var now = today >= p.from && today <= p.to;
+    var past = today > p.to;
+    var cls = (p.kind === 'exam' ? 'is-exam' : '') + (now ? ' is-now' : '') + (past ? ' is-past' : '');
+    var right;
+    if (p.kind === 'exam') right = ddayText(p.from);
+    else if (now) right = 'Day ' + (diffDays(today, p.from) + 1);
+    else if (past) right = '지난 구간';
+    else right = 'D-' + diffDays(p.from, today);
+    rows += '<li class="' + cls + '"><span class="tl-node"></span><div>' +
+      '<div class="tl-lb">' + esc(p.label) + (now ? '<em' + (p.kind === 'exam' ? ' class="ex"' : '') + '>' + (p.kind === 'exam' ? '오늘' : '지금') + '</em>' : '') + '</div>' +
+      '<div class="tl-sub">' + (p.kind === 'exam' ? dateLong(p.from) : p.from.replace(/-/g, '.') + ' – ' + p.to.replace(/-/g, '.') + ' · ' + p.days + '일') + '</div>' +
+      (p.sub ? '<div class="tl-note2">' + esc(p.sub) + '</div>' : '') +
+      (p.stages ? '<div class="tl-stage">' + p.stages.map(function(s){
+        return '<div><span>' + esc(s[0]) + '</span><b>' + esc(s[1]) + '</b></div>';
+      }).join('') + '</div>' : '') +
+      '</div><span class="tl-d">' + right + '</span></li>';
+  });
+  $('#tl-list').innerHTML = rows;
+  var pd = $('#proj-days'); if (pd) pd.textContent = (total + 1) + '일';
+  var n = todayDay(), d1 = ddayOf(EXAM.first);
+  $('#tl-note').textContent = (n >= 1 && n <= 60)
+    ? '오늘은 1단계 · 60일 개요 ' + n + '일째 · 1차까지 ' + (d1 > 0 ? 'D-' + d1 : (d1 === 0 ? 'D-DAY' : 'D+' + (-d1)))
+    : (today < PROJ[0].from ? '곧 1단계(60일 개요)가 시작됩니다.'
+      : (today <= PROJ[1].to ? '오늘은 2단계 · 1차 마무리 + 2차 시작 구간입니다.'
+        : (today <= PROJ_END ? '오늘은 3단계 · 2차 집중 구간입니다.' : '제50회 일정이 끝났습니다.')));
+}
+
+/* ───────── 60일 개요 · 강의 데이터 ───────── */
+/* ── 무료 유튜브·공식 무료강의 (2026-12-12 확인) ── */
+var FREE_LECTURES = [
+  { tag:'손해사정이론 · 기초', tone:'a', stages:[1], title:'손해보험·생명보험 기초 이론강의 1', meta:'문제적보험 · 49분', url:'https://www.youtube.com/watch?v=DJ345X4PPfU' },
+  { tag:'보험계약법', tone:'a', stages:[2], title:'상법 보험편 무료강의 — 제2강 보험계약의 요소', meta:'경제TV 너무경 · 41분', url:'https://www.youtube.com/watch?v=des2B1TbaPc' },
+  { tag:'보험계약법 · 기출', tone:'b', stages:[2], title:'제49회 기출 28번 — 피해자의 직접청구권 해설', meta:'박손사의 손해사정사 · 2026 기출', url:'https://www.youtube.com/watch?v=ltlS-sX6IQU' },
+  { tag:'보험업법', tone:'a', stages:[3], title:'2026 손해사정사 1차 보험업법 기본이론 OT', meta:'인스TV 김광준 교수 · 28분', url:'https://www.youtube.com/watch?v=GdbR4Q4g6o8' },
+  { tag:'1차 무료특강 모음', tone:'b', stages:[1,3], title:'제49회 기출해설 & 2027 합격전략설명회', meta:'이패스손사 · 무료 특강 모음', url:'https://www.sonsakorea.com/Lecture/Lecture_view2.asp?Lec_IDX=164419&Lec_type=P&cate_idx=1336010201&link_idx=12908&type=A' }
+];
+function freeItemHTML(L){
+  return '<a class="free-item" href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer">' +
+    '<div><span class="free-tag' + (L.tone === 'b' ? ' b2' : '') + '">' + esc(L.tag) + '</span>' +
+    '<div class="free-t">' + esc(L.title) + '</div>' +
+    '<div class="free-m">' + esc(L.meta) + '</div></div>' +
+    '<span class="free-go">듣기</span></a>';
+}
+function renderFreeCard(){
+  var box = $('#free-card'); if (!box) return;
+  var det = box.querySelector('details');
+  if (!det) return;
+  try { var v = sessionStorage.getItem('study_free_open'); if (v !== null) det.open = v === '1'; } catch(e){}
+  if (!det.dataset.bound){
+    det.dataset.bound = '1';
+    det.addEventListener('toggle', function(){
+      try { sessionStorage.setItem('study_free_open', det.open ? '1' : '0'); } catch(e){}
+    });
+  }
+}
+function freeLinksForDay(n){
+  var st = stageOf(n);
+  return FREE_LECTURES.filter(function(L){ return L.stages.indexOf(st.id) >= 0; });
+}
+
+var DAY_START = '2026-12-12';
+var DAY_STAGES = [
+  { id:1, name:'1구간 · 손해사정이론', from:1,  to:20 },
+  { id:2, name:'2구간 · 보험계약법',   from:21, to:42 },
+  { id:3, name:'3구간 · 보험업법·통합', from:43, to:60 }
+];
+var DAY_PLAN = [
+  '손해사정이란 무엇인가 — 보험사고부터 보험금 지급까지의 전체 흐름',
+  '위험(Risk)의 본질 — 왜 모든 위험이 보험이 되지 않는가',
+  '대수의 법칙과 수지상등의 원칙',
+  '실손보상의 원칙(이득금지) — 왜 손해액보다 더 많이 주지 않는가',
+  '보험가액과 보험금액의 차이 — 전부보험·일부보험·초과보험',
+  '비례보상과 실손보상의 작동 방식 — 일부보험에서 왜 깎이는가',
+  '중복보험과 분담 — 보험이 여러 개일 때 나누는 원리',
+  '보험자대위 ① 잔존물대위 — 전손 보상 후 남은 물건의 주인',
+  '보험자대위 ② 청구권대위(구상권) — 가해자가 따로 있을 때',
+  '손해의 분류 — 직접·간접·배상책임·인보험 정액보상',
+  '면책사유와 인과관계 — 어디까지가 보험사고 때문인가',
+  '도덕적 해이와 역선택 — 고지의무·대기기간을 두는 이유',
+  '보험료의 구조 — 순보험료(위험·저축)와 부가보험료(사업비)',
+  '책임준비금과 비상위험준비금 — 보험사가 돈을 쌓는 원리',
+  '재보험의 구조 — 보험사가 또 보험을 드는 이유',
+  '손해사정의 5단계 프로세스 — 접수·조사·약관검토·산정·지급',
+  '과실상계와 손익상계 — 빼는 기준의 차이',
+  '손해사정사의 종류 — 독립손해사정사와 고용손해사정사',
+  '손해사정서 작성과 교부의 의미',
+  '[1단계 총정리] 손해사정이론 전체 지도 복습',
+  '보험계약법의 성격 — 왜 소비자 편을 더 들어주는가',
+  '보험계약의 당사자와 관계자 — 보험자·계약자·피보험자·수익자',
+  '청약·승낙과 승낙 전 보험사고',
+  '약관 교부·설명의무 — 설명 안 한 면책약관의 효력',
+  '고지의무의 전체 그림 — 위반하면 어떻게 되는가',
+  '위험변경·증가 통지의무 — 계약 후 위험이 커졌을 때',
+  '보험료 지급의무와 연체 시 실효·부활',
+  '보험사고 발생 통지와 손해방지의무',
+  '보험금 청구권 소멸시효와 기산점',
+  '타인을 위한 보험 — 계약자와 보호받는 사람이 다를 때',
+  '보험계약의 무효·취소·해제·해지 — 끝나는 방식 4가지',
+  '손해보험 통칙 — 피보험이익(이익이 없으면 보험도 없다)',
+  '화재·운송·해상보험의 공통 뼈대',
+  '책임보험의 구조 — 피해자가 직접 청구할 수 있는 이유',
+  '자동차보험의 법적 뼈대 — 대인·대물·자손과 대인배상Ⅰ',
+  '보증보험의 특수성 — 보험의 탈을 쓴 보증',
+  '인보험 통칙 — 왜 대위권이 원칙적으로 없는가',
+  '생명보험의 뼈대 — 타인의 생명보험에 서면동의가 필요한 이유',
+  '보험수익자 지정·변경과 상속의 관계',
+  '상해보험과 질병보험 — 우연성·외래성·급격성',
+  '중대사유 해지와 보험사기',
+  '[2단계 총정리] 보험계약법 전체 지도 복습',
+  '보험업법의 존재 이유 — 왜 아무나 보험회사를 못 차리는가',
+  '생명·손해·제3보험의 업역 구분과 겸영 금지',
+  '자본과 경영 건전성 — 지급여력(K-ICS)을 감시하는 이유',
+  '모집종사자 3축 — 설계사·대리점(GA)·중개사',
+  '방카슈랑스·통신판매·온라인 채널 규제',
+  '모집 시 금지행위 — 특별이익 제공·부당 승환계약',
+  '보험상품 개발과 기초서류(약관·사업방법서·산출방법서)',
+  '보험자산 운용의 원칙 — 고객 돈을 함부로 못 굴리는 이유',
+  '보험협회와 보험개발원의 역할',
+  '손해사정업 등록과 손해사정사의 법적 의무',
+  '보험계약자 보호 ① 예금자보호·계약이전',
+  '보험계약자 보호 ② 금융소비자보호법 6대 판매원칙',
+  '공시제도와 비교안내 — 비교설명을 의무화하는 이유',
+  '보험사기방지특별법 — 왜 별도 법까지 만들었나',
+  '[통합 ①] 계약 체결부터 유지까지 — 계약법 × 업법',
+  '[통합 ②] 사고 발생부터 보상 완료까지 — 이론 × 계약법 × 업법',
+  '[통합 ③] 실무 사례로 1차 3과목 연결해 보기',
+  '[60일 완주 총정리] 1차 전체 마인드맵' 
+];
+
+var DAY_LESSONS = {
+  1: {
+    stage: 1, title: '손해사정이란 무엇인가',
+    sub: '보험사고부터 보험금 지급까지의 전체 흐름',
+    lead: [
+      '보험은 사고 난 사람에게 돈을 주는 제도입니다. 그런데 사고가 났다고 바로 얼마를 줄지 정해지지는 않습니다. 먼저 세 가지를 확인합니다. 이 사고가 약관이 보상하기로 한 사고인가(담보), 손해가 실제로 얼마인가(손해액), 그래서 얼마를 지급해야 하는가(한도·자기부담·과실). 이 셋을 사실관계로 확정해 문서로 남기는 일이 손해사정입니다.',
+      '그래서 손해사정은 보험금을 깎는 일이 아니라, 약관이라는 계약서를 사실에 적용해 숫자를 만드는 일입니다. 결론도 두 축으로 갈립니다. 보상하는 사고인지 판단하는 일(보상책임)과, 보상한다면 얼마인지 계산하는 일(손해액 사정). 실무에서 다투는 사건은 대부분 앞의 축에서 갈리고, 계산은 그 다음 문제입니다.',
+      '손해사정사는 법이 정한 전문직입니다. 보험업법에 따라 등록해야 하고, 법인이 하려면 상근 손해사정사를 정해진 인원 이상 두어야 합니다. 독립손해사정사는 보험회사 편도 계약자 편도 아니고, 약관과 법에 충실해야 합니다.'
+    ],
+    flow: [
+      { t:'사고 발생과 통지', d:'계약자·피보험자는 사고가 생긴 것을 안 때 지체 없이 보험회사에 알립니다(상법 제657조). 손해사정은 이 통지에서 시작합니다.' },
+      { t:'접수와 서류 안내', d:'회사가 청구서류를 안내하고 접수합니다. 필요한 서류는 사고 유형(질병·상해·대물)마다 다릅니다.' },
+      { t:'사실조사', d:'현장·진단·기록으로 사고 경위와 인과관계를 확인합니다. 여기서 확인한 사실이 뒤의 모든 판단의 재료가 됩니다.' },
+      { t:'약관 검토 — 담보와 면책', d:'보상하는 사고인지, 면책·고지의무 위반·피보험이익 결여에 해당하는지 봅니다. 지급 여부가 갈리는 지점입니다.' },
+      { t:'손해액 산정', d:'보험가액과 실제 손해를 기준으로 잔존물, 과실상계, 자기부담금, 보험금 한도를 차례로 적용합니다.' },
+      { t:'손해사정서 작성·교부', d:'산정 근거를 문서로 남깁니다. 나중에 분쟁이 생겼을 때 기준이 되는 기록입니다.' },
+      { t:'보험금 지급', d:'지급할 보험금을 정하고 정한 날부터 10일 안에 지급합니다(상법 제658조). 약관에 지급기일을 따로 정했으면 그 기일을 따릅니다(자동차·화재 7일, 생명·질병 3영업일 등). 늦어지면 지연이자가 붙습니다 — 상법 6%, 소송촉진법 12%.' }
+    ],
+    points: [
+      { t:'담보 판단이 먼저, 숫자는 그 다음', d:'면책되는 사고에는 손해액을 계산할 이유가 없습니다. 순서를 바꾸면 같은 일을 두 번 합니다.' },
+      { t:'지급액은 한 번에 정해지지 않습니다', d:'손해액 → 과실상계 → 자기부담금 → 보험금 한도 순서로 깎입니다. 순서가 바뀌면 답이 틀어집니다.' },
+      { t:'근거 조항으로 말하기', d:'같은 사고라도 약관 문언과 사실관계에 따라 결론이 달라집니다. 감이 아니라 조항과 사실로 설명하는 것이 손해사정의 기본입니다.' },
+      { t:'기록이 곧 방어', d:'조사 기록과 손해사정서가 없으면 나중에 설명할 수 없습니다.' }
+    ],
+    practice: [
+      '계약자가 "왜 서류를 이렇게 많이 달라 하나" 물으면, 그 서류가 4·5단계에서 무엇을 확정하는지 짚어 주면 설명이 됩니다.',
+      '지급이 거절되는 사건은 대부분 4단계(면책·고지의무·피보험이익)에서 갈립니다. 계약 전 설명과 계약 후 안내가 분쟁을 줄이는 이유입니다.',
+      '손해사정사의 업무는 손해액·보험금 사정, 손해사정서 작성, 보험관계 법규 적용의 적정성 판단, 그에 관한 상담입니다. 보험금 청구 대리나 금액 합의는 업무가 아닙니다.'
+    ],
+    quiz: [
+      {
+        src:'제48회(2025) 손해사정이론 29번',
+        q:'다음 중 독립손해사정사에게 허용되는 업무는?',
+        opts:['보험금 대리 청구','보험사와 보험금에 대하여 합의 및 절충','보험 관계 법규 적용의 적정성 판단','일정 보상금액의 사전 약속'],
+        ans:2,
+        why:'보험업법이 정한 손해사정사의 업무는 손해액·보험금의 사정, 손해사정서 작성, 보험관계 법규 적용의 적정성 판단, 그리고 이에 딸린 상담·자문입니다. ③은 그 업무 안에 그대로 들어 있는 일이라 정답입니다.',
+        each:[
+          '① 보험금 청구를 대리하는 것은 손해사정 업무가 아닙니다. 대리·대행은 별도의 자격이 필요한 영역입니다.',
+          '② 보험회사와 금액을 합의·절충하는 것은 사정이 아니라 흥정입니다. 공정성 때문에 금지됩니다.',
+          '③ 정답 — 법규 적용이 적정한지 판단하는 일이 손해사정사의 본래 업무입니다.',
+          '④ 보상금액을 미리 약속하면 판단의 독립성이 무너지므로 금지됩니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 12번',
+        q:'아래 손해사정에 관한 설명에서 ( ) 안에 들어갈 내용을 순서대로 바르게 나열한 것은?\nㆍ 손해사정을 업으로 하려는 법인은 ( )명 이상의 상근 손해사정사를 두어야 한다.\nㆍ 손해사정업자는 등록일부터 ( )개월 내에 업무를 시작하여야 한다.',
+        opts:['2, 1','3, 1','2, 2','3, 2'],
+        ans:0,
+        why:'법인은 2명 이상의 상근 손해사정사를 두어야 하고(보험업법 시행령 제98조), 등록일부터 1개월 안에 업무를 시작해야 합니다. 자격증 한 장으로 법인 사무소를 열 수 없다는 뜻이고, 등록만 해두고 문을 닫아두는 것도 막는 규정입니다.',
+        each:[
+          '① 정답 — 2명, 1개월.',
+          '② 인원이 3명은 아닙니다. 법인 요건은 2명 이상입니다.',
+          '③ 인원은 맞지만 업무개시 기한은 1개월입니다.',
+          '④ 인원과 기한이 모두 틀립니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 12번',
+        q:'아래 설명에서 ( ) 안에 들어갈 내용을 순서대로 바르게 나열한 것은?\nㆍ 손해사정사가 직무를 게을리하거나 부적절한 행위를 하였다고 인정되는 경우 ( )개월 이내의 기간을 정하여 금융위원회는 업무의 정지를 명하거나 해임하게 할 수 있다.\nㆍ 손해사정업자는 손해사정사 규정 인원에 결원이 생긴 기간이 ( )개월을 초과하는 경우에는 그 기간 동안 손해사정 업무를 할 수 없다.',
+        opts:['6, 2','6, 6','3, 2','3, 6'],
+        ans:0,
+        why:'직무 태만·부적절 행위에 대한 제재는 6개월 이내 업무정지 또는 해임(보험업법 제192조)이고, 인원 결원은 2개월 안에 채워야 하며 그 기간을 넘기면 그동안 손해사정업무를 할 수 없습니다(시행령 제98조). 두 숫자가 같지 않다는 점이 함정입니다.',
+        each:[
+          '① 정답 — 제재 6개월, 결원 충원 2개월.',
+          '② 결원 기간을 6개월로 바꾼 오답입니다.',
+          '③ 제재 기간이 3개월은 아닙니다.',
+          '④ 두 숫자를 모두 바꾼 오답입니다.'
+        ]
+      },
+      {
+        src:'실전 기출형 변형', mk:true,
+        q:'보험사고가 발생한 뒤 보험금이 지급되기까지의 흐름을 순서대로 바르게 나열한 것은?\n㉮ 손해액 산정   ㉯ 보험사고 통지   ㉰ 약관상 담보·면책 검토   ㉱ 손해사정서 작성   ㉲ 보험금 지급',
+        opts:['㉯ → ㉰ → ㉮ → ㉱ → ㉲','㉯ → ㉮ → ㉰ → ㉱ → ㉲','㉮ → ㉯ → ㉰ → ㉱ → ㉲','㉰ → ㉯ → ㉮ → ㉱ → ㉲'],
+        ans:0,
+        why:'통지로 사정이 시작되고(㉯), 약관으로 담보와 면책을 먼저 확정한 뒤(㉰) 그 범위 안에서 손해액을 계산하고(㉮), 그 결과를 손해사정서로 남겨(㉱) 지급합니다(㉲). 담보 판단 없이 손해액부터 계산하면 면책 사고에도 숫자를 만드는 셈입니다.',
+        each:[
+          '① 정답 — 통지 → 담보·면책 → 손해액 → 사정서 → 지급.',
+          '② 손해액을 담보 판단보다 앞에 둔 오답입니다.',
+          '③ 통지가 맨 뒤로 간 오답입니다.',
+          '④ 약관 검토가 통지보다 앞설 수 없습니다.'
+        ]
+      }
+    ]
+  },
+  2: {
+    stage: 1, title: '위험(Risk)의 본질',
+    sub: '왜 모든 위험이 보험이 되지 않는가 — 보험가능위험의 조건',
+    lead: [
+      '보험은 사고를 없애 주지 않습니다. 불확실한 큰 손실을 확정된 작은 비용(보험료)으로 바꿀 뿐입니다. 그래서 보험의 출발점은 “이 위험을 인수할 수 있는가”입니다. 모든 위험이 보험이 되지 않는 이유는 두 가지로 갈립니다. 사고가 일어날 확률을 보험자가 예측할 수 없거나, 예측이 되더라도 계약 양쪽에 이득이 없거나. 오늘 외울 6요건은 이 두 질문을 여섯 조각으로 나눈 것입니다.',
+      '먼저 위험이 현실화되는 사슬을 잡습니다. 위태(hazard)는 사고 발생 가능성을 높이는 조건이고, 손인(peril)은 손해를 직접 일으키는 사고 그 자체이며, 손해(loss)는 그 결과 생긴 경제적 가치의 감소입니다. 위태는 요율·인수의 문제, 손인은 담보(약관)의 문제, 손해는 사정(금액)의 문제입니다. 이 셋을 섞으면 면책 판단과 금액 계산이 뒤바뀝니다.',
+      '다음은 분류입니다. 결과로 나누면 순수위험과 투기적 위험(보험은 순수위험만), 원인으로 나누면 정태적·동태적(보험은 대체로 정태적), 범위로 나누면 특정·근원적(민영보험은 특정), 측정 가능성으로 나누면 객관적·주관적(보험은 객관적)입니다. 시험은 이 네 축을 섞어 “보험 대상이 되는 위험만 묶은 것”을 묻습니다.'
+    ],
+    flow: [
+      { t:'① 결과로 거르기 — 순수위험인가', d:'손실만 나는 위험인가. 이익이 날 수 있는 투기적 위험은 우연성이 무너져 원칙적으로 인수하지 않습니다(주식·복권·신사업).' },
+      { t:'② 원인·범위·측정으로 거르기', d:'정태적·특정·객관적 위험이 민영보험의 대상입니다. 동태적·근원적·주관적 위험은 사회보험이나 국가의 몫입니다.' },
+      { t:'③ 요건 ① 다수의 동질적 위험단위', d:'같은 종류의 위험에 노출된 대상이 충분히 많아야 대수의 법칙으로 손실을 예측할 수 있습니다. 하나뿐인 시제품은 여기서 걸립니다.' },
+      { t:'④ 요건 ② 우연성 · ③ 한정적 측정가능 손실', d:'고의가 아니고 시기·장소·규모가 확정되며 금전으로 잴 수 있어야 합니다. 마모·자연소모처럼 반드시 일어나는 손실은 제외됩니다.' },
+      { t:'⑤ 요건 ④ 손실확률 측정 · ⑤ 비재난성', d:'확률을 통계로 추정할 수 있어야 요율이 나오고, 한 사고가 집단 전체를 무너뜨리지 않아야(확률적 독립성) 위험이 분산됩니다. 대재해가 어려운 이유가 여기입니다.' },
+      { t:'⑥ 요건 ⑥ 부담 가능한 보험료', d:'보험료가 가입자의 지불 능력 안에 있어야 거래가 성립합니다. 여기까지 통과하면 인수·요율이 정해지고, 그 뒤에 약관(손인)과 사정(손해)의 단계가 옵니다.' }
+    ],
+    points: [
+      { t:'위태는 조건, 손인은 사고, 손해는 결과', d:'조건은 요율로, 사고는 담보로, 결과는 보상액으로 이어집니다. 세 단어를 바꿔 쓴 보기가 가장 흔한 함정입니다.' },
+      { t:'도덕적 위태와 정신적 위태는 고의성으로 갈린다', d:'도덕적(moral)은 보험금을 노린 고의·의식적 행동, 정신적(morale)은 보험이 있으니 조심을 덜 하는 부주의입니다. 시험은 이 한 줄을 자주 뒤집습니다.' },
+      { t:'“모든 순수위험이 보험된다”는 틀린 문장', d:'순수위험 중에서도 확률을 못 재거나 재난적인 것은 빠집니다. 이 문장이 나오면 오답으로 보면 됩니다.' },
+      { t:'6요건은 두 질문으로 묶어 외운다', d:'①·④·⑤는 “보험자가 손실을 예측할 수 있는가”, ②·③·⑥은 “계약 양쪽에 이득이 있는가”. 낯선 보기도 이 두 질문으로 판정됩니다.' }
+    ],
+    practice: [
+      '고객이 “왜 이것은 보험이 안 되나요”라고 물으면, 확률을 예측할 수 있는지(다수·확률·독립성)와 보험료가 납득 가능한지 두 질문으로 설명하면 됩니다.',
+      '사정 단계에서 면책을 다툴 때 보는 것은 손인(담보)이고, 금액을 다툴 때 보는 것은 손해입니다. 인수 단계의 위태를 담보 판단과 섞으면 결론이 뒤집힙니다.',
+      '현장에서 “위태를 줄이는 조치(손실예방·감소)”와 “보험으로 넘기는 것(전가)”을 구분해 설명하면 위험관리 상담이 됩니다.'
+    ],
+    quiz: [
+      {
+        src:'제47회(2024) 손해사정이론 1번',
+        q:'다음 중 대재해적 손실이 보험 대상 리스크로 적합하지 않은 이유에 해당하는 것은?',
+        opts:['확률적 동질성이 없다','확률적 독립성이 없다','목적물의 수가 많지 않다','개별 손실규모가 크다'],
+        ans:1,
+        why:'대재해는 하나의 사고가 다수의 위험단위를 동시에 때리므로 위험단위 사이의 확률적 독립성이 없습니다. 독립이 아니면 확률을 곱할 수 없고(대수의 법칙), 위험을 분산할 수도 없어 인수하기 어렵습니다.',
+        each:[
+          '① 동질성은 대재해에서도 확보될 수 있습니다(지진에 노출된 같은 지역의 같은 구조 건물).',
+          '② 정답 — 확률적 독립성의 결여가 교재상 핵심 이유입니다.',
+          '③ 목적물 수는 대재해에서도 많을 수 있어 결정적 이유가 못 됩니다.',
+          '④ 개별 손실이 큰 것은 비재난성 요건과 연결되지만, 가장 정확한 지문은 ②입니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 1번',
+        q:'다음 중 빙판길(icy road)이나 땅꺼짐(sinkhole)과 관련된 위태는?',
+        opts:['정신적 위태(morale hazard)','도덕적 위태(moral hazard)','물리적 위태(physical hazard)','법률적 위태(legal hazard)'],
+        ans:2,
+        why:'빙판길·땅꺼짐은 사람이나 재물에 붙은 물리적 상태, 즉 사고 발생 가능성을 높이는 조건입니다. 사고 그 자체(손인)가 아니므로 물리적 위태입니다.',
+        each:[
+          '① 정신적 위태 — 보험이 있다는 이유로 조심을 덜 하는 태도입니다.',
+          '② 도덕적 위태 — 보험금을 노린 고의·부정행위입니다.',
+          '③ 정답 — 물리적 위태.',
+          '④ 법률적 위태 — 법령·규제 변화로 손해가 커지는 위험입니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 1번',
+        q:'다음 중 보험 대상이 되는 위험만을 바르게 묶은 것은?\nⓐ 객관적 위험  ⓑ 특정 위험  ⓒ 정태적 위험  ⓓ 동태적 위험  ⓔ 투기적 위험  ⓕ 근원적 위험',
+        opts:['ⓐ, ⓑ, ⓒ','ⓐ, ⓓ, ⓕ','ⓓ, ⓔ, ⓕ','ⓑ, ⓒ, ⓔ'],
+        ans:0,
+        why:'민영보험의 대상은 순수위험 가운데 확률을 측정할 수 있는 것, 즉 객관적·특정·정태적 위험입니다. 동태적(사회 변화), 투기적(이익 가능), 근원적(전쟁·인플레)은 민영보험 대상이 아닙니다.',
+        each:[
+          '① 정답 — 객관적 · 특정 · 정태적.',
+          '② ⓓⓕ를 섞었습니다. 동태적·근원적은 민영보험 대상이 아닙니다.',
+          '③ ⓓⓔⓕ 모두 보험 불가능 위험입니다.',
+          '④ ⓔ 투기적 위험이 들어 있습니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 20번',
+        q:'다음 중 정신적 위태(morale hazard)에 해당하는 것은?',
+        opts:['공장 건물의 전기 배선이 노후화하여 화재 발생 가능성이 증가하였다.','보험 가입을 계기로 화재 예방을 게을리하여 화재 발생 가능성이 증가하였다.','보험금을 목적으로 고의로 공장 내 인화성 물질을 방치하여 화재를 유발하였다.','보험계약 체결 당시 공장 내 위험물 보관 사실을 보험자에게 알리지 않았다.'],
+        ans:1,
+        why:'정신적(morale) 위태는 마음가짐의 문제입니다. 보험에 들었다는 이유로 조심을 덜 해 사고 확률이 올라가는 경우가 정확히 이 유형입니다.',
+        each:[
+          '① 전기 배선 노후화 — 물리적 위태입니다.',
+          '② 정답 — 보험 가입을 계기로 예방을 게을리함, 정신적 위태.',
+          '③ 보험금 목적의 고의 방치 — 도덕적 위태(의식적 행동 수반)입니다.',
+          '④ 위험물 보관 사실 미고지 — 고지의무 위반이지 위태 유형 문제가 아닙니다.'
+        ]
+      }
+    ]
+  },
+  3: {
+    stage: 1, title: '대수의 법칙과 수지상등의 원칙',
+    sub: '보험료와 보험금이 만나는 수학적 원리',
+    lead: [
+      '보험료는 감으로 정하지 않습니다. “작년에 사고가 이만큼 났으니 올해는 이만큼 걷자”는 계산에는 두 원리가 깔려 있습니다. 대수의 법칙은 사고율을 예측할 수 있게 해 주고(예측의 근거), 수지상등의 원칙은 걷은 돈과 나갈 돈을 같게 맞추게 합니다(균형의 규칙). 이 둘이 만나 순보험료가 되고, 거기에 사업비를 얹으면 영업보험료가 됩니다.',
+      '대수의 법칙은 같은 위험에 노출된 대상을 많이 관찰할수록 실제 사고율이 예측한 확률에 가까워진다는 법칙입니다. 주사위를 6번 던져서는 1/6을 확인할 수 없지만 수만 번 던지면 1/6에 수렴합니다. 그래서 보험은 다수·동질·독립이 갖춰진 위험에서만 성립합니다. 여기서 예측되는 것은 집단의 평균 사고율이지 개인이 언제 사고 날지가 아닙니다. 이 구분이 시험의 단골 함정입니다.',
+      '수지상등은 집단의 원칙, 급부·반대급부 균등의 원칙은 개인의 원칙입니다. 위험집단 전체가 낸 순보험료 총액은 장래 지급할 보험금과 사업비 총액과 같아야 하고(수지상등), 개별 계약자의 순보험료는 자기 사고확률에 보험금을 곱한 기댓값과 같아야 합니다(급부·반대급부). 그래서 위험이 큰 사람의 보험료가 비싸야 하고, 이 원리가 깨지면 역선택이 생깁니다.'
+    ],
+    flow: [
+      { t:'① 위험집단 만들기 — 다수·동질·독립', d:'같은 위험에 놓인 대상을 충분히 많이 모읍니다. 수가 적거나 서로 독립이 아니면 확률을 잡을 수 없어 요율 자체가 나오지 않습니다.' },
+      { t:'② 대수의 법칙으로 사고율 예측', d:'관찰이 많아질수록 실제 사고율과 예측 확률의 편차가 줄어듭니다. 보험료 산출의 수학적 근거가 여기서 나옵니다.' },
+      { t:'③ 기대손해액 계산 — 순보험료의 원재료', d:'손해액 × 확률을 모두 더합니다. 유형이 여럿이면 유형별 비중으로 가중평균합니다. 이것이 장래 지급할 보험금의 기댓값입니다.' },
+      { t:'④ 수지상등으로 집단의 균형 맞추기', d:'낸 순보험료 총액 = 지급 보험금 총액(+사업비). 나가는 돈에 사업비가 포함된다는 점이 계산 문제의 갈림길입니다.' },
+      { t:'⑤ 급부·반대급부로 개인별 차등', d:'위험 정도에 따라 요율을 달리 적용합니다. 등급요율·경험요율·할인할증이 이 원리의 실무 모습입니다.' },
+      { t:'⑥ 부가보험료를 얹어 영업보험료', d:'영업보험료 = 순보험료 ÷ (1 − 사업비율). 이 요율이 충분성·비과도성·공평한 차별성·안정성·신축성·단순성을 갖추었는지가 요율 감독의 기준입니다.' }
+    ],
+    points: [
+      { t:'집단이면 수지상등, 개인이면 급부·반대급부', d:'두 원칙은 층위가 다를 뿐 대립하지 않습니다. 개별 계약자 수준에서까지 수지가 맞으면 그것은 보험이 아니라 저축입니다.' },
+      { t:'사업비를 빼면 답이 틀린다', d:'수지상등의 지출에는 보험금과 사업비가 함께 들어갑니다. 순보험료에서 멈춘 답은 늘 오답 보기에 있습니다.' },
+      { t:'대수의 법칙이 예측하는 것은 평균', d:'“다수 관찰 → 개인의 사고 여부까지 정확히 예측”은 틀린 문장입니다. 집단의 사고율만 예측합니다.' },
+      { t:'요율 산정원칙에 주관성은 없다', d:'충분성·비과도성·공평한 차별성·안정성·신축성·단순성. 요율은 대수의 법칙과 객관적 통계에 근거해야 합니다.' }
+    ],
+    practice: [
+      '계산 문제는 두 단으로 끊어 풉니다. 먼저 순보험료(기대손해액 또는 손해액 ÷ 건수), 그다음 사업비율로 나누어 총보험료.',
+      '위험이 다른 사람들을 한 보험료로 묶으면 저위험자가 빠져나갑니다(역선택). 등급요율·경험요율·고지의무가 필요한 이유를 이 원리로 설명할 수 있습니다.',
+      '보험료 인상 문의에는 두 축으로 답합니다 — 손해율 상승(기대손실 증가)과 사업비·재보험료 변화. 개인별 차등은 급부·반대급부 원리로 설명합니다.'
+    ],
+    quiz: [
+      {
+        src:'제48회(2025) 손해사정이론 5번',
+        q:'다음 중 보험요율의 산정원칙으로 적합하지 않은 것은?',
+        opts:['안정성','신축성','주관성','충분성'],
+        ans:2,
+        why:'요율산정 원칙은 충분성·비과도성·공평한 차별성·안정성·신축성·단순성입니다. 요율은 대수의 법칙과 객관적 통계에 근거해야 하므로 주관성은 정반대 개념입니다.',
+        each:[
+          '① 안정성 — 급격한 요율 변동을 줄여 계약자가 예측할 수 있게 하는 원칙입니다.',
+          '② 신축성 — 환경 변화에 요율을 조정할 수 있어야 한다는 원칙입니다.',
+          '③ 정답 — 주관성은 산정원칙이 아닙니다. 요율은 객관적·합리적 통계에 근거해야 합니다.',
+          '④ 충분성 — 장래 보험금과 사업비를 감당할 만큼 요율이 충분해야 한다는 원칙입니다.'
+        ]
+      },
+      {
+        src:'제47회(2024) 손해사정이론 31번',
+        q:'선박 50척을 부보한 A 선주의 직전 보험기간 중의 기발생손해액이 3억 원, 총보험료에서 차지하는 사업비율이 40%일 때 순보험료방식(pure premium method)으로 산출한 선박 1척당 총보험료는 얼마인가? (단, 선박 1척당 가액은 모두 동일하고, 영업이익률은 고려하지 않음.)',
+        opts:['360만 원','600만 원','840만 원','1,000만 원'],
+        ans:3,
+        why:'1척당 순보험료 = 3억 ÷ 50 = 600만 원. 사업비율 40%는 총보험료 기준이므로 순보험료는 총보험료의 60%입니다. 총보험료 = 600만 ÷ (1 − 0.4) = 1,000만 원.',
+        each:[
+          '① 360만 원 — 600만 × 0.6으로 사업비를 오히려 빼 버린 값입니다.',
+          '② 600만 원 — 순보험료에서 멈춘 값(사업비 미반영)입니다.',
+          '③ 840만 원 — 600만 × 1.4로 사업비율을 순보험료에 곱한 값입니다. 사업비율은 총보험료 기준입니다.',
+          '④ 정답 — 1,000만 원.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 26번',
+        q:'보험사가 유형 구분 없이 동일한 보험료를 적용하고 모두 전부보험(full insurance)에 가입한다면, 손해율 100%가 되기 위한 보험료는 얼마인가? (단, 제시되지 않은 조건은 고려하지 않음.)\nA유형(비중 40%): 효용함수 √w · 사고발생확률 0.2 · 초기 자산 90,000원 · 사고 후 자산 10,000원\nB유형(비중 60%): 효용함수 √w · 사고발생확률 0.4 · 초기 자산 90,000원 · 사고 후 자산 10,000원\n(사고 발생은 서로 독립)',
+        opts:['24,000원','25,600원','27,000원','39,600원'],
+        ans:1,
+        why:'전부보험이므로 사고 시 손해는 90,000 − 10,000 = 80,000원입니다. 유형 비중으로 가중평균하면 (0.4 × 0.2 + 0.6 × 0.4) × 80,000 = 0.32 × 80,000 = 25,600원. 손해율 100%란 보험료 = 기대손해액, 즉 수지상등이 성립하는 지점입니다.',
+        each:[
+          '① 24,000원 — 두 유형의 사고확률을 단순평균(0.3)해 0.3 × 80,000으로 계산한 값입니다(비중 무시).',
+          '② 정답 — 25,600원.',
+          '③ 27,000원 — 가중치를 잘못 잡아 나온 값으로, 유형별 비중 가중평균과 맞지 않습니다.',
+          '④ 39,600원 — 손해액(80,000원)이 아닌 다른 금액을 기준으로 잡은 값입니다.'
+        ]
+      },
+      {
+        src:'제46회(2023) 손해사정이론 30번',
+        q:'다음 중 인공위성 또는 아주 특수한 공장이나 구조물이 충족시키지 못하고 있는 보험가능요건은?',
+        opts:['손실의 발생은 우연적이어야 하고 고의성이 없어야 한다.','상당수의 동질적 위험이 존재하여야 한다.','담보하는 리스크가 합법적이어야 한다.','손실은 확정적이고 측정이 가능해야 한다.'],
+        ans:1,
+        why:'인공위성·특수 구조물은 세상에 그 수가 매우 적어 같은 위험에 놓인 표본이 충분하지 않습니다. 표본이 없으면 대수의 법칙으로 사고율을 예측할 수 없고 요율도 만들 수 없습니다.',
+        each:[
+          '① 우연성은 충족합니다 — 발사·운용 중 사고는 우연적입니다.',
+          '② 정답 — 상당수의 동질적 위험. 대수의 법칙의 전제가 무너지는 지점입니다.',
+          '③ 적법성 문제가 아닙니다.',
+          '④ 손실은 오히려 확정적·측정가능한 편입니다(위성 1기의 가액은 명확).'
+        ]
+      }
+    ]
+  },
+  4: {
+    stage: 1, title: '실손보상의 원칙(이득금지)',
+    sub: '왜 손해액보다 더 많이 주지 않는가 — 정액보상과의 차이, 그리고 예외',
+    lead: [
+      '손해보험의 보험자는 보험사고로 생긴 피보험자의 재산상 손해를 보상합니다(상법 제665조). 그런데 여기에 한 줄이 더 붙습니다. "가입한 금액이 아니라 실제로 잃은 만큼만 준다." 이 한 줄이 실손보상(Indemnity)의 원칙이고, 반대쪽에서 같은 말을 하면 이득금지의 원칙입니다. 보험으로 손해보다 많은 돈을 받아서는 안 된다는 뜻입니다.',
+      '왜 이렇게 할까요. 1억짜리 집에 10억을 걸어 두고 불이 나면 10억을 준다고 하면, 그 집주인에게 불을 낼 이유가 생깁니다. 손해를 넘는 보상은 사고를 만들 유인을 낳고(도덕적 위태), 보험을 도박으로 바꿉니다. 그래서 지급액의 상한은 언제나 세 숫자 중 가장 작은 값입니다. 실제 손해액, 보험가액, 보험금액(가입금액). 가입금액은 "받는 돈"이 아니라 "받을 수 있는 최대치"입니다.',
+      '정액보상과의 차이가 여기서 갈립니다. 사람의 생명·신체는 금전으로 값을 매길 수 없으니 인보험(생명·상해)은 계약할 때 정한 금액을 그대로 줍니다. 정액보상이고, 이때는 이득금지가 적용되지 않아 여러 개 가입하면 각각 받습니다. 다만 판단 기준은 "손해보험인가 인보험인가"가 아니라 "정액형인가 실손형인가"입니다. 실손의료보험은 인보험이면서도 실제 지출한 의료비를 보상하므로 이득금지가 적용되고, 여러 개면 나눠 받습니다.'
+    ],
+    flow: [
+      { t:'① 손해액 확정 — 얼마를 잃었나', d:'손해가 생긴 때와 곳의 가액으로 계산합니다(상법 제676조 제1항). 당사자 약정이 있으면 신품가액으로 할 수 있고, 산정비용은 보험자가 부담합니다.' },
+      { t:'② 보험가액 확정 — 물건의 값은 얼마인가', d:'당사자가 미리 정했으면 기평가보험으로 그 가액을 사고 시 가액으로 추정하고(제670조), 정하지 않았으면 미평가보험으로 사고 시 가액이 보험가액입니다(제671조).' },
+      { t:'③ 보험금액 확인 — 계약이 정한 상한', d:'가입금액입니다. 보험가액과 다를 수 있고, 실제 지급에서는 두 값 중 작은 쪽이 한도가 됩니다.' },
+      { t:'④ 세 숫자로 보상방식을 가른다', d:'금액이 가액과 같으면 전부보험(실손 전액), 가액보다 작으면 일부보험(비례보상), 가액보다 크면 초과보험(가액 한도)입니다. 어느 쪽이든 손해액을 넘지 않습니다.' },
+      { t:'⑤ 이득이 새는 곳을 막는다', d:'잔존물 가액을 빼고, 수리로 새것이 되어 늘어난 값(신구교환 이익)을 공제하고, 자기부담금을 뺍니다. 다른 계약이 있으면 중복보험으로 분담합니다.' },
+      { t:'⑥ 대위로 이중 회수를 막는다', d:'가해자가 따로 있으면 보험금을 준 만큼 피보험자의 손해배상청구권이 보험자에게 넘어갑니다(제682조). 피보험자가 두 번 받는 일은 없습니다.' }
+    ],
+    points: [
+      { t:'기준은 가입금액이 아니라 손해액', d:'"2억 가입했으니 2억"은 틀린 문장입니다. 보험가액 1억에 손해 1억이면 답은 1억입니다.' },
+      { t:'이득금지의 구현은 네 가지로 묶는다', d:'초과보험의 감액, 중복보험의 분담(타보험조항), 보험자대위, 신구교환 이익공제입니다. 시험은 이 목록에 없는 것을 섞어 넣습니다.' },
+      { t:'일부보험은 이득이 생길 수 없는 구조', d:'가입금액이 가액보다 작으니 손해를 넘겨 받을 여지가 없습니다. 비례보상은 모자라게 가입한 몫을 계약자가 자기보험자로 부담하는 계산이지, 이득을 막는 장치가 아닙니다.' },
+      { t:'예외는 둘 — 신가보험과 기평가보험', d:'신가보험(대체비용·재조달가액보험)은 감가하지 않고 새것 값으로 보상하고, 기평가보험은 미리 합의한 가액으로 보상합니다. 다만 협정보험가액이 사고 시 가액을 현저히 넘으면 사고 시 가액으로 되돌립니다(제670조 단서).' },
+      { t:'정액과 실손은 담보 단위로 가른다', d:'같은 상해보험 안에도 진단비(정액)와 실손의료비(실손)가 함께 있습니다. 문제를 받으면 먼저 이 담보가 어느 쪽인지 봅니다.' }
+    ],
+    practice: [
+      '고객이 "2억 넣었는데 왜 1억이냐"고 물으면, 보험가액(물건 값)과 가입금액(계약 금액)을 나눠 설명하고 화재보험 표준약관 제2조의 "지급보험금은 보험가액을 초과할 수 없다"를 근거로 보여 주면 됩니다.',
+      '실손의료보험을 두 개 가졌다면 실제 낸 의료비를 넘지 않게 비례분담합니다(표준약관 제37조). 2009-10-01 이후 체결된 같은 보험수익자의 다수보험은 한 회사에 전부 청구할 수 있고, 받은 회사가 나머지와 정산합니다(제38조).',
+      '신가 특약이 없으면 화재 손해는 감가한 시가로 계산합니다. 새것 값으로 받으려면 재조달가액(신가) 특약이 있어야 하고, 수리로 새것이 된 이익은 신구교환 이익으로 공제됩니다.'
+    ],
+    quiz: [
+      {
+        src:'제49회(2026) 손해사정이론 13번',
+        q:'다음 중 이득금지의 원칙과 거리가 가장 먼 것은?',
+        opts:['보험자대위','타보험조항','초과보험','일부보험'],
+        ans:3,
+        why:'이득금지의 원칙은 손해를 넘는 지급이 가능한 상황을 막는 원리입니다. 보험자대위는 이중 회수를 거둬들이고, 타보험조항은 여러 계약이 있을 때 나눠 지급하며, 초과보험은 보험가액을 넘는 부분을 깎습니다. 일부보험은 반대로 보험금액이 보험가액보다 작아 손해를 넘겨 받을 여지 자체가 없는 구조이고, 비례보상은 모자란 가입 몫을 계약자가 부담하는 계산입니다.',
+        each:[
+          '① 보험자대위 — 보험금을 준 만큼 제3자에 대한 권리를 넘겨받아 이중 이득을 막는 장치입니다.',
+          '② 타보험조항 — 여러 계약이 같은 손해를 보상할 때 나눠 지급해 손해액을 넘지 않게 합니다.',
+          '③ 초과보험 — 보험금액이 보험가액을 현저히 넘으면 감액·무효로 이득을 막습니다.',
+          '④ 정답 — 일부보험은 이득이 생길 구조가 아닙니다. 비례보상은 부족하게 가입한 몫을 계약자가 부담하는 계산입니다.'
+        ]
+      },
+      {
+        src:'제45회(2022) 손해사정이론 19번',
+        q:'다음 중 실손보상원칙에 대한 예외를 모두 고른 것은?\nⓐ 피보험이익원칙   ⓑ 대체비용보험   ⓒ 보험자대위제도   ⓓ 손해액의 시가주의   ⓔ 기평가보험   ⓕ 과실상계 및 손익상계',
+        opts:['ⓐ, ⓑ','ⓑ, ⓔ','ⓒ, ⓓ','ⓓ, ⓕ'],
+        ans:1,
+        why:'예외는 두 가지입니다. 대체비용보험(신가보험)은 감가하지 않고 새것 값으로 보상해 실제 지출보다 많이 줄 수 있고, 기평가보험은 미리 합의한 가액을 기준으로 삼아 사고 시 가액과 차이가 날 수 있습니다. 인위적 사고 유발 우려가 적거나 당사자가 가액을 합의한 경우라 예외로 인정됩니다.',
+        each:[
+          '① ⓐ 피보험이익은 실손보상이 서는 전제(보상 한도의 기준)이지 예외가 아닙니다.',
+          '② 정답 — ⓑ 대체비용보험(신가보험)과 ⓔ 기평가보험.',
+          '③ ⓒ 보험자대위는 이득을 막는 장치이고, ⓓ 시가주의는 손해액을 실제 가치에 묶는 원칙입니다.',
+          '④ ⓓ와 ⓕ 과실상계·손익상계는 손해액을 줄이는 계산이지 예외가 아닙니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 17번',
+        q:'다음 중 대체비용(replacement cost) 보험과 거리가 먼 것은?',
+        opts:['신가보험','신구교환이익공제','재조달가액','대체가격'],
+        ans:1,
+        why:'대체비용보험은 사고 시점에 같은 것을 새로 사거나 짓는 비용(재조달가액)으로 보상하는 보험이고, 신가보험·대체가격보험이라고도 합니다. 신구교환 이익공제는 반대로 수리·교체로 새것이 되면서 늘어난 이익을 빼는 장치라 방향이 정반대입니다.',
+        each:[
+          '① 신가보험 — 대체비용보험의 다른 이름입니다.',
+          '② 정답 — 신구교환이익공제는 늘어난 이익을 공제해 이득금지를 지키는 장치입니다.',
+          '③ 재조달가액 — 대체비용의 기준이 되는 금액입니다.',
+          '④ 대체가격 — 대체비용보험의 다른 이름입니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 34번',
+        q:'철수는 동일한 피보험이익에 대해 2개의 화재보험에 가입했다. 보험가액 3,000만 원, 발생손해액 1,200만 원, 보험가입금액 A사 1,500만 원·B사 2,500만 원이고, 보험금은 보험사 간 비례분담하며 다른 계약조건은 없을 때 A·B 보험사가 부담할 보험금은?',
+        opts:['A 400만 원, B 800만 원','A 450만 원, B 750만 원','A 500만 원, B 700만 원','A 600만 원, B 600만 원'],
+        ans:1,
+        why:'보험금액 합계 4,000만 원이 보험가액 3,000만 원을 넘으니 중복보험입니다. 각자의 보상책임은 보험금액의 비율에 따르므로(상법 제672조), A는 1,200 × 1,500/4,000 = 450만 원, B는 1,200 × 2,500/4,000 = 750만 원입니다. 합계 1,200만 원으로 손해액을 넘지 않습니다.',
+        each:[
+          '① A 400·B 800 — 1:2 비율로 나눈 값입니다. 가입금액 비율 1,500:2,500과 다릅니다.',
+          '② 정답 — A 450만 원, B 750만 원.',
+          '③ A 500·B 700 — 합계는 맞지만 비율을 잘못 잡은 값입니다.',
+          '④ A 600·B 600 — 균등하게 나눈 값입니다. 비례분담에서는 쓰지 않습니다.'
+        ]
+      }
+    ]
+  },
+  5: {
+    stage: 1, title: '보험가액과 보험금액의 차이',
+    sub: '전부보험 · 일부보험 · 초과보험을 가르는 두 숫자의 관계',
+    lead: [
+      '손해보험을 이해하려면 딱 두 숫자의 차이부터 잡아야 합니다. "물건(피보험이익)의 실제 가치"인 보험가액(Insurable Value)과, "계약하면서 정한 최고 보상 한도"인 보험금액(Sum Insured, 보험가입금액)입니다.',
+      '보험가액은 시장 시가에 따라 객관적으로 정해지는 값이라 인보험(생명·상해)에는 존재하지 않고, 보험금액은 계약자와 보험사가 합의해 정한 숫자입니다. 이 둘을 나란히 놓고 어느 쪽이 큰지 비교하면 전부보험 · 일부보험 · 초과보험 세 갈래가 바로 나뉩니다.'
+    ],
+    flow: [
+      { t: '① 보험가액 = 보험금액 → 전부보험', d: '물건 값(1억)만큼 딱 맞춰 가입(1억)한 이상적인 상태입니다. 실제 손해액 전액을 보험금액(1억) 한도로 보상받습니다.' },
+      { t: '② 보험금액 < 보험가액 → 일부보험 (상법 제674조)', d: '1억짜리 물건을 6천만 원만 가입한 경우입니다. 가입 비율(60%)만큼만 비례보상하며, 나머지(40%)는 계약자가 스스로 위험을 보유합니다. 다만 당사자 간 다른 약정(실손보상 특약·화재 80% 조항 등)이 있으면 가입금액 한도로 실손보상합니다.' },
+      { t: '③ 보험금액 > 보험가액 → 초과보험 (상법 제669조)', d: '1억짜리 물건을 1억 5천만 원에 가입한 경우입니다. 실손보상 원칙 때문에 1억을 넘겨 주지 않으므로 보험료만 더 내는 꼴이 됩니다. 선의면 보험료·금액 감액청구가 가능하고, 사기로 체결했다면 계약 전부가 무효입니다.' },
+      { t: '④ 기평가보험 vs 미평가보험 (상법 제670·671조)', d: '보험가액을 계약 시 미리 정해 두면 기평가보험(약정 가액을 사고 시 가액으로 추정, 단 현저히 초과 시 사고 시 가액 적용), 정하지 않으면 사고 발생 때와 곳의 가액으로 보는 미평가보험입니다.' }
+    ],
+    points: [
+      { t: '보상 한도는 항상 "둘 중 작은 금액"', d: '전부보험은 둘이 같고, 일부보험은 보험금액이 작으며, 초과보험은 보험가액이 작습니다. 결국 어떤 경우든 min(보험가액, 보험금액)을 넘을 수 없습니다.' },
+      { t: '인보험에는 "보험가액"이 없다', d: '사람의 생명과 신체는 금전으로 가치를 매길 수 없기 때문에 보험가액 개념이 없고, 따라서 일부보험·초과보험·실손 비례보상 문제도 원칙적으로 생기지 않습니다.' },
+      { t: '일부보험 단서 조항 주의', d: '상법 제674조 본문은 비례보상이지만, 단서에 따라 당사자 간 다른 약정이 있으면 보험금액 한도 내에서 실제 손해액을 보상할 수 있습니다.' }
+    ],
+    practice: [
+      '가액 1억 · 가입 1억(전부) · 손해 3천 → 3천만 원 보상',
+      '가액 1억 · 가입 6천(일부) · 손해 3천 → 비례보상 1,800만 원',
+      '가액 1억 · 가입 1.5억(초과) · 전손 1억 → 보험가액 한도 1억만 보상',
+      '무료강의 참고: 김토리쌤 손해보험 기본강의(youtu.be/L7tWJSk8q5k) · TheNeomoney 실전풀이(youtu.be/m2ZsmJB8VS8)'
+    ],
+    quiz: [
+      {
+        src:'제49회(2026) 손해사정이론 9번',
+        q:'다음 중 인보험의 계약 요소에 해당하지 않는 것은?',
+        opts:['보험의 목적','보험사고','보험가액','보험금액'],
+        ans:2,
+        why:'보험가액은 피보험이익을 금전으로 평가한 최고 보상 한도입니다. 사람의 생명·신체를 다루는 인보험에서는 그 가치를 금전으로 산정할 수 없으므로 보험가액이라는 개념이 존재하지 않습니다.',
+        each:[
+          '① 보험의 목적 — 인보험에서는 피보험자(생명·신체)가 보험의 목적에 해당합니다.',
+          '② 보험사고 — 사망·상해·질병 등 인보험에도 당연히 존재합니다.',
+          '③ 정답 — 보험가액은 재산손해를 다루는 손해보험에만 있는 개념입니다.',
+          '④ 보험금액 — 계약 시 약정한 지급 금액(사망보험금·진단비 등)으로 인보험에도 있습니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 16번',
+        q:'다음 중 보험금 지급에 대한 설명으로 올바른 것은?',
+        opts:[
+          '중복보험의 경우 피보험자가 보험자 1인에 대해 권리를 포기하면, 그 분담 부분에 대해 다른 보험자도 책임을 면한다.',
+          '고의(사기)에 의한 초과보험도 보험자는 보험금액을 한도로 보상 책임을 진다.',
+          '일부보험이라 하더라도 당사자 간 다른 약정이 있으면, 보험자는 보험금액 한도 내에서 실제 손해액을 보상한다.',
+          '기평가보험은 계약체결 당시 정한 보험가액을 기준으로만 보험금을 지급해야 한다.'
+        ],
+        ans:2,
+        why:'상법 제674조 단서는 "당사자 간에 다른 약정이 있는 때에는 보험자는 보험금액의 한도 내에서 그 손해를 보상할 책임을 진다"고 정합니다. 나머지 보기는 모두 상법 조문과 반대로 서술되어 있습니다.',
+        each:[
+          '① 상법 제673조 — 1인에 대한 권리포기는 다른 보험자의 권리·의무에 영향을 미치지 않습니다.',
+          '② 상법 제669조 제4항 — 보험계약자의 사기로 체결된 초과보험은 계약 자체가 무효입니다.',
+          '③ 정답 — 상법 제674조 단서의 실손보상 특약(또는 80% 공동보험조항 등)에 따른 정확한 내용입니다.',
+          '④ 상법 제670조 — 약정 가액이 사고 발생 시의 가액을 현저하게 초과할 때는 사고 발생 시의 가액을 보험가액으로 합니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 2번',
+        q:'다음 중 리스크의 보유와 전가가 함께 행해지지 않는 것은?',
+        opts:['일부보험(partial insurance)','비례재보험(proportional reinsurance)','공동보험(coinsurance)','자가보험(self-insurance)'],
+        ans:3,
+        why:'일부보험은 가입한 비율만큼 보험사에 전가하고 부족한 비율은 계약자가 직접 보유하므로 보유와 전가가 함께 일어납니다. 반면 자가보험은 외부 전가 없이 스스로 위험을 전액 보유하는 방식입니다.',
+        each:[
+          '① 일부보험 — 가입분은 보험사에 전가, 미가입분은 계약자 보유.',
+          '② 비례재보험 — 원보험사가 보유분과 출재분(전가)을 일정 비율로 나눕니다.',
+          '③ 공동보험 — 여러 보험사 또는 계약자와 보험사가 비율대로 분담합니다.',
+          '④ 정답 — 자가보험은 위험을 외부에 넘기지 않고 100% 자기 보유만 합니다.'
+        ]
+      },
+      {
+        src:'제45회(2022) 손해사정이론 14번',
+        q:'장소를 달리하는 A, B 두 사무실 건물을 보험목적물로 하여 보험가입금액 1,000만 원인 포괄계약(blanket coverage)을 체결하였다. 보험기간 중 화재로 A건물에 300만 원의 손실이 발생했고, 사고 당시 확인된 보험가액이 A건물 900만 원, B건물 600만 원일 때 지급보험금은?',
+        opts:['180만 원','200만 원','250만 원','300만 원'],
+        ans:1,
+        why:'포괄계약이므로 전체 목적물의 보험가액을 합산합니다(A 900만 + B 600만 = 1,500만 원). 보험가입금액 1,000만 원이 전체 보험가액 1,500만 원보다 작으므로 일부보험이며, 지급보험금은 300만 원 × (1,000만 원 ÷ 1,500만 원) = 200만 원입니다.',
+        each:[
+          '① 180만 원 — 60% 비율(900/1500 등)로 잘못 계산한 값입니다.',
+          '② 정답 — 300만 × (1,000 ÷ 1,500) = 200만 원.',
+          '③ 250만 원 — 80% 조항 등을 잘못 섞은 값입니다.',
+          '④ 300만 원 — 일부보험이므로 손해액 전액이 아니라 비례보상합니다.'
+        ]
+      }
+    ]
+  },
+  6: {
+    stage: 1, title: '비례보상과 실손보상의 작동 방식',
+    sub: '일부보험에서 왜 깎이는가 · 공동보험조항(80% 룰)과의 관계',
+    lead: [
+      '1억 원짜리 건물을 5천만 원(50%)만 보험에 들고 화재로 2천만 원 손해가 났다면, 왜 2천만 원을 다 주지 않고 절반인 1천만 원만 줄까요? 보험은 "낸 보험료 비율(가입 비율)만큼만 위험을 떠안는다"는 공평의 원리(비례보상)로 작동하기 때문입니다.',
+      '만약 일부보험에서도 손해액 전액을 보상해 준다면, 모든 가입자가 물건 값의 10~20%만 싸게 가입해 두고 소액 사고마다 전액을 타려 할 것입니다. 상법 제674조는 이를 막기 위해 일부보험의 기본 원칙을 비례보상으로 두고, 실무에서는 이를 완화하거나 정교화한 "공동보험조항(80% 요구부보비율)"을 함께 씁니다.'
+    ],
+    flow: [
+      { t: '① 순수 비례보상 (상법 제674조 본문)', d: '지급보험금 = 손해액 × (보험금액 ÷ 보험가액), 단 보험금액 한도. 가입 비율이 60%면 소손해든 대손해든 60%만 보상받고 나머지 40%는 자기부담이 됩니다.' },
+      { t: '② 왜 일부보험에서 깎이는가? (공평성 · 역선택 방지)', d: '보험료는 보험금액(가입금액)에 비례해 받는데, 보상까지 전액 해 주면 적게 든 사람이 훨씬 유리해집니다. 따라서 미가입분은 계약자가 스스로 보유(자가보유)한 것으로 보고 비율대로 나눕니다.' },
+      { t: '③ 예외: 당사자 간 다른 약정 (상법 제674조 단서)', d: '실손보상 특약(first loss policy)이나 주택화재보험의 80% 공동보험조항처럼 특약이 있으면, 비례보상을 면제하거나 기준을 완화해 줍니다.' },
+      { t: '④ 공동보험조항 (Co-insurance Clause · 요구부보율 80%)', d: '재산보험에서 "보험가액의 80% 이상만 가입하면(요구부보금액 이상) 일부보험이라도 삭감 없이 실손보상해 주고, 80% 미만이면 (가입금액 ÷ 요구부보금액) 비율로만 비례보상"하는 조항입니다. 단, 어떤 경우든 지급보험금은 실제 가입금액을 넘을 수 없습니다.' }
+    ],
+    points: [
+      { t: '분모가 달라진다: "보험가액" vs "요구부보금액"', d: '상법 원칙 비례보상은 분모가 [보험가액]이지만, 공동보험조항(80% 룰)이 붙으면 분모가 [보험가액 × 요구부보비율(80%)]로 줄어듭니다. 가입자에게 유리하게 기준을 낮춰주는 장치입니다.' },
+      { t: '상한(한도) 체크를 절대 빼먹지 말 것', d: '비례보상 계산식이 보험금액을 넘더라도 실제 지급액은 min(계산액, 보험금액)입니다. 기출 계산문제에서 전손이나 대손해가 나올 때 한도 체크를 놓치면 오답이 됩니다.' },
+      { t: '인플레이션과 일부보험', d: '물가가 올라 건물·기계 시가(보험가액)가 뛰었는데 기존 보험가입금액을 그대로 두면, 나도 모르게 일부보험 상태가 되어 사고 시 비례보상으로 깎이는 "보장 갭"이 커집니다.' }
+    ],
+    practice: [
+      '순수 비례보상: 가액 1억 · 가입 5천만 · 손해 2천만 → 2천만 × (5천/1억) = 1,000만 원',
+      '80% 공동보험조항: 가액 1억(요구부보 8천) · 가입 5천만 · 손해 1,200만 → 1,200 × (5천/8천) = 750만 원',
+      '한도 주의: 위 조건에서 손해가 8,000만 원이면 8,000 × (5/8) = 5,000만 원(가입금액 한도)',
+      '무료강의 참고: 김토리쌤 손해보험 기본강의(youtu.be/L7tWJSk8q5k) · TheNeomoney 실전풀이(youtu.be/m2ZsmJB8VS8)'
+    ],
+    quiz: [
+      {
+        src:'제46회(2023) 손해사정이론 18번',
+        q:'다음 중 요구부보율(co-insurance requirement) 조건이 적용되는 계약조항은?',
+        opts:['자동차보험의 정액공제조항','적하보험의 프랜차이즈공제조항','건강보험의 공동보험조항','화재보험의 공동보험조항'],
+        ans:3,
+        why:'화재보험 등 재산보험의 공동보험조항(co-insurance clause)은 일정 비율(보통 80%) 이상의 보험가입을 요구하고, 이에 미달하면 비례보상하는 "요구부보율" 조건을 둡니다.',
+        each:[
+          '① 자동차보험 정액공제 — 손해액에서 일정 금액(예: 20만 원)을 빼고 지급하는 자기부담금 조항입니다.',
+          '② 적하보험 프랜차이즈공제 — 일정 금액·비율을 넘으면 공제 없이 전액 보상하는 조항입니다.',
+          '③ 건강보험 공동보험(coinsurance) — 의료비의 일정 비율을 환자가 분담(본인부담률)하는 조항으로 요구부보율 개념이 아닙니다.',
+          '④ 정답 — 화재·재물보험의 공동보험조항이 바로 요구부보율(80% 등)을 기준으로 비례보상 여부를 가릅니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 22번',
+        q:'보험가액 1억 원, 보험금액 5,000만 원, 공동보험조항(요구부보비율 80%)인 계약에서 손해액 0원(확률 0.78), 1,200만 원(0.10), 5,000만 원(0.06), 6,000만 원(0.05), 8,000만 원(0.01)일 때 지급보험금의 기댓값은?',
+        opts:['400만 원','450만 원','500만 원','800만 원'],
+        ans:2,
+        why:'요구부보금액 = 1억 × 80% = 8,000만 원이므로 비례보상 비율은 5,000만 ÷ 8,000만 = 5/8(62.5%)입니다. 각 손해액에 5/8를 곱하되 가입금액 5,000만 원 한도를 적용해 확률을 곱해 더합니다.',
+        each:[
+          '① 400만 원 — 보험가액 1억을 그대로 분모로 써서 비율 50%(1/2)로 잘못 계산한 값입니다(800만 × 0.5).',
+          '② 450만 원 — 계산 실수 또는 한도 적용 오류 값입니다.',
+          '③ 정답 — (750×0.10) + (3,125×0.06) + (3,750×0.05) + (5,000×0.01) = 75 + 187.5 + 187.5 + 50 = 500만 원.',
+          '④ 800만 원 — 비례보상을 전혀 적용하지 않은 단순 기대손해액입니다.'
+        ]
+      },
+      {
+        src:'제46회(2023) 손해사정이론 12번',
+        q:'보험가액이 10,000원인 물건에 보험가입금액 4,000원, 80% 공동보험조항을 첨부하였다. 손해액 분포가 0원(0.85), 2,000원(0.1), 5,000원(0.04), 10,000원(0.01)이고 예정사업비율이 20%일 때 영업보험료는? (예정이익률 없음)',
+        opts:['100 원','240 원','300 원','312.5 원'],
+        ans:2,
+        why:'요구부보금액은 10,000 × 80% = 8,000원이고 가입금액이 4,000원이므로 비례보상 비율은 4,000/8,000 = 0.5입니다. 단, 손해 10,000원일 때는 5,000원이 아니라 가입금액 한도 4,000원만 지급됩니다. 순보험료 240원을 (1 - 0.2)로 나누면 영업보험료 300원입니다.',
+        each:[
+          '① 100 원 — 일부 손해만 반영한 오답입니다.',
+          '② 240 원 — 순보험료(기대보험금 = 1,000×0.1 + 2,500×0.04 + 4,000×0.01 = 240원)입니다. 영업보험료를 물었으므로 사업비율을 나눠야 합니다.',
+          '③ 정답 — 영업보험료 = 순보험료 ÷ (1 - 예정사업비율) = 240 ÷ 0.8 = 300원.',
+          '④ 312.5 원 — 손해 10,000원일 때 한도(4,000원)를 놓치고 5,000원으로 계산해 순보험료 250원 ÷ 0.8 = 312.5원이 된 함정 보기입니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 40번',
+        q:'다음 중 인플레이션이 보험에 미칠 영향에 대한 설명으로 올바르지 않은 것은?',
+        opts:['일부보험이 발생할 수 있다.','보험보장 갭이 축소될 수 있다.','신규 보험수요가 줄어들 수 있다.','보험공급이 위축될 수 있다.'],
+        ans:1,
+        why:'인플레이션으로 물건의 시가(보험가액)가 상승하면 기존 보험가입금액이 부족해져 일부보험이 발생하고, 실제 손해와 보상액 사이의 차이인 "보험보장 갭(protection gap)"은 축소가 아니라 확대됩니다.',
+        each:[
+          '① 옳은 설명 — 보험가액 상승으로 기존 계약이 일부보험으로 변하기 쉽습니다.',
+          '② 정답(틀린 설명) — 물가 상승으로 실질 보장 수준이 떨어져 보장 갭은 오히려 확대됩니다.',
+          '③ 옳은 설명 — 실질소득 감소와 보험료 부담으로 신규 수요가 위축될 수 있습니다.',
+          '④ 옳은 설명 — 손해액·수리비 급등과 손해율 악화로 보험사의 인수 공급이 위축될 수 있습니다.'
+        ]
+      }
+    ]
+  },
+  7: {
+    stage: 1, title: '중복보험과 분담',
+    sub: '보험이 여러 개일 때 보험사끼리 나누는 원리 · 연대책임 · 비례분담 vs 독립책임액',
+    lead: [
+      '집이나 창고에 화재보험을 A보험사와 B보험사 두 곳에 동시에 들어 두었다면, 불이 났을 때 양쪽에서 손해액을 두 번 다 받을 수 있을까요? 실손보상·이득금지의 원칙 때문에 손해액 이상은 절대 받을 수 없습니다.',
+      '동일한 목적물·동일한 피보험이익·동일한 사고에 여러 계약을 맺어 보험금액의 합계가 보험가액을 넘으면 "중복보험(상법 제672조)"이 됩니다. 이때 여러 보험사가 각자 보험금액 한도에서 연대책임을 지되, 내부적으로는 약정된 기준(보험금액 비례 또는 독립책임액 비례)으로 손해를 분담합니다.'
+    ],
+    flow: [
+      { t: '① 중복보험의 5가지 성립요건 (상법 제672조)', d: '⑴ 동일한 보험계약의 목적(피보험이익) ⑵ 동일한 보험사고(위험) ⑶ 동시 또는 순차적 수 개의 계약 ⑷ 보험기간의 중복 ⑸ 보험금액 총액이 보험가액을 초과할 것. (정액보험인 생명보험·정액상해보험에는 적용되지 않습니다!)' },
+      { t: '② 효과: 각자 보험금액 한도 연대책임 & 통지의무', d: '피보험자는 어느 보험사든 골라 자기 가입금액 한도 내에서 전액 청구할 수 있습니다(연대책임). 계약자는 중복보험 체결 사실을 보험자에게 통지해야 하며, 사기로 체결하면 계약은 무효입니다(제672조 제3항).' },
+      { t: '③ 보험자 1인에 대한 권리포기 (상법 제673조)', d: '피보험자가 한 보험사에 대해 보험금 청구 권리를 포기하더라도 다른 보험자의 권리·의무에는 영향을 미치지 않습니다. 즉, 다른 보험사는 원래 자기가 분담해야 할 몫만 지급하면 되고, 포기한 회사의 몫까지 대신 갚을 의무는 없습니다.' },
+      { t: '④ 분담 방식 ① 보험금액 비례 vs ② 독립책임액 비례', d: '상법 원칙과 계산방법이 같은 계약끼리는 [손해액 × 해당 계약 가입금액 ÷ 총 가입금액]으로 나눕니다. 반면 화재보험·배상책임보험 약관처럼 계약마다 보상방식(실손·비례·요구부보율 등)이 다르면, 다른 계약이 없다고 가정한 각 사의 단독 보상금인 [독립책임액] 비율로 분담합니다.' }
+    ],
+    points: [
+      { t: '공동보험(총 가입금액 ≤ 보험가액)과의 차이', d: '여러 보험사에 가입했더라도 보험금액 총합이 보험가액 이하라면 중복보험이 아니라 공동보험(또는 병존보험)입니다. 총액 > 보험가액이어야 중복보험이 성립합니다.' },
+      { t: '독립책임액 계산 순서 3단계', d: '1단계: 각 보험사가 혼자 가입됐다면 줄 돈(독립책임액)을 따로 구한다(실손·비례·요구부보 조건 각각 적용). 2단계: 독립책임액들을 모두 더한다. 3단계: 손해액 × (내 독립책임액 ÷ 독립책임액 합계)로 나눈다.' },
+      { t: '실손의료보험 비례분담과의 연결', d: '실손의료보험(제3보험 실손형)도 여러 개 가입하면 중복 지급되지 않고 표준약관 제37조에 따라 각 계약별 보상책임액 비례로 분담합니다. 반면 진단비·사망보험금 같은 정액 담보는 중복 지급됩니다.' }
+    ],
+    practice: [
+      '보험금액 비례(제49회 34번): 가액 3,000 · 손해 1,200 · A 1,500 · B 2,500 → 총 가입 4,000. A = 1,200×(1,500/4,000) = 450만 원, B = 750만 원',
+      '독립책임액 비례(제46회 25번): 가액 12억 · 손해 6억 · 갑(2억 실손→2억), 을(4억 비례→6×4/12=2억), 병(6억 50%요구부보→6억 이상이므로 6억). 합계 10억 → 갑 1.2억, 을 1.2억, 병 3.6억',
+      '상법 제673조 함정: "보험자 1인에 대한 권리포기는 다른 보험자의 권리의무에 영향을 미치지 아니한다" (미친다 X)',
+      '무료강의 참고: 김토리쌤 손해보험 기본강의(youtu.be/L7tWJSk8q5k) · 이성열 손해사정사 요약(sonsain.com/knowledge/guide/adjustment-theory)'
+    ],
+    quiz: [
+      {
+        src:'제49회(2026) 손해사정이론 2번',
+        q:'다음 중 중복보험에 대한 설명으로 올바르지 않은 것은?',
+        opts:[
+          '동일한 보험계약의 목적과 동일한 사고에 대해 수 개의 보험계약을 동시 또는 순차적으로 체결하고 보험금액의 총액이 보험가액을 초과하는 보험이다.',
+          '보험계약자는 중복보험 체결 사실을 보험자에게 통지해야 한다.',
+          '보험자 1인에 대한 권리포기는 다른 보험자의 권리의무에 영향을 미친다.',
+          '보험금액의 총액이 보험가액을 초과한 경우, 보험자는 각자의 보험금액 한도에서 연대책임을 진다.'
+        ],
+        ans:2,
+        why:'상법 제673조(중복보험과 보험자 1인에 대한 권리포기)에 따라, 보험자 1인에 대한 권리포기는 다른 보험자의 권리의무에 영향을 미치지 아니합니다.',
+        each:[
+          '① 옳은 설명 — 상법 제672조 제1항의 중복보험 정의입니다(동시·순차 불문, 총액 > 보험가액).',
+          '② 옳은 설명 — 상법 제672조 제2항에 따라 계약자는 각 보험자의 보험금액 등을 각 보험자에게 통지해야 합니다.',
+          '③ 정답(틀린 설명) — 상법 제673조는 "영향을 미치지 아니한다"고 규정합니다. 다른 보험자 몫이 늘어나거나 줄어들지 않습니다.',
+          '④ 옳은 설명 — 상법 제672조 제1항에 따라 각 보험자는 각자의 보험금액 한도에서 연대책임을 집니다.'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 34번',
+        q:'철수는 동일한 피보험이익에 대해 2개의 화재보험에 가입했다. 보험가액 3,000만 원, 발생손해액 1,200만 원, 보험가입금액 A 보험사 1,500만 원 · B 보험사 2,500만 원이며 보험사 간 비례분담(다른 조건 없음)할 때 A, B가 부담할 보험금은?',
+        opts:['A 보험사 400만 원, B 보험사 800만 원','A 보험사 450만 원, B 보험사 750만 원','A 보험사 500만 원, B 보험사 700만 원','A 보험사 600만 원, B 보험사 600만 원'],
+        ans:1,
+        why:'보험가입금액 합계가 1,500만 + 2,500만 = 4,000만 원으로 보험가액(3,000만 원)을 초과하므로 중복보험입니다. 가입금액 비율(15:25 = 3:5)로 손해액 1,200만 원을 나누면 A 450만 원, B 750만 원입니다.',
+        each:[
+          '① 400만 / 800만 — 1:2 비율로 잘못 나눈 오답입니다.',
+          '② 정답 — A = 1,200 × (1,500/4,000) = 450만 원, B = 1,200 × (2,500/4,000) = 750만 원.',
+          '③ 500만 / 700만 — 비례 계산이 맞지 않습니다.',
+          '④ 600만 / 600만 — 가입금액과 무관하게 균등 분담한 오답입니다.'
+        ]
+      },
+      {
+        src:'제48회(2025) 손해사정이론 16번',
+        q:'다음 중 보험금 지급에 대한 설명으로 올바른 것은?',
+        opts:[
+          '중복보험의 경우 피보험자가 보험자 1인에 대해 보험금 지급 청구 권리를 포기하면, 그 보험자의 분담 부분에 대해 다른 보험자도 보험금 지급 책임을 면한다.',
+          '고의에 의한 초과보험도 보험자는 보험금액을 한도로 보상 책임을 진다.',
+          '일부보험이라 하더라도 당사자간 다른 약정이 있으면, 보험자는 보험금액 한도 내에서 실제 손해액을 보상한다.',
+          '기평가보험은 계약체결 당시 정한 보험가액을 기준으로 보험금을 지급해야만 한다.'
+        ],
+        ans:2,
+        why:'상법 제674조 단서는 일부보험이라도 당사자 간에 다른 약정이 있으면 보험자는 그 보험금액의 한도 내에서 손해를 보상할 책임을 진다고 규정합니다.',
+        each:[
+          '① 틀린 설명 — 보험자 1인에 대한 권리포기는 다른 보험자의 권리의무에 영향을 미치지 않습니다(상법 제673조). 다른 보험자 책임은 그대로 남습니다.',
+          '② 틀린 설명 — 계약자의 사기로 체결된 초과보험은 계약 자체가 무효입니다(상법 제669조 제4항).',
+          '③ 정답 — 상법 제674조 단서(실손보상 특약 등)의 정확한 내용입니다.',
+          '④ 틀린 설명 — 약정가액이 사고발생시의 가액을 현저하게 초과할 때에는 사고발생시의 가액을 보험가액으로 합니다(상법 제670조 단서).'
+        ]
+      },
+      {
+        src:'제46회(2023) 손해사정이론 25번',
+        q:'홍길동이 동일한 피보험이익에 대해 3개 보험사와 계약을 체결하였다. 보험가액 12억 원, 손해액 6억 원일 때 독립책임분담액 방식을 적용한 각 보험사의 보상금액은? (갑: 2억 실손보상 / 을: 4억 비례보상 / 병: 6억 50%요구부보조건부 실손보상)',
+        opts:['갑 0.75억 · 을 2.25억 · 병 3억','갑 1억 · 을 2억 · 병 3억','갑 1.2억 · 을 1.2억 · 병 3.6억','갑 2억 · 을 2억 · 병 2억'],
+        ans:2,
+        why:'각 사의 독립책임액을 먼저 구합니다. 갑(실손보상, 한도 2억)=2억, 을(비례보상)=6억×(4/12)=2억, 병(50% 요구부보=12억×50%=6억, 가입 6억으로 충족→전액 실손)=6억. 합계 10억이므로 손해액 6억을 2:2:6으로 나누면 갑 1.2억·을 1.2억·병 3.6억입니다.',
+        each:[
+          '① 0.75억 / 2.25억 / 3억 — 독립책임액 산정 오류입니다.',
+          '② 1억 / 2억 / 3억 — 단순 가입금액 비율(2:4:6)로 나눈 오답입니다! 조건이 다르면 독립책임액 비례를 써야 합니다.',
+          '③ 정답 — 독립책임액 갑 2억 + 을 2억 + 병 6억 = 10억 → 6억 × (2/10, 2/10, 6/10) = 1.2억 / 1.2억 / 3.6억.',
+          '④ 2억 / 2억 / 2억 — 균등 분담한 오답입니다.'
+        ]
+      }
+    ]
+  },
+  8: {
+    stage: 1, title: '보험자대위 ① 잔존물대위',
+    sub: '전손 보상 후 남은 물건의 주인은 누구인가 · 상법 제681조 · 일부보험 취득 비율 · 보험위부와의 차이',
+    lead: [
+      '차가 폐차할 정도로 크게 사고 나서 전손 처리되면 보험회사가 차값 전부를 보상합니다. 그런데 고철이 된 차체는 아직 값이 남아 있죠. 피보험자가 보험금도 다 받고 그 고철까지 팔아 챙기면 손해보다 많은 돈을 받게 됩니다. 손해보험의 이득금지(실손보상) 원칙에 어긋나죠.',
+      '그래서 상법 제681조는 보험의 목적이 전부 멸실했을 때 보험금액 전부를 지급한 보험자가 그 목적에 대한 피보험자의 권리를 취득하도록 했습니다. 이것이 보험자대위 가운데 잔존물대위(보험목적에 관한 보험자대위)입니다. 보험금을 지급한 만큼 남은 물건에 대한 권리는 보험회사로 넘어가고, 피보험자는 그만큼 손해를 전보받아 이득도 손해도 없는 상태가 됩니다.'
+    ],
+    flow: [
+      { t: '① 자리 — 이득금지 원칙의 구현 장치', d: '보험금으로 손해를 전보받은 피보험자가 잔존물까지 가지면 이중 이득이 됩니다. 이를 막는 장치가 보험자대위이고, 그 가운데 목적물(잔존물)에 대한 권리를 넘기는 것이 잔존물대위입니다. 상법 제681조에 규정되어 있습니다.' },
+      { t: '② 성립요건 — 전부 멸실 + 보험금액 전부 지급', d: '⑴ 보험의 목적의 전부가 멸실해야 합니다(일부 멸실인 분손에는 성립하지 않음. 다만 본래의 경제적 효용을 전부 잃은 경제적 전손은 전부 멸실로 봅니다). ⑵ 보험자가 보험금액의 전부(손해방지비용 등 포함)를 지급해야 합니다. 일부만 지급하고는 잔존물에 대한 권리를 얻지 못합니다.' },
+      { t: '③ 효과 — 법률상 당연 이전, 일부보험은 비율 취득', d: '요건을 갖추면 권리는 계약이나 의사표시 없이 보험금액을 다 지급한 때 법률상 당연히 보험자에게 이전됩니다. 일부보험이면 보험금액 ÷ 보험가액 비율만큼만 취득하고 나머지는 피보험자 몫으로, 잔존물은 공유 관계가 됩니다(제681조 단서).' },
+      { t: '④ 보험위부·청구권대위와의 구별', d: '보험위부는 해상보험에서 추정전손의 경우 피보험자의 의사표시(형성권)로 목적을 넘기는 제도입니다(제710조 이하). 청구권대위는 제3자에 대한 손해배상청구권을 지급액 한도에서 얻는 것으로 일부 지급으로도 생깁니다(제682조). 잔존물대위는 의사표시 없이, 지급한 보험금액 이상으로 권리를 얻지 않는다는 점에서 위부와 다릅니다.' }
+    ],
+    points: [
+      { t: '요건 두 가지를 정확히', d: '"전부 멸실"과 "보험금액 전부 지급"은 둘 다 필요합니다. 시험은 한쪽을 "일부"로 바꾸어 오답을 만듭니다 — ① 일부 멸실, ② 일부 지급, ③ 일부보험이라 대위 불가(틀림: 비율로 가능).' },
+      { t: '일부보험은 "비율 취득"이지 "대위 불가"가 아님', d: '보험가액 5억·보험금액 3억이면 전손 시 보험자는 잔존물 권리의 5분의 3(보험금액/보험가액)을 취득하고, 나머지 5분의 2는 피보험자에게 남습니다. 제674조 비례보상과 같은 비율입니다.' },
+      { t: '인보험에는 잔존물대위·위부가 없음', d: '인보험은 사람의 생명·신체를 대상으로 해 보험목적이 잔존물로 남지 않으므로 잔존물대위가 인정되지 않고, 청구권대위도 원칙 금지입니다(제729조). 상해보험만 당사자 약정이 있으면 피보험자의 권리를 해하지 않는 범위에서 청구권대위가 예외 인정됩니다.' },
+      { t: '대위권 포기는 통설·약관의 문제', d: '잔존물에 딸린 의무(철거·제거 등)가 가치보다 클 수 있어 통설은 보험자가 대위권을 포기할 수 있다고 봅니다. 다만 상법 조문이 포기 규정을 두고 있는 것은 아니므로 "상법이 포기를 규정한다"는 지문은 틀림입니다.' }
+    ],
+    practice: [
+      '제49회 22번: 잔존물대위의 법적 성질·요건·포기 관련 지문 — 정답 ①(법률상 당연 취득). ③의 "전부 또는 일부가 멸실"이 대표 함정.',
+      '제47회 23번: 잔존물대위와 보험위부 비교 — 정답 ④. 위부를 승인하지 않은 보험자에 대해 피보험자는 위부 원인을 증명해야 보험금액을 청구할 수 있습니다(제717조).',
+      '제49회 이론 4번: 해상보험 — 정답 ③. 선박의 존부가 2개월간 분명하지 않으면 전손으로 추정(제711조)되므로 잔존물대위를 할 수 있습니다.',
+      '제45회 34번: 인보험 보험자대위 — 정답 ②. 인보험에서 법정대위는 금지되지만 피보험자가 권리를 보험자에게 임의로 양도하는 것까지 금지되지는 않습니다(대법원 2006다54781).',
+      '무료강의 참고: 김토리쌤 손해보험 기본강의(youtu.be/L7tWJSk8q5k) · 무꿈사TV 해상보험 이론과 실무(youtu.be/dK3J18Sz8OQ) · 조문 풀이 상법 제681조(sonsain.com/knowledge/law/commercial-681)'
+    ],
+    quiz: [
+      {
+        src:'제49회(2026) 보험계약법 22번',
+        q:'상법상 보험목적에 관한 보험대위(잔존물대위)에 관한 설명으로 옳은 것은?',
+        opts:[
+          '잔존물대위에 의한 권리의 이전은 법률상 당연한 것이므로 보험자는 특별한 의사표시 없이도 잔존물에 대한 권리를 취득한다.',
+          '보험계약자가 보험가액의 일부만을 보험에 가입한 경우에는 보험자가 잔존물대위를 행사할 수 없다.',
+          '보험자는 보험의 목적의 전부 또는 일부가 멸실한 경우에 보험금액의 전부를 지급하면 잔존물대위권을 행사할 수 있다.',
+          '보험자가 잔존물대위권을 행사하게 되면 그 목적에 따르는 의무를 부담하게 되는 경우가 있기 때문에 상법은 보험자가 잔존물에 대한 대위권을 포기할 수 있음을 규정하고 있다.'
+        ],
+        ans:0,
+        why:'상법 제681조는 보험의 목적의 전부가 멸실한 경우에 보험금액의 전부를 지급한 보험자가 그 목적에 대한 피보험자의 권리를 취득한다고 정합니다. 조문에 별도 절차나 의사표시가 없으므로 법률상 당연히 이전됩니다.',
+        each:[
+          '① 정답 — 잔존물대위는 법률상 당연한 권리 이전이므로 보험자의 특별한 의사표시 없이도 권리를 취득합니다.',
+          '② 틀린 설명 — 일부보험에서도 잔존물대위는 성립하고, 보험자는 보험금액의 보험가액에 대한 비율만큼 권리를 취득합니다(제681조 단서).',
+          '③ 틀린 설명 — "전부 또는 일부가 멸실"이 아니라 "전부가 멸실"한 경우에만 성립합니다.',
+          '④ 틀린 설명 — 대위권 포기가 가능하다는 것은 통설·약관의 문제이고, 상법이 포기 규정을 둔 것은 아닙니다.'
+        ]
+      },
+      {
+        src:'제47회(2024) 보험계약법 23번',
+        q:'잔존물대위와 보험위부를 설명한 것으로 옳지 않은 것은?',
+        opts:[
+          '잔존물대위는 보험의 목적에 현실전손이 발생하여야 하며 손해에 대하여 전부 보상한 보험자가 법률상 당연히 대위권을 취득한다.',
+          '보험위부는 피보험자의 특별한 의사표시가 있어야 하며 위부권은 형성권이다.',
+          '잔존물대위와 달리 보험위부는 해상보험에서 인정되며 두 가지 모두 인보험에 적용될 수 없다.',
+          '보험자가 위부를 승인하지 아니한 때에도 피보험자는 위부의 원인을 증명하지 않고 보험금액의 지급을 청구할 수 있다.'
+        ],
+        ans:3,
+        why:'상법 제717조는 보험자가 위부를 승인하지 아니한 때에는 피보험자가 위부의 원인을 증명하지 아니하면 보험금액의 지급을 청구하지 못한다고 정합니다. 승인을 받지 못하면 원인을 증명해야 합니다.',
+        each:[
+          '① 옳은 설명 — 잔존물대위는 현실전손이 있고 전부 보상한 보험자가 법률상 당연히 취득합니다(제681조).',
+          '② 옳은 설명 — 보험위부는 피보험자의 의사표시에 의하고, 그 의사표시만으로 권리가 이전하는 형성권입니다(제718조).',
+          '③ 옳은 설명 — 위부는 해상보험에서 인정되고, 잔존물대위·위부 모두 인보험에는 적용되지 않습니다.',
+          '④ 정답(틀린 설명) — 위부를 승인하지 아니한 보험자에 대해서는 피보험자가 위부의 원인을 증명해야 보험금액을 청구할 수 있습니다(제717조).'
+        ]
+      },
+      {
+        src:'제49회(2026) 손해사정이론 4번',
+        q:'다음 중 해상보험에 대한 설명으로 올바르지 않은 것은?',
+        opts:[
+          '보험위부는 의사표시에 의하여 그 권리가 이전된다.',
+          '잔존물 대위는 보험금이 전부 지급된 후에 그 권리가 인정된다.',
+          '선박이 행방불명된 경우 잔존물 대위는 할 수 없다.',
+          '피보험자가 위부한 때에는 보험의 목적에 관한 모든 서류를 보험자에게 제출해야 한다.'
+        ],
+        ans:2,
+        why:'상법 제711조에 따라 선박의 존부가 2월간 분명하지 아니하면 그 선박은 전손으로 추정됩니다. 전손으로 추정되어 전손보험금이 지급되면 잔존물대위가 가능하므로, "할 수 없다"는 설명은 옳지 않습니다.',
+        each:[
+          '① 옳은 설명 — 보험위부는 피보험자의 의사표시로 권리가 이전됩니다(제718조).',
+          '② 옳은 설명 — 잔존물대위는 보험금액 전부를 지급한 때 법률상 당연히 권리가 이전됩니다(제681조).',
+          '③ 정답(틀린 설명) — 선박의 존부가 2월간 불분명하면 전손으로 추정되므로(제711조) 잔존물대위를 할 수 있습니다.',
+          '④ 옳은 설명 — 위부한 피보험자는 보험의 목적에 관한 모든 서류를 보험자에게 교부해야 합니다(제718조 제2항).'
+        ]
+      },
+      {
+        src:'제45회(2022) 보험계약법 34번',
+        q:'인보험계약에서 보험자대위에 관한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함)',
+        opts:[
+          '생명보험계약의 보험자는 보험사고로 인해 발생한 보험계약자의 제3자에 대한 권리를 대위하여 행사하지 못한다.',
+          '인보험계약에서 피보험자 등은 자신이 제3자에 대해서 가지는 권리를 보험자에게 양도할 수 없다.',
+          '인보험계약에서는 잔존물대위가 인정되지 않는다.',
+          '상해보험계약의 경우 당사자 간에 별도의 약정이 있는 경우에는 피보험자의 권리를 해하지 않는 범위 안에서 보험자에게 청구권대위가 인정된다.'
+        ],
+        ans:1,
+        why:'상법 제729조 본문은 인보험의 보험자가 제3자에 대한 권리를 대위하는 것을 금지하지만, 판례는 피보험자 등이 다른 원인관계나 대가관계에 따라 자신의 권리를 보험자에게 자유롭게 양도하는 것까지 금지된다고 보지는 않습니다(대법원 2007. 4. 26. 선고 2006다54781).',
+        each:[
+          '① 옳은 설명 — 생명보험에서 보험자는 보험계약자의 제3자에 대한 권리를 대위할 수 없습니다(제729조 본문).',
+          '② 정답(틀린 설명) — 상법 제729조는 피보험자 등이 자신의 권리를 보험자에게 양도하는 것까지 금지하지는 않습니다.',
+          '③ 옳은 설명 — 인보험은 보험 목적이 잔존물로 남지 않으므로 잔존물대위가 인정되지 않습니다.',
+          '④ 옳은 설명 — 상해보험은 당사자 간에 다른 약정이 있으면 피보험자의 권리를 해하지 않는 범위에서 대위할 수 있습니다(제729조 단서).'
+        ]
+      }
+    ]
+  },
+  9: {
+    stage: 1, title: '보험자대위 ② 청구권대위(구상권)',
+    sub: "가해자가 따로 있을 때의 처리 흐름 · 상법 제682조 · 제3자의 범위 · 일부 지급 시 피보험자 우선",
+    lead: [
+      "어제는 전손이 났을 때 남은 물건(잔존물)의 주인이 누구인지 살펴봤어요. 오늘은 사고에 가해자(제3자)가 따로 있을 때를 봅니다. 내 차를 남의 차가 받아 망가뜨렸거나, 남의 실수로 건물에 불이 났거나, 직원이 설비를 망가뜨린 경우죠. 이때 피보험자는 보험자에게 보험금을 청구할 권리와 가해자에게 손해배상을 청구할 권리를 함께 가지게 됩니다.",
+      "둘 다 받으면 손해보다 많은 이득을 얻고, 가해자는 보험 덕분에 책임을 면하게 됩니다. 그래서 상법 제682조는 손해가 제3자의 행위로 인하여 발생한 경우에 보험금을 지급한 보험자가 그 지급한 금액의 한도에서 그 제3자에 대한 보험계약자 또는 피보험자의 권리를 취득한다고 정합니다. 이것이 청구권대위(구상권)입니다. 잔존물대위와 달리 보험금을 전부 지급하지 않아도 일부 지급으로 성립하고, 지급한 금액 한도에서만 권리를 얻는다는 점이 핵심 차이입니다."
+    ],
+    flow: [
+      { t: "① 자리 — 이득금지 원칙의 또 다른 얼굴", d: "제3자의 행위로 손해가 난 경우 피보험자에게는 보험금청구권과 손해배상청구권이 경합합니다. 이중 이득을 막고 가해자의 책임 면제도 막는 장치가 청구권대위입니다. 보험금을 지급한 보험자가 지급액 한도에서 피보험자의 제3자에 대한 권리를 법률상 당연히 취득합니다(제682조 제1항 본문)." },
+      { t: "② 성립요건 — 적법한 지급 + 제3자의 행위", d: "⑴ 손해가 제3자의 행위로 인하여 생겨야 합니다. 불법행위뿐 아니라 채무불이행, 공동해손 같은 적법행위도 포함되고 전손·분손, 일부보험을 가리지 않습니다. ⑵ 보험자에게 보험금 지급책임이 있고 이에 따라 지급해야 합니다. 면책·담보 외 손해 등 지급책임 없이 지급한 경우에는 대위할 수 없지만(대법원 2012다88716), 약관설명의무 위반으로 면책약관을 주장할 수 없어 지급한 경우는 지급책임이 있는 경우로 보아 대위할 수 있습니다." },
+      { t: "③ 효과 — 법률상 당연 이전, 일부 지급 시 피보험자 우선", d: "보험금을 지급한 때 의사표시나 지명채권양도 절차 없이 법률상 당연히 이전합니다. 제3자는 피보험자에 대한 항변으로 보험자에게 대항할 수 있습니다. 보험금의 일부만 지급하면 피보험자의 권리를 침해하지 아니하는 범위에서만 행사합니다(제682조 제1항 단서). 일부보험에서는 피보험자가 보험금으로 메워지지 않은 남은 손해를 먼저 청구하고, 남은 손해가 가해자의 배상책임액보다 적을 때 그 차액만 보험자가 대위합니다(차액설, 대법원 2014다46211 전원합의체)." },
+      { t: "④ 제3자의 범위 — 피보험자 이외의 자, 그리고 동거가족", d: "제3자는 피보험자 이외의 자입니다. 약관이 기명피보험자를 위하여 운전하는 자, 승낙을 얻어 자동차를 사용·관리하는 자, 업무에 종사하는 피용자 등을 피보험자로 정하면 이들은 제3자가 아니어서 대위할 수 없습니다. 반대로 타인을 위한 손해보험의 보험계약자는 특약이 없는 한 제3자에 해당합니다(대법원 87다카1669). 보험계약자·피보험자와 생계를 같이 하는 가족에 대한 권리는 취득하지 못하지만, 그 가족의 고의로 손해가 난 경우에는 대위할 수 있습니다(제682조 제2항)." },
+      { t: "⑤ 대상 권리 — 직접청구권까지, 인보험·재보험과의 구별", d: "대위로 취득하는 권리에는 제3자에 대한 손해배상청구권 외에 제3자가 가입한 책임보험에 대한 피해자의 직접청구권(제724조 제2항)도 포함됩니다(대법원 2015다237618). 재보험금을 지급한 재보험자는 원보험자의 대위권을 지급액 범위에서 취득합니다. 인보험은 제729조로 대위가 금지되고 상해보험만 당사자 약정 시 피보험자를 해하지 않는 범위에서 예외이며, 보증보험의 구상권·공동불법행위자의 구상권은 별도의 법리입니다." }
+    ],
+    points: [
+      { t: "잔존물대위와 헷갈리는 두 가지", d: "잔존물대위(제681조)는 \"전부 멸실 + 보험금액 전부 지급\"이 요건이지만, 청구권대위(제682조)는 일부 지급으로도 지급액 한도에서 성립합니다. 다만 전부 지급이 아니므로 피보험자의 나머지 권리를 침해하지 않는 범위에서만 행사합니다." },
+      { t: "지급책임 없는 지급은 대위 불가 — 예외 하나", d: "면책약관·담보 외 손해 등 지급책임 없이 지급한 경우에는 대위할 수 없습니다. 다만 면책약관에 해당하더라도 약관설명의무 위반으로 그 약관을 계약내용으로 주장할 수 없어 지급한 경우는 지급책임이 있는 경우에 해당해 대위할 수 있습니다(제49회 23번)." },
+      { t: "제3자 범위는 '약관상 피보험자'가 열쇠", d: "자동차보험의 운전피보험자·승낙피보험자, 배상책임보험의 업무 종사 피용자는 약관상 피보험자라 제3자가 아닙니다. 타인을 위한 손해보험의 보험계약자와 화재보험 목적물의 임차인은 제3자에 해당합니다. 생계를 같이 하는 가족은 고의로 손해를 낸 경우만 예외입니다(제682조 제2항)." },
+      { t: "일부 지급·일부보험은 차액설", d: "피보험자가 보험금으로 전보되지 않은 남은 손해를 가해자에게 먼저 청구합니다. 남은 손해가 배상책임액 이상이면 피보험자가 배상책임액 전부를 청구하고 보험자는 대위하지 못하며, 남은 손해가 배상책임액보다 적으면 그 차액만 보험자가 대위합니다." }
+    ],
+    practice: [
+      "제49회 23번: 청구권대위 설명 옳지 않은 것 — 정답 ④. 약관설명의무 위반으로 면책약관을 주장하지 못해 지급한 경우는 지급책임이 있는 경우로 대위 가능. ① 타인을 위한 보험의 계약자도 제3자(87다카1669), ② 채무불이행 포함, ③ 책임보험 직접청구권도 대위 대상(2015다237618).",
+      "제48회 18번: 제3자 범위(몇 명인가) — 정답 ② 2명(마 건물 임차인, 바 타인을 위한 보험의 계약자). 운전피보험자(나)·승낙피보험자(다)·업무 종사 피용자(가)는 약관상 피보험자, 생계를 같이 하는 형제(라)는 동거가족(중과실)이라 제3자가 아닙니다.",
+      "제46회 19번: 청구권대위 설명 옳지 않은 것 — 정답 ③. 공동불법행위자도 제3자에 포함되므로 공동면책된 다른 공동불법행위자에 대한 구상권을 대위 행사할 수 있습니다.",
+      "제48회 33번: 보험자대위권·구상권 설명 옳지 않은 것 — 정답 ④. 인보험 대위 금지에도 상해보험은 당사자 약정이 있으면 피보험자를 해하지 않는 범위에서 대위할 수 있습니다(제729조 단서).",
+      "무료강의 참고: 무꿈사TV 해상보험 이론과 실무(youtu.be/dK3J18Sz8OQ, 01:04 청구권대위) · 김토리쌤 손해보험 기본강의(youtu.be/L7tWJSk8q5k) · 손사인 보험계약법 요약(sonsain.com/knowledge/guide/insurance-contract-law)",
+    ],
+    quiz: [
+      {
+        src:"제49회(2026) 보험계약법 23번",
+        q:"상법상 제3자에 대한 보험대위(청구권대위)에 관한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함)",
+        opts:[
+          "타인을 위한 보험계약에서 보험계약자는 청구권대위의 객체가 되는 제3자에 해당한다.",
+          "제3자의 행위는 불법행위뿐만 아니라 채무불이행에 의하여 손해배상의무를 부담하는 경우도 포함한다.",
+          "청구권대위에 의하여 보험자가 취득하는 권리에는 제3자에 대한 손해배상청구권 이외에 제3자가 가입한 책임보험에 따른 피해자의 직접청구권도 포함된다.",
+          "보험사고가 면책약관에 해당하여 보험금지급책임이 없음에도 보험자가 약관설명의무를 위반하여 약관규제법에 따라 그 면책약관을 계약내용으로 주장하지 못하여 보험금을 지급하게 된 경우에는 청구권대위를 할 수 없다."
+        ],
+        ans:3,
+        why:"면책약관에 해당하더라도 보험자가 약관설명의무를 위반해 그 면책약관을 계약내용으로 주장할 수 없어 보험금을 지급하게 되었다면, 이는 보험자가 피보험자에게 보험금을 지급할 책임이 있는 경우에 해당하므로 청구권대위를 할 수 있습니다. 지급책임이 없는데 지급한 경우(대법원 2012다88716)와 구별합니다.",
+        each:[
+          "① 옳은 설명 — 타인을 위한 손해보험의 보험계약자는 특약이 없는 한 청구권대위의 제3자에서 제외되지 않습니다(대법원 87다카1669).",
+          "② 옳은 설명 — 제3자의 행위에는 불법행위뿐 아니라 채무불이행도 포함됩니다.",
+          "③ 옳은 설명 — 청구권대위로 취득하는 권리에는 제3자가 가입한 책임보험에 따른 피해자의 직접청구권(제724조 제2항)도 포함됩니다(대법원 2015다237618).",
+          "④ 정답(틀린 설명) — 약관설명의무 위반으로 면책약관을 주장하지 못해 지급한 경우에는 지급책임이 있는 경우로 보아 청구권대위를 할 수 있습니다."
+        ]
+      },
+      {
+        src:"제48회(2025) 보험계약법 18번",
+        q:"다음의 보기 중 이러한 제3자에 해당하는 자는 모두 몇 명인가? (다툼이 있는 경우 판례에 의함)\n손해가 제3자의 중과실로 인하여 발생한 경우에 보험금을 지급한 보험자는 그 지급한 금액의 한도에서 그 제3자에 대한 보험계약자 또는 피보험자의 권리를 취득하는데,\n가. 배상책임보험에서 피보험자의 업무에 종사하는 피용자\n나. 자동차보험의 기명피보험자를 위하여 자동차를 운전하는 자\n다. 자동차보험의 기명피보험자로부터 승낙을 얻어 자동차를 사용·관리하는 자\n라. 건물 소유자의 화재보험에서 그 소유자와 생계를 같이 하는 형제\n마. 건물 소유자의 화재보험에서 그 건물의 임차인\n바. 건물 임차인이 건물 소유자를 위한 화재보험계약을 체결한 경우 그 임차인",
+        opts:[
+          "1명",
+          "2명",
+          "3명",
+          "4명"
+        ],
+        ans:1,
+        why:"제3자에 해당하는 사람은 마(건물의 임차인)와 바(타인을 위한 화재보험계약의 보험계약자인 임차인) 두 명입니다. 가·나·다는 약관상 피보험자이고, 라는 생계를 같이 하는 가족이므로 중과실 사고에서는 대위하지 못합니다.",
+        each:[
+          "① 1명 — 오답입니다. 마와 바 두 명이 해당합니다.",
+          "② 정답 — 마(임차인)·바(타인을 위한 보험의 보험계약자) 두 명만 제3자입니다. 가(업무 종사 피용자)·나(운전피보험자)·다(승낙피보험자)는 약관상 피보험자, 라는 생계를 같이 하는 가족이라 제외됩니다.",
+          "③ 3명 — 오답입니다. 약관상 피보험자나 동거가족을 제3자로 잘못 센 것입니다.",
+          "④ 4명 — 오답입니다."
+        ]
+      },
+      {
+        src:"제46회(2023) 보험계약법 19번",
+        q:"청구권대위에 대한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함)",
+        opts:[
+          "보험자의 제3자에 대한 보험자대위가 인정되기 위해서는 보험자가 피보험자에게 보험금을 지급할 책임이 있고 이에 따라 보험금이 지급된 경우에 한한다.",
+          "정액보험인 인보험의 경우에는 청구권대위가 인정되지 않는다. 다만 상해보험계약의 경우에 당사자 간에 다른 약정이 있는 때에는 보험자는 피보험자의 권리를 해하지 아니하는 범위 안에서 그 권리를 대위하여 행사할 수 있다.",
+          "피보험자의 입장에서 볼 때 공동불법행위자는 제3자에 포함되지 않으므로, 보험자는 손해배상금을 지급하여 다른 공동불법행위자들이 공동면책된 경우라 하더라도 공동불법행위자들에 대한 피보험자의 구상권을 대위 행사할 수 없다.",
+          "보험사고를 야기한 제3자가 보험계약자 또는 피보험자와 실질적으로 공동생활을 함께하는 가족, 즉 동거가족인 경우 그 가족의 과실로 인해 손해가 생겼다면, 보험자대위는 적용되지 않는다."
+        ],
+        ans:2,
+        why:"공동불법행위자도 청구권대위의 제3자에 포함됩니다. 보험자가 피해자에게 손해배상금을 지급해 다른 공동불법행위자들이 공동면책되었다면, 보험자는 피보험자가 가지는 다른 공동불법행위자들에 대한 구상권을 대위 행사할 수 있습니다.",
+        each:[
+          "① 옳은 설명 — 보험금 지급책임이 있고 이에 따라 보험금이 지급된 경우에 한해 보험자대위가 인정됩니다.",
+          "② 옳은 설명 — 인보험은 청구권대위가 원칙 금지이고, 상해보험은 당사자 간 다른 약정이 있을 때 피보험자의 권리를 해하지 않는 범위에서 대위할 수 있습니다(제729조).",
+          "③ 정답(틀린 설명) — 공동불법행위자도 제3자에 포함되므로, 보험자는 공동면책된 다른 공동불법행위자에 대한 피보험자의 구상권을 대위 행사할 수 있습니다.",
+          "④ 옳은 설명 — 생계를 같이 하는 가족의 과실로 손해가 난 경우에는 대위할 수 없습니다(가족의 고의인 경우만 예외, 제682조 제2항)."
+        ]
+      },
+      {
+        src:"제48회(2025) 보험계약법 33번",
+        q:"보험계약에서 보험자대위권 및 구상권에 관한 설명으로 옳지 않은 것은? (다툼이 있는 경우 판례에 의함)",
+        opts:[
+          "책임보험에서 구상권을 가지는 공동불법행위자는 구상권 행사의 상대방인 다른 공동불법행위자의 보험자에 대하여 상법 제724조 제2항에 의하여 직접 구상권을 행사할 수 있다.",
+          "보증보험은 보증의 실질을 갖기 때문에 구상에 관한 특별한 약정이 없더라도 보험자는 공동보증인으로서 민법 제448조에 따라 구상권을 행사할 수 있다.",
+          "재보험계약의 경우 원보험자가 제3자에 대해서 보험자대위권을 갖고 있을 때, 재보험자가 원보험자에게 재보험금을 지급하면 그 지급한 금액의 범위 내에서 보험자대위권이 재보험자에게 이전한다.",
+          "인보험계약의 보험자는 보험자대위권을 가지지 않으며, 불이익변경금지의 원칙상 당사자간에 다른 약정이 있는 경우에도 마찬가지이다."
+        ],
+        ans:3,
+        why:"인보험의 보험자대위 금지는 당사자 간 약정으로 달리할 수 있습니다. 상해보험계약의 경우 당사자 간에 다른 약정이 있으면 피보험자의 권리를 해하지 않는 범위에서 청구권대위를 할 수 있으므로(상법 제729조 단서), \"다른 약정이 있는 경우에도 마찬가지\"라는 설명이 틀립니다.",
+        each:[
+          "① 옳은 설명 — 공동불법행위자는 상법 제724조 제2항에 따라 다른 공동불법행위자의 보험자에게 직접 구상권을 행사할 수 있습니다.",
+          "② 옳은 설명 — 보증보험은 보증의 실질을 가지므로 특별한 약정이 없어도 공동보증인으로서 민법 제448조에 따라 구상권을 행사할 수 있습니다.",
+          "③ 옳은 설명 — 재보험자가 재보험금을 지급하면 그 지급한 금액의 범위에서 원보험자의 보험자대위권이 재보험자에게 이전합니다.",
+          "④ 정답(틀린 설명) — 상해보험은 당사자 간 다른 약정이 있으면 피보험자의 권리를 해하지 않는 범위에서 보험자대위가 인정됩니다(제729조 단서)."
+        ]
+      }
+    ]
+  }
+};
+
+var ON = ['①','②','③','④'];
+function dayDate(n){ var d = parseYMD(DAY_START); d.setDate(d.getDate() + (n - 1)); return d; }
+function dayISO(n){ var d = dayDate(n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function dayMD(n){ return mdText(dayDate(n)); }
+function dayOpen(n){ return !!DAY_LESSONS[n] && isoToday() >= dayISO(n); }
+function dayDone(n){ return store.bool(K.dayDone(n), false); }
+function todayDay(){ return diffDays(isoToday(), DAY_START) + 1; }
+function stageOf(n){
+  for (var i = 0; i < DAY_STAGES.length; i++){ if (n >= DAY_STAGES[i].from && n <= DAY_STAGES[i].to) return DAY_STAGES[i]; }
+  return DAY_STAGES[0];
+}
+function latestOpenDay(){
+  var t = todayDay(), best = 1;
+  for (var n = 1; n <= 60; n++){
+    if (DAY_LESSONS[n] && n <= t && dayOpen(n)) best = n;
+  }
+  return best;
+}
+
+var selDay = 1;
+function renderDayRail(sel){
+  var html = '', done = 0;
+  for (var n = 1; n <= 60; n++){
+    var cls = 'dchip';
+    var isDone = dayDone(n);
+    if (isDone) done++;
+    if (!dayOpen(n)) cls += ' is-lock';
+    if (n === sel) cls += ' is-on';
+    if (isDone) cls += ' is-done';
+    html += '<button type="button" class="' + cls + '" data-day="' + n + '" aria-label="Day ' + n + '">' +
+      '<span class="n">' + n + '</span><span class="dot"></span></button>';
+  }
+  $('#day-rail').innerHTML = html;
+  $('#day-meta').textContent = 'Day ' + sel + ' / 60';
+  $('#cnt-day').textContent = done + '/60';
+  $('#bar-day').style.width = Math.round(done / 60 * 100) + '%';
+  var on = document.querySelector('.dchip.is-on');
+  if (on && on.scrollIntoView){ try { on.scrollIntoView({ block:'nearest', inline:'center' }); } catch(e){} }
+}
+
+function renderDayView(n){
+  var box = $('#day-view');
+  var st = stageOf(n);
+  var L = DAY_LESSONS[n];
+  var fl = freeLinksForDay(n);
+  var linksHTML = fl.length
+    ? '<div class="lec-sec"><h4>이 단계 무료강의</h4><div class="lec-links">' + fl.map(freeItemHTML).join('') + '</div></div>'
+    : '';
+  if (!L){
+    var stName = stageOf(n);
+    var plan = '';
+    for (var d = stName.from; d <= stName.to; d++){
+      var cls = 'dplan-row';
+      if (d === n) cls += ' is-on';
+      else if (dayDone(d)) cls += ' is-done';
+      var state = d === n ? '보는 중' : (dayDone(d) ? '완료' : (dayOpen(d) ? '열림' : '예정'));
+      plan += '<button type="button" class="' + cls + '" data-day="' + d + '">' +
+        '<span class="dpn">Day ' + d + '</span>' +
+        '<span class="dpt">' + esc(DAY_PLAN[d - 1] || '') + '</span>' +
+        '<span class="dps">' + state + '</span></button>';
+    }
+    box.innerHTML = '<div class="card lec">' +
+      '<div class="lec-top"><div class="lec-where"><span class="num">DAY ' + n + ' / 60</span>' +
+      '<span class="st">' + esc(stName.name) + '</span></div>' +
+      '<h3>' + esc(DAY_PLAN[n - 1] || '') + '</h3>' +
+      '<p class="lec-sub">' + esc(dayMD(n)) + ' 오픈 예정</p></div>' +
+      '<div class="lec-lock"><p class="lk">COMING</p>' +
+      '<p>이 Day의 개요와 기출 3~4문항은 그날 오전 8시 루틴에서 이 화면에 채워집니다. 앞 Day를 먼저 끝내 두면 이어가기 쉬워요.</p></div>' +
+      linksHTML +
+      '<div class="lec-sec" style="padding-bottom:12px"><h4>' + esc(stName.name.split(' · ')[1] || '') + ' 일정</h4><div class="dplan">' + plan + '</div></div>' +
+      '</div>';
+    return;
+  }
+  var graded = dayDone(n);
+  var right = store.num(K.dayScore(n), 0);
+
+  var flow = L.flow.map(function(f, i){
+    return '<li' + (i === 0 ? ' class="hi"' : '') + '><span class="fn">' + (i + 1) + '</span><div><b>' + esc(f.t) + '</b><span>' + esc(f.d) + '</span></div></li>';
+  }).join('');
+  var pts = L.points.map(function(p, i){
+    return '<li><span class="kn">' + pad(i + 1) + '</span><div><b>' + esc(p.t) + '</b><p>' + esc(p.d) + '</p></div></li>';
+  }).join('');
+  var prac = L.practice.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+
+  var card = '<div class="card lec">' +
+    '<div class="lec-top">' +
+      '<div class="lec-where"><span class="num">DAY ' + n + ' / 60</span><span class="st">' + esc(st.name) + '</span>' +
+      (graded ? '<span class="st" style="background:var(--amber-soft);color:var(--amber)">학습 완료 ' + right + '/' + L.quiz.length + '</span>' : '') + '</div>' +
+      '<h3>' + esc(L.title) + '</h3><p class="lec-sub">' + esc(L.sub) + '</p>' +
+    '</div>' +
+    '<div class="lec-sec"><h4>큰 그림</h4>' + L.lead.map(function(p){ return '<p class="body">' + esc(p) + '</p>'; }).join('') + '</div>' +
+    '<div class="lec-sec"><h4>사고부터 지급까지 — 7단계</h4><ol class="flow">' + flow + '</ol></div>' +
+    '<div class="lec-sec"><h4>핵심 원리</h4><ul class="kp">' + pts + '</ul></div>' +
+    '<div class="lec-sec"><h4>실무 연결</h4><ul class="prac">' + prac + '</ul></div>' +
+    linksHTML +
+    '<div class="lec-foot"><span>' + esc(dayMD(n)) + ' · ' + esc(st.name.split(' · ')[1] || '') + '</span><span>DAY ' + n + '</span></div>' +
+  '</div>';
+
+  var quiz = '<div class="card quiz-card' + (graded ? ' graded' : '') + '">' +
+    '<div class="quiz-head"><h3>오늘의 기출 4문항</h3><span class="sc">' + (graded ? right + ' / ' + L.quiz.length : '0 / ' + L.quiz.length) + '</span></div>' +
+    '<p class="quiz-note">제48회(2025)·제49회(2026) 손해사정이론 원문과 보험개발원 확정답안으로 확인한 문항입니다. "실전 기출형 변형"은 최근 기출에 같은 형태가 없어 실전 형식으로 새로 만든 문항입니다.</p>';
+
+  L.quiz.forEach(function(q, i){
+    var picked = store.num(K.dayAns(n, i), 0);
+    var ok = picked === q.ans + 1;
+    var qcls = 'q' + (graded ? ' graded' : '');
+    quiz += '<div class="' + qcls + '" data-q="' + i + '">' +
+      '<div class="q-top"><span class="q-no">Q' + (i + 1) + '</span>' +
+      '<span class="q-src' + (q.mk ? ' mk' : '') + '">' + esc(q.src) + '</span>' +
+      '<span class="q-mark ' + (ok ? 'ok' : 'no') + '">' + (ok ? '○' : '×') + '</span></div>' +
+      '<p class="q-txt">' + esc(q.q) + '</p><div class="opts">';
+    q.opts.forEach(function(o, oi){
+      var isAns = oi === q.ans;
+      var cls = 'opt';
+      if (graded && isAns) cls += ' is-answer';
+      if (graded && picked === oi + 1 && !isAns) cls += ' is-picked is-wrong';
+      quiz += '<button type="button" class="' + cls + '" data-q="' + i + '" data-o="' + (oi + 1) + '" aria-pressed="' + (picked === oi + 1 ? 'true' : 'false') + '">' +
+        '<span class="on">' + ON[oi] + '</span><span>' + esc(o) + '</span></button>';
+    });
+    quiz += '</div>';
+    if (graded){
+      quiz += '<div class="explain"><div class="ex-head">정답 ' + ON[q.ans] + ' · 해설</div><p>' + esc(q.why) + '</p>' +
+        (q.each ? '<ul class="ex-each">' + q.each.map(function(e){ return '<li><b>' + esc(e.slice(0, 1)) + '</b><span>' + esc(e.slice(2)) + '</span></li>'; }).join('') + '</ul>' : '') +
+        '</div>';
+    }
+    quiz += '</div>';
+  });
+
+  quiz += '<div class="quiz-foot">' +
+    (graded
+      ? '<div class="score-box"><span class="score-num">' + right + '</span><span class="score-cap">/ ' + L.quiz.length + ' 정답 · ' + (right === L.quiz.length ? '완벽합니다' : '틀린 문항 해설을 한 번 더') + '</span></div>' +
+        '<button type="button" class="retry" data-retry="1">다시 풀기</button>'
+      : '<span class="hint" id="quiz-hint">네 문항을 고른 뒤 채점하면 해설이 열립니다.</span>' +
+        '<button type="button" class="btn pri" id="btn-grade" style="padding:9px 18px">채점하기</button>') +
+  '</div></div>';
+
+  box.innerHTML = card + quiz;
+}
+
+$('#day-rail').addEventListener('click', function(e){
+  var b = e.target.closest('[data-day]'); if (!b) return;
+  selDay = Number(b.dataset.day);
+  try { sessionStorage.setItem('study_selday', String(selDay)); } catch(err){}
+  renderDayRail(selDay);
+  renderDayView(selDay);
+  window.scrollTo(0, 0);
+});
+
+$('#day-view').addEventListener('click', function(e){
+  var opt = e.target.closest('.opt');
+  if (opt){
+    if (dayDone(selDay)) return;
+    var qi = Number(opt.dataset.q), oi = Number(opt.dataset.o);
+    store.set(K.dayAns(selDay, qi), oi);
+    var wrap = opt.closest('.q');
+    Array.prototype.forEach.call(wrap.querySelectorAll('.opt'), function(b){
+      b.setAttribute('aria-pressed', b === opt ? 'true' : 'false');
+    });
+    return;
+  }
+  var gb = e.target.closest('#btn-grade');
+  if (gb){
+    var L = DAY_LESSONS[selDay]; if (!L) return;
+    var miss = 0;
+    L.quiz.forEach(function(q, i){ if (!store.num(K.dayAns(selDay, i), 0)) miss++; });
+    var hint = $('#quiz-hint');
+    if (miss){
+      if (hint) hint.textContent = '아직 고르지 않은 문항이 ' + miss + '개 있습니다.';
+      return;
+    }
+    var right = 0;
+    L.quiz.forEach(function(q, i){ if (store.num(K.dayAns(selDay, i), 0) === q.ans + 1) right++; });
+    store.set(K.dayScore(selDay), right);
+    store.set(K.dayDone(selDay), '1');
+    renderDayView(selDay);
+    renderDayRail(selDay);
+    return;
+  }
+  var r = e.target.closest('[data-retry]');
+  if (r){
+    if (r.dataset.armed !== '1'){
+      r.dataset.armed = '1';
+      r.textContent = '정말 지울까요?';
+      setTimeout(function(){ if (document.body.contains(r)){ r.dataset.armed = '0'; r.textContent = '다시 풀기'; } }, 3000);
+      return;
+    }
+    var L2 = DAY_LESSONS[selDay]; if (!L2) return;
+    L2.quiz.forEach(function(q, i){ store.del(K.dayAns(selDay, i)); });
+    store.del(K.dayScore(selDay));
+    store.set(K.dayDone(selDay), false);
+    renderDayView(selDay);
+    renderDayRail(selDay);
+    return;
+  }
+  var dj = e.target.closest('[data-day]');
+  if (dj){
+    selDay = Number(dj.dataset.day);
+    try { sessionStorage.setItem('study_selday', String(selDay)); } catch(err){}
+    renderDayRail(selDay);
+    renderDayView(selDay);
+    window.scrollTo(0, 0);
+  }
+});
+
+/* ───────── 탭 ───────── */
+var TABS = ['home','lecture','progress','study','notes'];
+function setTab(t){
+  if (TABS.indexOf(t) < 0) t = 'home';
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+    var on = b.dataset.tab === t;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  TABS.forEach(function(name){
+    var p = document.getElementById('panel-' + name);
+    if (p) p.hidden = (name !== t);
+  });
+  window.scrollTo(0, 0);
+  try { sessionStorage.setItem('study_tab', t); } catch(e){}
+}
+Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+  b.addEventListener('click', function(){ setTab(b.dataset.tab); });
+});
+$('#goto-week').addEventListener('click', function(){ setTab('study'); });
+$('#tl-go').addEventListener('click', function(){
+  selDay = latestOpenDay();
+  renderDayRail(selDay);
+  renderDayView(selDay);
+  setTab('lecture');
+});
+
+/* ───────── 시작 ───────── */
+renderCover();
+renderRoadmap();
+renderWeeks();
+renderSubjects();
+renderMembers();
+renderMeet();
+fillAssignSelects();
+renderAssigns();
+renderGrades();
+renderTimer();
+renderNotes();
+renderTimeline();
+renderFreeCard();
+(function(){
+  var d = 0;
+  try { var v = sessionStorage.getItem('study_selday'); if (v) d = Number(v); } catch(e){}
+  if (!(d >= 1 && d <= 60)) d = latestOpenDay();
+  selDay = d;
+  renderDayRail(selDay);
+  renderDayView(selDay);
+})();
+(function(){
+  var t = 'home';
+  try { t = sessionStorage.getItem('study_tab') || 'home'; } catch(e){}
+  setTab(t);
+  var w = '1';
+  try { var wv = sessionStorage.getItem('study_wk_open'); if (wv !== null) w = wv; } catch(e){}
+  setWkOpen(w === '1');
+})();
+})();
+</script>
+</body>
+</html>
